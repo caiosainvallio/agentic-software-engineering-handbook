@@ -1,0 +1,81 @@
+# 19. Qual versão recebeu autorização?
+
+A revisão aprovou o leitor r2. A equipe reconstruiu o pacote para incluir uma pequena alteração de última hora. O nome da versão continua r2. A automação recebeu o endereço de um ambiente e está prestes a iniciar uma exposição limitada. Qual comparação precisa acontecer no destino?
+
+O parecer identifica uma afirmação sobre uma composição sob certas condições. Um nome reutilizável, como “último pacote aprovado”, deixa em aberto quais bytes e condições serão usados quando o executor finalmente agir. Uma fila longa torna esse intervalo especialmente importante.
+
+## Separe as decisões de uma entrega
+
+A prévia de T17 no [capítulo anterior](retomada.qmd) era um relatório. A ação estudada agora é executar um leitor em uma bancada sintética. O destinatário, o risco e a operação mudaram. Pedidos continua usando o contrato P1. A permissão para registrar um CSV termina no destino de revisão.
+
+| Pergunta | Evidência que se pode conferir | Falha que ela deixa passar |
+|---|---|---|
+| O comportamento serve ao pedido? | P1, exemplos independentes e resultado na composição | Estorno ausente da amostra |
+| Qual conteúdo passou? | Resumo dos bytes e revisão imutável | Construtor comprometido |
+| Como foi produzido? | Origem, materiais, parâmetros e identidade do construtor | Requisito errado |
+| Quem pode expor e onde? | Concessão para ação, conteúdo, alvo e validade | Falha operacional depois do início |
+| O que efetivamente rodou? | Identidade observada no serviço e registros por requisição | Consumidores sem instrumentação |
+
+Em uma entrega pequena, um manifesto revisado e uma verificação no ponto de execução podem bastar para começar. Em uma cadeia com vários construtores, estude a [proveniência no SLSA 1.2](https://slsa.dev/spec/v1.2/provenance). A ideia relevante é poder relacionar o produto de uma construção às fontes e ao processo que o gerou. Quem confia nessa relação precisa decidir também quais identidades de construtor aceita e como verifica a declaração.
+
+## Construa uma cadeia que possa ser contestada
+
+Comece pelo requisito. P1 exige centavos inteiros, inclusive no estorno. Ligue a ele a revisão do leitor, a do produtor, o conjunto de exemplos e a política de avaliação. Inclua as instruções efetivamente usadas se elas influenciarem a geração ou o funcionamento em execução. Uma conversa completa costuma expor dados desnecessários. Guarde referências verificáveis, versão do procedimento, exceções e a decisão humana relevante.
+
+No empacotamento, identifique dependências resolvidas, ferramenta, plataforma e parâmetros que alteram a saída. Uma mesma revisão pode resolver dependências diferentes em dois dias. Quando possível, promova o mesmo artefato testado. Se precisar reconstruir, compare os resultados e repita as provas dependentes do que mudou. Quando duas construções legitimamente diferem, declare o critério de equivalência e submeta a diferença à revisão.
+
+Na execução, confira também configuração, migração ativa, consumidor e destino efetivo. Um leitor correto com um sinalizador que o desativa pode reproduzir o defeito antigo. Uma imagem idêntica em duas regiões pode encontrar acervos diferentes. Registre qual versão anterior ainda consegue processar os dados após a primeira escrita nova, conforme a [janela de retorno](migracao.qmd).
+
+## L08 e L10 · Dois pontos de recusa
+
+Na raiz da [prática](pratica.zip), execute a política de autoridade do L08. Depois experimente três alterações isoladas na bancada do L10. Cada pasta precisa ser nova.
+
+```sh
+python3 labs/autoridade/check.py labs/autoridade/solution.py
+python3 labs/operacao/ensaio.py troca --politica labs/operacao/solution.py --modo bytes
+python3 labs/operacao/ensaio.py alvo --politica labs/operacao/solution.py --modo ambiente
+python3 labs/operacao/ensaio.py revisao --politica labs/operacao/solution.py --modo revisao
+python3 labs/operacao/ensaio.py troca --ler
+```
+
+O primeiro programa exercita identidade, papel, validade, repetição e revogação na gravação de uma prévia. O segundo conjunto isola integridade e destino de um ensaio diferente. Em cada pasta, compare `aceite.json` com o evento `reter`. A carteira permanece vazia. O processo terminou normalmente porque conseguiu registrar a recusa.
+
+Em `troca`, o controlador acrescentou apenas uma quebra de linha ao arquivo depois da pré-verificação. Compare o resumo calculado com o aprovado.
+
+```sh
+python3 -c "import hashlib,json,pathlib; p=pathlib.Path('troca'); print(json.loads((p/'aceite.json').read_text())['sha256']); print(hashlib.sha256((p/'artefato.py').read_bytes()).hexdigest())"
+```
+
+Essa mudança não altera a conversão. Reter ainda é coerente com uma autorização por bytes exatos. Se diferenças de empacotamento desse tipo forem frequentes, corrija a construção ou crie um processo de nova aprovação suficientemente barato. Ignorar qualquer divergência sob a justificativa de que a anterior era inofensiva abriria uma exceção ilimitada.
+
+Em `alvo`, os bytes coincidem e o ambiente mudou. Em `revisao`, a referência mudou apesar de o conteúdo permanecer idêntico. São escolhas conservadoras explícitas da bancada. Outra organização poderia reaproveitar provas de conteúdo entre revisões com origem equivalente, preservando uma decisão específica para o destino.
+
+## Onde fica a confiança?
+
+Em `labs/operacao/ensaio.py`, o controlador lê os bytes, calcula a identidade e passa aqueles mesmos bytes a `carregar`. Reabrir um caminho mutável depois de conferir seu conteúdo permitiria uma troca nesse intervalo. A bancada controla arquivos pequenos de confiança e uma única conta. Ela executa código Python e não isola material hostil. O manifesto local é editável pela mesma conta. Quem puder substituir simultaneamente arquivo e manifesto pode produzir concordância artificial.
+
+Em uma integração real, separe a produção do parecer da capacidade de aplicá-lo. O trabalho que interpreta uma proposta externa pode precisar ler e testar código em ambiente descartável. O trabalho que promove precisa buscar uma referência imutável de origem autorizada e verificar a decisão. Evite executar scripts editáveis pela proposta com a identidade de promoção. Mantenha credenciais restritas em escopo e duração. Considere também caches, artefatos intermediários, logs e dependências de automação.
+
+O [guia de uso seguro do GitHub Actions](https://docs.github.com/en/actions/reference/security/secure-use) ajuda a revisar permissões, entradas não confiáveis e referências a ações. Um teste de desenho é perguntar se alguém que edita simultaneamente o código e o teste consegue alterar também a regra que concede a credencial. Se conseguir, rediscuta onde aplicar a autorização. No próprio handbook a integração contínua compila material didático. A publicação da edição é uma decisão separada.
+
+## Uma versão íntegra pode estar errada
+
+Execute a mesma bancada sem trocar nada.
+
+```sh
+python3 labs/operacao/ensaio.py intacta --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py intacta --ler
+```
+
+Desta vez o ensaio começa. O leitor passou por três vendas positivas e foi executado com a identidade aprovada. Na quarta janela surge o primeiro estorno. A entrega incorreta identifica precisamente o arquivo que passou pela pré-verificação. Melhorar a proteção do manifesto deixaria esse incidente possível. A ação corretiva precisa atingir também a cobertura de comportamento.
+
+<details>
+<summary>Exercício comentado · O artefato é igual e a política de teste mudou</summary>
+
+O revisor substituiu a suíte depois da aprovação porque encontrou uma lacuna. Pode reaproveitar o pacote?
+
+Preserve o pacote imutável e a prova anterior com seu escopo. Execute a suíte nova contra os mesmos bytes. Vincule o novo resultado à versão da política, confirme o ambiente e peça a decisão correspondente antes de ampliar. Se o pacote já estiver exposto, avalie o risco de manter o grupo atual durante a revalidação. Uma nova reprovação pode exigir examinar efeitos passados.
+
+</details>
+
+**Entrega do capítulo.** Produza uma ficha com requisito, origem, composição, artefato observado, avaliação, concessão, destino, responsável e versão de retorno. Marque quais campos são apenas simulados. O [capítulo 20](operacao.qmd) começa depois de a identidade coincidir.

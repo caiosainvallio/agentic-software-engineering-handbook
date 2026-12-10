@@ -33,7 +33,8 @@ def run(root, args, code, expected):
 
 
 def exercises(root):
-    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 11 tests", "OK"])
+    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 16 tests", "OK"])
+    run(root, ["scripts/operacao.py"], 0, ["Operação reproduzida"])
     run(root, ["scripts/manutencao.py", "--pacote", str(ORDERS)], 0, ["Oficina reproduzida"])
     for nome, codigo, representacao, ordem in [
         ("laboratorio/projeto/filtro.py", 1, 60, 50),

@@ -76,6 +76,42 @@ async function main() {
           await page.fill('#tempo-l08','110')
           await conferir(/prazo encerrado/)
         }
+        if (file === 'integracao.html') {
+          const prazo=async n=>assert.ok((await page.innerText('#tempos')).includes('Paralelo '+n+' min'))
+          await prazo(22)
+          await page.fill('#fila-b','8')
+          await prazo(30)
+          await page.check('#refazer-b')
+          await prazo(35)
+          await page.fill('#preparo-b','10')
+          await prazo(41)
+        }
+        if (file === 'retomada.html') {
+          const acao=async re=>assert.match(await page.innerText('#proxima'),re)
+          await acao(/Confirmar/)
+          await page.selectOption('#recibo','ausente')
+          await acao(/Enviar/)
+          await page.check('#revogacao')
+          await acao(/Reter/)
+          await page.check('#deriva')
+          await acao(/Revisar/)
+          await page.selectOption('#recibo','incerto')
+          await acao(/Conciliar/)
+        }
+        if (file === 'operacao.html') {
+          const escolha=async re=>assert.match(await page.innerText('#acao-canario'),re)
+          await escolha(/Aguardar/)
+          await page.fill('#pares','4')
+          await escolha(/Aguardar/)
+          await page.check('#estorno')
+          await escolha(/Avançar/)
+          await page.check('#cego')
+          await escolha(/Interromper/)
+          await page.uncheck('#cego')
+          await page.fill('#pares','1')
+          await page.check('#diverge')
+          await escolha(/Interromper/)
+        }
         if (file === 'revisao.html') {
           const vote = async (values, pattern) => {
             for (const [i,key] of ['ra','rb','rc'].entries())
@@ -87,7 +123,7 @@ async function main() {
           await vote(['sim','nao','sim'],/2\/2.*1\/1/)
           await vote(['nao','sim','nao'],/0\/2.*0\/1/)
         }
-        if (process.env.SHOTS && ['index.html','campo.html','contratos.html','revisao.html','fronteiras.html','migracao.html','autoridade.html'].includes(file))
+        if (process.env.SHOTS && ['index.html','campo.html','contratos.html','revisao.html','fronteiras.html','migracao.html','autoridade.html','integracao.html','retomada.html','operacao.html'].includes(file))
           await page.screenshot({path:path.join(process.env.SHOTS,width+'-'+file+'.png')})
       }
       assert.deepEqual(errors,[])

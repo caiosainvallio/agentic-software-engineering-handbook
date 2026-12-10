@@ -2,7 +2,7 @@
 
 [Baixar o pacote de prática](pratica.zip). Extraia o ZIP e execute os comandos na pasta que contém `laboratorio` e `labs`. Use Python 3.11+ e a base de fusos IANA. O L05 e a Agenda também usam portas locais em loopback. O ensaio opcional no navegador requer Node.js, Playwright e Chrome. Os verificadores executam os arquivos fornecidos. Trabalhe com código confiável. Os casos são públicos e sintéticos.
 
-## Nove experiências disponíveis
+## Onze experiências disponíveis
 
 A [oficina integrada](oficina.qmd) combina L02, L05, L01 e L07, nessa ordem de estudo. O [desafio separado](desafio.zip) permite praticar L05 sem entregar o gabarito.
 
@@ -64,12 +64,29 @@ python3 labs/autoridade/check.py labs/autoridade/solution.py
 python3 scripts/manutencao.py
 ```
 
-## Três experiências planejadas
+### Coordenação e operação
+
+A [troca de plantão](plantao.qmd) amplia L06 com duas tarefas em cópias distintas e reutiliza o destino do L08. Registre suas previsões em `labs/operacao/ficha.md`.
+
+**L09 · Retomada.** Interrompa um processo antes e depois de uma gravação. Entregue a nota a outra sessão e confira o recibo por outra conexão. Exija revisão se a carga mudar. O [capítulo 18](retomada.qmd) inclui um simulador de decisões.
+
+**L10 · Operação.** Identifique o artefato, limite a exposição, escolha quando conter e corrija a entrega já emitida. Exija uma segunda leitura pelo mesmo consumidor. Comece pelo [capítulo 19](integridade.qmd) e termine com a [regressão do incidente](incidentes.qmd).
+
+Execute cada comando separadamente. As políticas iniciais devem reprovar. O último comando reproduz os nove controles da oficina.
+
+```sh
+python3 labs/integracao/concorrencia.py
+python3 labs/retomada/check.py labs/retomada/starter.py
+python3 labs/retomada/check.py labs/retomada/solution.py
+python3 labs/operacao/check.py labs/operacao/starter.py
+python3 labs/operacao/check.py labs/operacao/solution.py
+python3 scripts/operacao.py
+```
+
+## Experiência planejada
 
 | Oficina | Estado inicial e intervenção | Contraprova e entrega exigida |
 |---|---|---|
-| L09 · Retomada | Interromper um trabalhador depois da gravação, antes da confirmação. Retomar em outro processo. | Repetir a mesma tarefa e mudar a base. Mostrar recibo único e nova verificação da composição. |
-| L10 · Operação | Expor uma versão defeituosa a uma parcela simulada de pedidos. | Com amostra pequena, aguardar. Com erro confirmado, interromper e restaurar. Entregar tempos, registros afetados e prova de leitura posterior. |
 | L12 · Transferência | Um leitor recebe uma alteração inédita em reservas de salas. Há conflito entre recorrência e cancelamento. | Exercitar exceção em outra data, integração e reversão. Outra pessoa deve reproduzir o resultado sem a conversa original. |
 
 ## Como conduzir a oficina

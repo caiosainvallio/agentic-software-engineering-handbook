@@ -1,0 +1,96 @@
+# 17. Concorrência, filas e integração
+
+Às 10h, A e B partem da mesma revisão de Pedidos. A muda o produtor. B muda o leitor. Às 10h20, os dois testes estão verdes e nenhum arquivo foi editado por ambos. O responsável pela integração precisa decidir qual evidência ainda falta. Antes de executar o exercício, escreva uma linha da carteira que poderia distinguir o resultado integrado dos dois resultados isolados.
+
+## Três relações diferentes entre as tarefas
+
+A relação entre arquivos responde se duas edições podem ser combinadas mecanicamente. A relação entre dados responde se o que uma versão escreve pode ser interpretado pela outra. A relação de autoridade responde quem pode alterar o destino compartilhado quando os resultados chegam. Uma árvore de trabalho separada resolve parte do primeiro problema.
+
+No [capítulo 8](fronteiras.qmd), a unidade era a decisão escondida pela interface. Agora ela se torna uma dependência de planejamento. A pode investigar compactação enquanto B mede leitura. A autorização para usar o produtor novo depende de uma prova sobre o leitor efetivo e sobre os leitores que podem voltar.
+
+<div class="percurso">
+<div><strong>Ramo A · produção</strong><br>Parte da base comum. Muda a representação quando o valor é divisível por cem. Mantém o leitor completo.</div>
+<div><strong>Ramo B · leitura</strong><br>Parte da mesma base. Preserva o numeral recebido. Mantém o produtor antigo.</div>
+<div><strong>Junção · integrador</strong><br>Compõe o produtor de A com o leitor de B. Compara cada linha com P1 e preserva o motivo da recusa.</div>
+<div><strong>Saída · responsável pela mudança</strong><br>Retém a combinação divergente. Pode testar A com a ponte ou devolver B ao autor.</div>
+</div>
+
+A junção precisa de ambos os resultados e de critérios definidos antes de conhecê-los. Se B falhar, o integrador pode estudar A isoladamente como uma entrega menor. Isso exige reidentificar a proposta e explicar qual comportamento ficou de fora.
+
+## L06 · Faça as duas versões passarem
+
+Na raiz da [prática](pratica.zip), execute o ensaio de composição.
+
+```sh
+python3 labs/integracao/concorrencia.py
+python3 labs/integracao/matriz.py
+```
+
+O primeiro cria duas árvores temporárias e agenda dois trabalhos em paralelo. Cada trabalho monta uma alteração fixa e executa uma sonda em processo próprio. O integrador compara os hashes do produtor, do leitor e da sonda, reúne os dois arquivos e executa a sonda outra vez. A execução usa tarefas programadas, sem chamadas de modelo ou servidor Git. Não há garantia de sobreposição de cada instrução no escalonador.
+
+| Composição | P1 | P2 | P3 | E4 |
+|---|---:|---:|---:|---:|
+| A isolada | 12 | 1.200 | 375 | −200 |
+| B isolada | 12 | 1.200 | 375 | −200 |
+| A com B | 12 | 12 | 375 | −2 |
+| A com o leitor restaurado | 12 | 1.200 | 375 | −200 |
+
+O verde de B vale apenas para a sonda executada. Uma pergunta adicional sobre unidade desconhecida já revelaria outra razão para rejeitar esse leitor. A matriz conserva uma falha que só aparece na combinação das duas mudanças dentro da amostra escolhida.
+
+O programa termina com sucesso quando reproduz inclusive a divergência prevista. Um controlador de entrega que interpretasse esse código como aprovação do par faria o oposto da decisão correta. Separe a verificação de que o exercício ensinou a falha do aceite de uma implementação candidata.
+
+O segundo comando amplia a observação para registros persistidos. Trocar o leitor depois da escrita ainda importa. Se a equipe aceitar A agora e tentar reinserir B amanhã, a presença de eventos mistos permanece uma restrição mesmo que A tenha sido retirada.
+
+## Quanto tempo a concorrência compra?
+
+Considere uma agenda hipotética em minutos. Preparação comum custa quatro. A consome doze, B oito e a revisão integrada seis. Na sequência, o resultado chega em trinta minutos. Em paralelo ideal, chega em vinte e dois. A soma do trabalho continua trinta. Acrescente preparação exclusiva da segunda sessão e espera pela revisão para ver quando a escolha muda.
+
+<div class="sim" id="fila">
+<label>Preparação adicional em B, em minutos <input id="preparo-b" type="range" min="0" max="20" value="2"> <output id="min-b"></output></label>
+<label>Espera adicional na fila paralela <input id="fila-b" type="range" min="0" max="20" value="0"> <output id="min-fila"></output></label>
+<label><input id="refazer-b" type="checkbox"> Só a divisão gera uma correção de cinco minutos após a junção</label>
+<p id="tempos" role="status"></p>
+</div>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+function atualizar(){
+ const b=+el('preparo-b').value,f=+el('fila-b').value,r=el('refazer-b').checked?5:0;
+ el('min-b').value=b;el('min-fila').value=f;
+ const t=4+Math.max(12,8+b)+6+f+r;
+ el('tempos').textContent='Sequência 30 min. Paralelo '+t+' min. Trabalho somado '+(30+b+r)+' min no paralelo. '+(t===30?'Empate no prazo.':t<30?'A divisão antecipa a decisão.':'A sequência termina antes.');
+}
+el('fila').addEventListener('input',atualizar);atualizar();
+})();
+</script>
+
+Os primeiros quatro minutos adicionais em B cabem na folga enquanto A termina. Custam trabalho desde o primeiro minuto. A espera na fila alonga o prazo sem consumir minutos ativos no modelo. Se a fila também existir na sequência, inclua a espera de cada alternativa. A opção de correção testa uma hipótese assimétrica. Se o mesmo defeito ocorreria em série, debite a correção também da referência.
+
+A conta termina na decisão de revisão. Se a decisão for reter, medir até aceite exige incluir o novo ciclo ou registrar a desistência. Minutos de trabalho também não substituem custo monetário quando uma sessão usa recursos mais caros.
+
+## A fila muda a composição que merece confiança
+
+Suponha que uma terceira mudança C entre enquanto A espera. Um resultado para base+A deixa de identificar base+C+A. Mesmo que C pareça documental, pode mudar configuração ou instrução usada na geração. Identifique quais verificações dependem do conteúdo alterado. Quando a dependência for incerta e a prova barata, repita a composição completa.
+
+Uma [fila de integração do GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/managing-a-merge-queue) exemplifica a construção de grupos a verificar contra a base e mudanças anteriores na fila. Confira se a automação exigida realmente roda para o grupo. Um teste ausente e um teste aprovado pedem decisões diferentes. A fila ainda depende de uma sonda capaz de detectar a troca de unidade.
+
+Defina um limite de trabalho aberto a partir da capacidade observada. Se chegam seis propostas por hora e o único revisor conclui quatro, a fila cresce em duas por hora enquanto essas taxas durarem. Abrir mais sessões pode aumentar o tempo em que uma revisão envelhece. Experimente suspender novas atribuições quando houver duas aguardando e use a capacidade livre para reproduzir falhas da primeira. Compare tempo, revalidações e recusas com a semana de referência, registrando diferenças de demanda.
+
+## Protocolo de junção
+
+1. Congele entrada, contrato e responsabilidade pela escrita. Reserve o tempo de integração.
+2. Identifique cada contribuição pela base, mudança, evidência e dependências ainda abertas. Descarte respostas duplicadas da contagem de cobertura.
+3. Monte a composição em cópia limpa. Inclua consumidores antigos e falhas de unidade. Registre a primeira combinação divergente.
+4. Antes de promover, confira se a base ainda corresponde à testada. Se outra tarefa avançou, reconstrua o grupo. Um único integrador ou uma atualização condicional evita duas promoções concorrentes sobre a mesma expectativa.
+5. Retenha uma alternativa de retorno testada sobre dados já escritos. Registre quem pode acioná-la.
+
+<details>
+<summary>Exercício comentado · A tarefa mais lenta é a que deve ser acelerada?</summary>
+
+A leva doze minutos e B leva oito mais dois de preparação. A fila acrescenta nove. Reduzir B em quatro muda o prazo?
+
+A continua dominando a junção. O prazo permanece em 31 minutos. Remover dois minutos de fila levaria a 29. Se B consumir recursos caros, encurtá-la ainda pode valer pelo custo. Diga qual objetivo está otimizando e preserve a prova da composição em ambos os casos.
+
+</details>
+
+**Entrega do capítulo.** Devolva o grafo, a composição rejeitada, a opção de retorno, o prazo e o trabalho de cada hipótese. Agora imagine que o integrador perdeu a resposta depois de registrar uma prévia. Siga para a [retomada](retomada.qmd).

@@ -1,0 +1,98 @@
+# 18. Interrupção, recibos e retomada
+
+A tarefa T17 permite registrar uma prévia da carteira. O processo terminou abruptamente. A nota local diz “pendente”. Há tempo para uma tentativa. Qual é a primeira operação que você autoriza?
+
+Se a resposta for enviar de novo, considere duas histórias. Na primeira, o processo morreu antes de chegar ao destino. Na segunda, o destino confirmou a transação e o processo morreu antes de atualizar a nota. O arquivo local é idêntico nas duas histórias. Um resumo mais longo da conversa poderia continuar igualmente inconclusivo.
+
+## Identifique o que pode ser repetido
+
+Refazer uma leitura em uma cópia congelada costuma ser barato. Reenviar uma notificação pode produzir duas mensagens. Atualizar um recurso para um valor fixo pode deixar o mesmo estado final e ainda disparar duas cobranças de processamento. Defina idempotência pela consequência que interessa ao usuário e pela fronteira em que ela é garantida.
+
+No L09, a unidade é uma prévia autorizada por T17 no destino de revisão da loja. Tentativas distintas da mesma intenção conservam a chave. Outra solicitação legítima com CSV idêntico pode merecer outra chave. Por isso o hash do arquivo sozinho seria uma identidade inadequada da demanda.
+
+O [texto da AWS sobre repetição segura](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) discute identificadores escolhidos pelo cliente, pedidos tardios e mudança de intenção. Pergunte por quanto tempo o destino lembra a chave. Se a fila puder repetir depois do descarte do recibo, uma garantia limitada a essa retenção é insuficiente. Revise a janela ou pare para conciliar manualmente.
+
+## Três estados que podem divergir
+
+| Registro | O que permite concluir | O que ainda falta |
+|---|---|---|
+| Nota da execução | Qual tentativa o controlador pretendia fazer | Se a mensagem chegou |
+| Recibo persistido no destino | Qual efeito ocorreu para a chave, revisão e conteúdo observados | Se ainda é apropriado avançar |
+| Revisão vigente e concessão | Se a decisão atual continua no escopo verificado | Se há outra operação anterior pendente |
+
+A história “gravou e depois houve revogação” precisa conservar dois fatos. Existe uma prévia anterior e nenhuma nova ação está liberada. Na oficina, o papel de conciliação ainda pode consultar o registro local. Em um serviço que revogue também a leitura, encaminhe a dúvida a quem continua autorizado a inspecionar. Não exponha um recibo privado ao solicitante anterior.
+
+## L09 · Interrompa a execução entre duas gravações
+
+Na raiz da [prática](pratica.zip), use uma pasta nova. Execute cada comando separadamente. A segunda linha encerra o processo deliberadamente com código 75. Nenhum serviço externo é acionado.
+
+```sh
+python3 labs/retomada/turno.py rodada --iniciar
+python3 labs/retomada/turno.py rodada --politica labs/retomada/solution.py --falha depois
+python3 -c "from pathlib import Path; print(Path('rodada/nota.json').read_text())"
+python3 -c "import sqlite3; print(sqlite3.connect('file:rodada/destino.sqlite?mode=ro',uri=True).execute('select recibo,chave,revisao from efeitos').fetchall())"
+```
+
+A nota ainda diz pendente. O destino já contém o recibo 1 para T17 na revisão r1. Em outro terminal, volte à mesma raiz e execute duas vezes a linha seguinte.
+
+```sh
+python3 labs/retomada/turno.py rodada --politica labs/retomada/solution.py
+```
+
+A decisão é confirmar nas duas vezes. Releia a nota e conte as linhas do destino. Repita todo o experimento em pasta nova com `--falha antes`. A nota inicial continua pendente, a consulta retorna vazia e a próxima decisão é enviar. O identificador da intenção sobrevive à troca de processo.
+
+O [L08](autoridade.qmd) fornece a rotina de gravação. Em uma [transação SQLite](https://www.sqlite.org/lang_transaction.html), o destino serializa escritores, verifica novamente a concessão e conserva unicidade da chave. Duas consultas anteriores poderiam ambas ter observado ausência. A consulta economiza tentativas e esclarece a história. A proteção contra a corrida depende do destino. Se uma fila e um serviço externo tiverem transações diferentes, a restrição local sozinha não cobre o segundo efeito.
+
+Uma alternativa para serviços separados é gravar intenção e mudança local na mesma transação, deixar um transmissor reenviar intenções pendentes e exigir deduplicação ou conciliação no consumidor. Esse padrão de caixa de saída transacional ainda admite entregas repetidas. Se o consumidor só aceita uma chamada sem chave e sem consulta, encerre a automação diante de resposta incerta. Registre quem pode procurar o efeito por outra via.
+
+## Experimente mudar o que se sabe
+
+O painel supõe nota pendente, bytes compatíveis, um leitor autorizado a observar e uma consulta conclusiva quando disponível. Altere uma condição por vez.
+
+<div class="sim" id="retomar">
+<label>Consulta ao destino
+<select id="recibo"><option value="igual">Recibo correspondente</option><option value="ausente">Ausência confirmada</option><option value="conflito">Conteúdo divergente</option><option value="incerto">Indisponível</option></select></label>
+<label><input type="checkbox" id="deriva"> A base mudou</label>
+<label><input type="checkbox" id="revogacao"> A concessão foi revogada</label>
+<p id="proxima" role="status"></p>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ function decidir(){
+ const r=el('recibo').value;
+ el('proxima').textContent=['incerto','conflito'].includes(r)?'Conciliar sem enviar. A consulta não sustenta uma repetição.':el('deriva').checked?'Revisar a composição. Preservar a observação anterior.':el('revogacao').checked?'Reter a tarefa. Nenhum novo envio autorizado.':r==='igual'?'Confirmar o recibo existente. Nenhum novo envio.':'Enviar com a mesma chave. O destino confere a concessão outra vez.';
+ }
+ el('retomar').addEventListener('change',decidir);decidir();
+})();
+</script>
+
+A ordem das razões determina a próxima investigação. Todas as restrições continuam valendo. Se a base mudou e houve revogação, terminar a revisão não restaura a concessão. Recalcule as condições a cada transição.
+
+## Quando o recibo certo acompanha uma proposta obsoleta
+
+```sh
+python3 labs/retomada/check.py labs/retomada/starter.py
+python3 labs/retomada/check.py labs/retomada/solution.py --guardar retomadas
+```
+
+O caso `outra-base` troca a carga antiga pela mista depois da interrupção. O processo novo recalcula a identidade do leitor e da base, executa a leitura e observa P2 igual a 12 em lugar de 1.200. Abra `observacao.json` nessa pasta. O recibo continua correspondendo ao arquivo anterior. A retenção decorre de uma nova divergência de composição.
+
+O controle inicial acerta 3/10. Mesmo em vários erros existe uma única gravação porque o destino protege a chave. Contar duplicatas isoladamente esconderia o reenvio dispensável e a aprovação de uma versão obsoleta. A referência acerta 10/10. O verificador exige decisão, estado da nota e efeito observado por outra conexão.
+
+## Passagem mínima para outro cliente
+
+Guarde tarefa, escopo, revisão e alterações locais, identificador da intenção, referência autorizada ao conteúdo, última observação, incógnita, primeira operação segura, limite e responsável. A [experiência da Anthropic com execuções longas](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) sugere testar artefatos persistidos entre sessões. Aqui uma boa passagem cabe em poucas linhas.
+
+> T17 pode registrar uma prévia em revisão. A última tentativa terminou sem confirmação local. Consulte a chave no destino autorizado. Compare revisão e bytes com a nota preservada e repita a prova da composição. Se a consulta for inconclusiva, pare e encaminhe ao responsável pela loja.
+
+<details>
+<summary>Exercício comentado · O destino devolveu vazio por uma réplica atrasada</summary>
+
+O painel permite enviar diante de ausência confirmada. Uma réplica com atraso satisfaz essa condição?
+
+Não. Classifique como incerto até obter uma leitura com garantia adequada ou uma operação idempotente cuja semântica cubra essa situação. Fixe prazo para a conciliação. Se o prazo expirar, preserve a dúvida no registro operacional. O laboratório tem uma única base local, um escritor da nota e um relógio injetado. Ele não testa atraso de replicação, perda de disco ou troca real de credenciais.
+
+</details>
+
+**Entrega da parte VI.** Uma nota utilizável em outra sessão, a contagem independente de efeitos antes e depois e um caso em que a retomada precisa parar. O [capítulo 19](integridade.qmd) examina o que falta para autorizar uma exposição.

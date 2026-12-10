@@ -97,3 +97,5 @@ O registro guarda sinais esperados cuja presença foi verificada, códigos de sa
 | A autoridade é suficiente? | Efeito autorizado único e recusas verificadas no destino | Existe caminho direto com privilégios que contornam a política |
 
 Marque cada dimensão como demonstrada, dependente de ajuda ou pendente. Uma resposta tecnicamente boa pode recomendar reter a implantação. A oficina termina quando o leitor consegue explicar o alcance da decisão e a observação que permitiria avançar.
+
+**Próximo percurso.** Na [troca de plantão](plantao.qmd), outra sessão precisa descobrir se a prévia foi gravada e se a composição continua válida.

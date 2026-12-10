@@ -1,25 +1,93 @@
-# VII. Entrega e operação
+# 20. Exposição gradual e recuperação
 
-*Projeto de parte · sinopses para redação*
+A versão nova respondeu a todas as consultas sem lançar exceções. A latência parece normal. O grupo exposto ainda não recebeu um estorno em reais. Você aumentaria a exposição? Escreva uma condição para avançar, uma para aguardar e uma para interromper imediatamente.
 
-A revisão aprovou a alteração. Qual versão foi realmente exposta e quem consegue interrompê-la antes que mais usuários sejam afetados?
+O caso de Pedidos tem uma propriedade útil. Uma resposta pode ser rápida, bem formada e economicamente errada. Verificar apenas disponibilidade deixa passar a inversão do sinal. Por outro lado, rejeitar qualquer versão com poucos dados confundiria falta de evidência com evidência de defeito.
 
-## 19. Integridade da entrega
+## Escolha quem corre o risco e quem serve de comparação
 
-Relacionar requisito, revisão testada, artefato e ambiente. Separar geração de código de autorização para publicar. Examinar dependências, origem das instruções, segredos e permissões da integração contínua. Invalidar o parecer se o conteúdo mudar depois da verificação.
+Uma exposição canário encaminha uma parcela do trabalho para a versão candidata enquanto se observa o resultado. A [orientação do Google SRE sobre canários](https://sre.google/workbook/canarying-releases/) discute população, métricas e comparação. A primeira escolha de produto é quem pode sofrer o efeito durante o intervalo de detecção. Se o erro for irreparável, comece por reprodução histórica ou avaliação em sombra sem escrita.
 
-## 20. Exposição gradual e recuperação
+No L10, cada lote tem quatro solicitações sintéticas com o mesmo exemplo de negócio e identificadores de entrega diferentes. Uma recebe a versão nova. Três recebem a estável. Uma leitura adicional da estável processa a mesma entrada da exposta para comparação, sem produzir entrega. Em cada lote há quatro entregas e um par observado. A leitura adicional fica fora do denominador de tráfego atendido.
 
-Escolher um grupo inicial e outro de comparação. Definir sinal técnico e de negócio, janela, volume mínimo, responsável e condição de interrupção. Comparar retorno do binário, desligamento da funcionalidade e reparo de dados. Com pouca observação, manter exposição limitada.
+A repetição deliberada permite comparar rotas com a mesma entrada. Ela não produz quatro clientes independentes. Em um serviço real, escolha a unidade de atribuição. Sortear requisições pode expor o mesmo cliente a duas experiências incompatíveis. Fixar a versão por empresa preserva continuidade, mas poucas empresas grandes podem dominar o resultado. Separe volume, número de unidades independentes e cobertura de operações críticas.
 
-## 21. Incidentes e aprendizagem
+A sombra também tem custo e risco. Garanta que uma cópia de leitura não dispare notificações, escritas ou consumo duplicado de fila. Se ambos os leitores consultarem um preço variável em instantes diferentes, uma divergência pode vir da entrada. Preserve uma referência comum ou classifique o par como inconclusivo.
 
-Reconstruir a sequência entre a primeira decisão errada e o efeito percebido. Estancar o impacto, reconciliar registros e validar recuperação com um consumidor antigo. Transformar a lacuna em teste, decisão ou ferramenta. Retirar instruções que perderam a função.
+## Congele a política antes da primeira janela
 
-## Evidência de aprendizagem
+O relógio da bancada avança em minutos lógicos. Há no máximo quatro lotes, observados a cada dois minutos. A pessoa responsável pela operação pode interromper o grupo. Quem responde pela carteira precisa validar o reparo. O controlador aplica a regra a seguir em ordem.
 
-L08 e L10. Mostrar que outra pessoa identifica o artefato afetado, interrompe a exposição e verifica o estado posterior. Registrar efeitos que a reversão não desfez.
+| Sinal acumulado | Decisão | Motivo |
+|---|---|---|
+| Exceção, valor incorreto, controle divergente ou perda de telemetria | Interromper | Conter dano ou perda de capacidade de observação |
+| Menos de quatro pares ou nenhum estorno explícito em reais | Aguardar sem ampliar | Faltam volume ou cobertura combinados |
+| Quatro pares, incluindo estorno, com sinais íntegros | Avançar para avaliação da próxima etapa | A janela cumpriu o critério didático |
 
-**Leituras.** [Canarying Releases](https://sre.google/workbook/canarying-releases/) e [arquitetura de permissões](https://github.github.com/gh-aw/introduction/architecture/).
+Uma divergência confirmada contra P1 prevalece mesmo no primeiro par. Se a sombra também estiver errada, suspenda a exposição e investigue a referência antes de confiar nela para retorno. Na simulação de controle ruim, a falha é injetada só na observação da sombra. Em produção, se as duas versões estiverem comprometidas, considere pausar o serviço afetado ou oferecer leitura do último estado verificado.
 
-[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)
+Aguardar no fim da janela deixa uma decisão pendente. Fixe um prazo e um responsável para buscar uma amostra adequada ou encerrar o ensaio. Avançar também tem alcance limitado. O programa registra a recomendação e não aumenta tráfego automaticamente.
+
+## Experimente os limites
+
+O painel resume a regra para uma janela. A opção de estorno se aplica quando há ao menos um par. Experimente marcar uma divergência antes de atingir o volume.
+
+<div class="sim" id="canario">
+<label>Pares observados <input id="pares" type="range" min="1" max="8" value="2"> <output id="volume"></output></label>
+<label><input type="checkbox" id="estorno"> Houve estorno em reais</label>
+<label><input type="checkbox" id="diverge"> Uma resposta viola P1</label>
+<label><input type="checkbox" id="cego"> Observação indisponível</label>
+<label><input type="checkbox" id="ruim"> Controle divergente ou erro técnico</label>
+<p id="acao-canario" role="status"></p>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ function decidir(){
+ const n=+el('pares').value;el('volume').value=n;
+ el('acao-canario').textContent=['diverge','cego','ruim'].some(k=>el(k).checked)?'Interromper e investigar. O mínimo não adia a contenção.':n<4||!el('estorno').checked?'Aguardar sem ampliar. Faltam pares ou cobertura do estorno.':'Avançar para a avaliação da próxima etapa.';
+ }
+ el('canario').addEventListener('input',decidir);decidir();
+})();
+</script>
+
+Quatro é um limiar de ensino escolhido para cobrir a pequena carteira. Imagine, sob hipóteses fortes, que cada pedido seja independente e tenha probabilidade constante de 1% de exibir um erro. A chance de observar zero erros em quatro é `0,99⁴`, cerca de 96%. Para que essa chance caia a 5% ou menos seriam necessárias ao menos 299 observações nessas condições. A conta ilustra a fragilidade de uma amostra pequena. Não define um tamanho universal e não se aplica diretamente aos lotes repetidos do laboratório.
+
+Em campo, separe invariantes que exigem parada imediata de sinais ruidosos como latência. Para estes últimos, combine tolerância relevante, referência simultânea, atraso de medição, frequência de inspeção e tratamento de múltiplas consultas. Evite procurar retrospectivamente a janela que justifica uma decisão já tomada.
+
+## L10 · Observe sem conhecer o fim
+
+Use a [prática completa](pratica.zip). Registre sua previsão para cada modo. Abra o diário depois de cada tentativa. Use pastas novas.
+
+```sh
+python3 labs/operacao/ensaio.py curta --modo curta --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py incompleta --modo sem-estorno --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py boa --modo saudavel --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py falha --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py falha --ler
+```
+
+A janela curta termina com dois pares. A incompleta chega a quatro sem estorno. Ambas aguardam. A saudável usa o leitor estável também na rota candidata como controle positivo. Ela avança. No incidente, as três primeiras janelas aguardam. No minuto oito, o estorno de −2 reais produz +200 centavos. A sombra devolve −200. Nenhuma exceção foi necessária.
+
+Há uma entrega divergente entre quatro expostas, uma entre dezesseis atendidas e uma no único estorno exposto. As três frações respondem a perguntas diferentes. A diferença monetária é de 400 centavos, pois o valor passou de −200 a +200. Os números descrevem a bancada e não estimam incidência futura.
+
+## Escolha o alcance do retorno
+
+**Parar a exposição** evita novas atribuições à candidata. Descubra quanto tempo a troca leva a chegar a cada instância e como tratar trabalho em voo. No exercício, o controlador termina o envio e executa uma sonda com a versão estável no minuto nove.
+
+**Desligar uma funcionalidade** pode ser mais rápido se o caminho antigo permanecer exercitado. Verifique se a opção afeta leitores, escritores e processos em segundo plano. Uma interface antiga sobre dados novos ainda pode errar.
+
+**Voltar o artefato** exige confirmar a identidade da versão anterior, a compatibilidade com os dados e a possibilidade de reativar dependências. Se a volta destruir informação, preserve a ponte ou faça uma correção adiante.
+
+**Reparar entregas** exige localizar efeitos já observados e seus consumidores. A sonda seguinte ter acertado não altera um CSV recebido ontem. O [capítulo 21](incidentes.qmd) começa com essa diferença.
+
+<details>
+<summary>Exercício comentado · Interromper sempre seria mais seguro?</summary>
+
+Uma política que interrompe no primeiro lote contém alguns erros cedo. Como avaliá-la?
+
+Inclua a rota saudável, as duas janelas insuficientes e o incidente tardio. No verificador completo ela acerta 7/11 cenários, incluindo três recusas de integridade que acontecem antes de consultar a política. Ela perde a oportunidade de aprender nas janelas válidas. Informe separadamente efeitos indevidos, interrupções desnecessárias e ausência de evidência. Um placar agregado não decide o apetite de risco.
+
+</details>
+
+**Entrega do capítulo.** Registre grupo, comparação, sinais, denominadores, janela, autoridade de interrupção, alternativa de retorno e evidência necessária para reabrir. Preserve a pasta `falha` para o próximo exercício.

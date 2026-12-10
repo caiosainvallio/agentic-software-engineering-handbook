@@ -1,0 +1,73 @@
+[
+  {
+    "ensaio": "L06 composição",
+    "saida": 0,
+    "observacoes": [
+      "A+B [12, 12, 375, -2]",
+      "retorno [12, 1200, 375, -200]"
+    ]
+  },
+  {
+    "ensaio": "L08 autorização",
+    "saida": 0,
+    "observacoes": [
+      "15/15 casos · 0 gravações indevidas"
+    ]
+  },
+  {
+    "ensaio": "L09 inicial",
+    "saida": 1,
+    "observacoes": [
+      "3/10 retomadas",
+      "FALHOU depois enviar efeitos 1"
+    ]
+  },
+  {
+    "ensaio": "L09 referência",
+    "saida": 0,
+    "observacoes": [
+      "10/10 retomadas",
+      "PASSOU depois confirmar efeitos 1",
+      "PASSOU outra-base revisar efeitos 1"
+    ]
+  },
+  {
+    "ensaio": "L10 inicial",
+    "saida": 1,
+    "observacoes": [
+      "4/11 cenários",
+      "FALHOU incidente avancar 4 entregas"
+    ]
+  },
+  {
+    "ensaio": "L10 referência",
+    "saida": 0,
+    "observacoes": [
+      "11/11 cenários",
+      "Conferência externa íntegra após duas recuperações"
+    ]
+  },
+  {
+    "ensaio": "Regressão na candidata",
+    "saida": 1,
+    "observacoes": [
+      "2/4 conversões",
+      "200 esperado -200"
+    ]
+  },
+  {
+    "ensaio": "Regressão na estável",
+    "saida": 0,
+    "observacoes": [
+      "4/4 conversões"
+    ]
+  },
+  {
+    "ensaio": "Interromper sempre",
+    "saida": 1,
+    "observacoes": [
+      "7/11 cenários",
+      "FALHOU saudavel"
+    ]
+  }
+]

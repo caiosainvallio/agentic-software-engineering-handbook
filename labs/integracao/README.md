@@ -22,3 +22,5 @@ Execute `python3 labs/integracao/matriz.py` na raiz. O comando combina dois form
 Para investigar o incidente, use o [L04](../ambiente/README.md). Compare a consulta direta ao acervo, o rastro por pedido e os bytes do CSV. Escreva uma recomendação de integração que indique qual leitor deve continuar disponível depois da primeira gravação nova.
 
 **Limite.** A primeira rodada combina funções. A segunda acrescenta persistência, serialização e troca de versão. Nenhuma reproduz consumidores externos ou implantação em produção. Desligar o exportador novo ainda deixa o problema de ler o histórico.
+
+Na [troca de plantão](../../book/plantao.qmd), execute `python3 labs/integracao/concorrencia.py` na raiz. Duas tarefas usam cópias separadas. O integrador testa a composição e o retorno. Explique por que o sucesso do ensaio exige reter a combinação.

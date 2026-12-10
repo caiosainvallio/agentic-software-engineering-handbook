@@ -1,6 +1,6 @@
 # Laboratórios
 
-O [plano das doze oficinas](../book/laboratorios.qmd) descreve pré-condições, falhas e critérios de conclusão. Nove funcionam localmente com Python 3.11+ e base IANA. A Agenda e L05 usam portas de loopback. A [oficina integrada](../book/oficina.qmd) orienta a passagem entre sessões. A [oficina de manutenção](../book/manutencao.qmd) liga Pedidos à migração da Agenda. Leia o pedido, tente corrigir uma cópia e consulte a referência depois.
+O [plano das doze oficinas](../book/laboratorios.qmd) descreve pré-condições, falhas e critérios de conclusão. Onze funcionam localmente com Python 3.11+ e base IANA. A Agenda e L05 usam portas de loopback. A [oficina integrada](../book/oficina.qmd) orienta a passagem entre sessões. A [oficina de manutenção](../book/manutencao.qmd) liga Pedidos à migração da Agenda. A [troca de plantão](../book/plantao.qmd) combina L06, L08, L09 e L10. Leia o pedido, tente corrigir uma cópia e consulte a referência depois.
 
 | Oficina disponível | Competência |
 |---|---|
@@ -12,6 +12,8 @@ O [plano das doze oficinas](../book/laboratorios.qmd) descreve pré-condições,
 | [L06 · Pedidos](integracao/README.md) | Cruzar versões persistidas e demonstrar o retorno |
 | [L07 · Revisão](revisao/README.md) | Revisar três diffs e medir dois tipos de erro |
 | [L08 · Autoridade](autoridade/README.md) | Conferir o efeito no destino sob repetição, alteração e revogação |
+| [L09 · Retomada](retomada/README.md) | Conciliar a gravação em outro processo e revalidar a base |
+| [L10 · Operação](operacao/README.md) | Limitar exposição, reparar uma entrega e conferir o consumidor |
 | [L11 · Campo](campo/README.md) | Contabilizar desistências e interpretar o denominador |
 
 Os arquivos de solução e verificação são públicos dentro do pacote didático. Não os trate como avaliação inédita. Os verificadores executam código local de confiança sem isolamento. Execute os comandos na raiz do pacote.

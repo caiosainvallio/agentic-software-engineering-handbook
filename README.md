@@ -1,13 +1,14 @@
 # Agentic Software Engineering Handbook
 
-**Engenharia de software com agentes · Edição 0.3 · 10 de dezembro de 2026**
+**Engenharia de software com agentes · Edição 0.4 · 10 de dezembro de 2026**
 
-Uma carteira de pedidos fecha com o saldo errado, embora os testes estejam verdes. Que informação você entregaria a um agente para investigar? Como provar que a correção preserva pedidos antigos? Quem pode autorizar a gravação do resultado?
+Uma sessão foi interrompida. O destino já recebeu a entrega? Duas propostas passaram nos testes. Podem entrar juntas? A versão anterior voltou a atender pedidos. Quem corrige os relatórios emitidos durante o incidente?
 
-**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/pratica.zip) · [Desafio de Pedidos](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/pedidos.zip) · [Desafio da Agenda](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/desafio.zip) · [Verificações](VERIFICACAO.md)
+**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.4.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.4.0/pratica.zip) · [Desafio de Pedidos](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.4.0/pedidos.zip) · [Desafio da Agenda](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.4.0/desafio.zip) · [Verificações](VERIFICACAO.md)
 
-## Dois percursos
+## Três percursos
 
+- **[Troca de plantão](book/plantao.qmd)** reúne as partes VI e VII. Use a prática completa, incluindo a [ficha de passagem](labs/operacao/ficha.md). Interrompa um processo, recupere o recibo, limite a exposição e comprove o reparo com o cliente CSV.
 - **[Manutenção de um sistema existente](book/manutencao.qmd)** reúne as partes III e IV. Para investigar sem conhecer a solução, entregue apenas o desafio de Pedidos a quem vai corrigir. Reserve o pacote completo para quem conduz. A oficina passa por uma migração em cópia da Agenda e termina conferindo a gravação de uma prévia em um destino simulado.
 - **[Primeira entrega](book/oficina.qmd)** reúne as partes II e V. Comece com uma entrevista simulada, escreva um contrato, corrija a consulta da Agenda e revise três propostas de código.
 
@@ -17,14 +18,17 @@ Uma carteira de pedidos fecha com o saldo errado, embora os testes estejam verde
 | III · Arquitetura e evolução | [7. Leitura de legado](book/arquitetura.qmd) · [8. Fronteiras e decisões](book/fronteiras.qmd) · [9. Migração e retorno](book/migracao.qmd) |
 | IV · Ambiente e contexto | [10. Conhecimento do repositório](book/ambiente.qmd) · [11. Reprodução](book/reproducao.qmd) · [12. Ferramentas e autoridade](book/autoridade.qmd) |
 | V · Implementação e verificação | [13. Implementação](book/verificacao.qmd) · [14. Aceite](book/piloto.qmd) · [15. Revisão](book/revisao.qmd) |
+| VI · Coordenação e autonomia | [16. Delegação](book/coordenacao.qmd) · [17. Integração](book/integracao.qmd) · [18. Retomada](book/retomada.qmd) |
+| VII · Entrega e operação | [19. Integridade](book/integridade.qmd) · [20. Exposição gradual](book/operacao.qmd) · [21. Incidentes](book/incidentes.qmd) |
 
-O [programa editorial](ESTRUTURA.md) tem 12 de 24 capítulos desenvolvidos e [9 de 12 laboratórios](labs/README.md) executáveis. As [duas skills](skills/README.md) seguem em estudo.
+O [programa editorial](ESTRUTURA.md) tem 18 de 24 capítulos desenvolvidos e [11 de 12 laboratórios](labs/README.md) executáveis. As [duas skills](skills/README.md) seguem em estudo.
 
-## Reproduzir a manutenção
+## Reproduzir os exercícios
 
-Na raiz do pacote completo ou do repositório, use Python 3.11+ com SQLite e dados de fusos IANA. Os verificadores executam código local de confiança. O primeiro comando cruza versões de [Pedidos](pedidos/README.md). O segundo reproduz os 16 controles da oficina, incluindo falhas esperadas.
+Na raiz do pacote completo ou do repositório, use Python 3.11+ com SQLite e dados de fusos IANA. Os verificadores executam código local de confiança. O primeiro comando reproduz os nove controles da troca de plantão, incluindo falhas esperadas. Os seguintes cruzam versões de [Pedidos](pedidos/README.md) e reproduzem os 16 controles da oficina de manutenção.
 
 ```sh
+python3 scripts/operacao.py
 python3 labs/integracao/matriz.py
 python3 scripts/manutencao.py
 ```

@@ -1,0 +1,93 @@
+# 21. Do incidente à mudança de engenharia
+
+No minuto nove, a sonda do leitor estável devolve −200. A equipe considera encerrar o incidente. Uma analista abre a carteira e continua vendo +200 em uma linha. As duas observações são verdadeiras. Qual delas deve orientar o próximo comunicado?
+
+A primeira descreve uma consulta nova. A segunda descreve uma entrega persistida. Informe que a exposição foi interrompida, declare qual efeito ainda está em investigação e combine quando atualizar a situação. “Tudo normal” impediria a analista de distinguir um arquivo já corrigido de outro que precisa ser substituído.
+
+## Organize decisões enquanto ainda há incerteza
+
+Em uma ocorrência pequena, a mesma pessoa pode coordenar, operar e comunicar. Mesmo assim, nomear as funções ajuda a perceber tarefas sem dono. O [guia de resposta a incidentes do Google SRE](https://sre.google/workbook/incident-response/) discute essa distribuição.
+
+- A **coordenação** delimita o impacto conhecido, mantém a sequência de decisões e define a próxima atualização. Pode interromper trabalhos concorrentes que alterariam a evidência.
+- A **operação** controla exposição, preserva os registros necessários, testa o retorno e executa somente reparos autorizados.
+- A **comunicação** distingue usuários possivelmente expostos de casos confirmados, fornece orientação de uso e solicita confirmação de consumidores externos.
+- O **responsável pelo domínio** confirma a interpretação monetária e a forma aceitável de correção.
+
+Um agente pode ordenar eventos e sugerir hipóteses com referências. O controlador precisa verificar identidade e autoridade para cada mudança. Se dois agentes sugerirem reparos, mantenha um único dono da aplicação e uma chave por entrega. Evite incluir carteiras inteiras em uma conversa de incidente quando bastam identificadores, horários e totais.
+
+## Reconstrua a primeira divergência
+
+Use a pasta `falha` do [capítulo 20](operacao.qmd). Se começar aqui, extraia a [prática](pratica.zip) e execute a primeira linha uma única vez em pasta nova. Antes de reparar, anote o identificador da entrega divergente.
+
+```sh
+python3 labs/operacao/ensaio.py falha --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py falha --ler
+```
+
+| Minuto lógico | Observação reproduzível | Decisão possível |
+|---|---|---|
+| 0 | Conteúdo, revisão e destino coincidem com a pré-verificação | Iniciar apenas o grupo limitado |
+| 2, 4 e 6 | P1, P2 e P3 coincidem com os valores esperados | Aguardar cobertura |
+| 8 | A entrega `4-0` contém +200. A sombra lê −200 | Interromper e preservar a linha |
+| 9 | O ensaio registra retorno e a sonda estável lê −200 | Investigar o passado antes de encerrar |
+| 10 | A releitura identifica `4-0` | Conferir a abrangência do reparo |
+| 11 | Uma correção registra −200 para a mesma entrega | Validar a projeção consumida |
+| 12 | A conferência encontra zero divergências pendentes | Encerrar a parcela coberta pela bancada |
+
+As três últimas linhas só aparecem após a recuperação. O primeiro erro observado e a detecção coincidem no minuto oito porque a medição é síncrona. A contenção leva um minuto desde a detecção. A conferência final leva quatro desde a detecção e três desde o retorno. São intervalos programados de um incidente sintético. Não os apresente como tempo médio nem como desempenho da equipe.
+
+### Teste explicações concorrentes
+
+Uma hipótese atribui a diferença à entrada ter perdido a unidade. Outra atribui o erro ao leitor. Inspecione o corpo persistido e a identidade da rota em uma conexão independente.
+
+```sh
+python3 -c "import sqlite3; d=sqlite3.connect('file:falha/operacao.sqlite?mode=ro',uri=True); print(d.execute('select id,rota,sha,corpo,valor from entregas where pedido=? order by id',('E4',)).fetchall())"
+```
+
+As quatro entradas de E4 carregam o mesmo valor negativo e a unidade real. Apenas a rota nova inverte o sinal. A função de `candidata.py` toma o valor absoluto na conversão explícita. Uma venda positiva e um estorno já em centavos passam por esse defeito sem denunciá-lo. A cadeia causal inclui a escolha dos exemplos de pré-verificação e a possibilidade de uma resposta semanticamente errada parecer tecnicamente normal.
+
+## Corrija uma entrega sem apagar a história
+
+Uma correção por código de pedido atingiria também as três respostas corretas de E4. A unidade de reparo é o identificador da entrega. Em um serviço com múltiplos clientes, inclua também o escopo da conta e a versão do efeito. Faça primeiro uma seleção de leitura, confira a contagem com outra fonte e congele o conjunto autorizado. Se o conjunto crescer enquanto você trabalha, abra uma nova decisão.
+
+No L10, o operador executa uma recuperação local deliberada. O comando confere o hash do leitor de retorno e exige uma interrupção por divergência com sinal e controle utilizáveis. A releitura precisa concordar com o valor esperado antes de gravar. A transação preserva `entregas`, acrescenta uma linha em `reparos` e verifica a visão `carteira`, que mantém a coluna inteira em centavos para o consumidor anterior.
+
+```sh
+python3 labs/operacao/consumidor.py falha
+python3 labs/operacao/ensaio.py falha --recuperar
+python3 labs/operacao/ensaio.py falha --recuperar
+python3 labs/operacao/consumidor.py falha
+python3 labs/operacao/ensaio.py falha --ler
+```
+
+O mesmo cliente CSV consulta a visão antes e depois, sem conhecer a tabela de correções. A primeira recuperação informa um reparo. A segunda informa zero e volta a procurar divergências. A entrega original continua com +200. A projeção devolve −200. O campo de reparo contém o valor substituto. Em um livro contábil que exigisse lançamentos compensatórios, a diferença seria −400. Gravar −400 como valor substituto seria outro erro.
+
+O verificador abre outra conexão e compara as dezesseis linhas com expectativas próprias. Ele também exige a permanência do original. O desenho não alcança uma cópia exportada antes do reparo, nem consumidores que consultem diretamente a tabela antiga. Na presença desses caminhos, mantenha o incidente aberto para cada destino sem confirmação. Se o reparo falhar, suspenda novas tentativas automáticas, preserve a seleção e descubra quais efeitos foram confirmados antes de repetir.
+
+## Faça o incidente mudar uma decisão futura
+
+O [guia de retrospectivas do Google SRE](https://sre.google/workbook/postmortem-culture/) incentiva registrar condições que tornaram a decisão razoável e acompanhar ações corretivas. “O revisor deveria ter percebido” é insuficiente. A revisão dispunha de três vendas e de uma prova de identidade. Faltava uma observação que distinguisse conversão assinada de valor absoluto.
+
+```sh
+python3 labs/operacao/regressao.py labs/operacao/candidata.py
+python3 labs/operacao/regressao.py pedidos/leitura.py
+```
+
+A regressão conserva a venda, testa o estorno antigo, reproduz E4 e acrescenta −7 reais para evitar uma correção especial para −2. A candidata acerta 2/4 e a estável 4/4. Conserve a versão defeituosa como controle negativo. O ensaio histórico intencionalmente mantém a pré-verificação incompleta para permitir reproduzir o incidente. Em uma entrega nova, execute a regressão antes de autorizar exposição.
+
+| Ação proposta | Responsável e momento | Prova de conclusão |
+|---|---|---|
+| Incluir estornos na decisão de aceite | Mantenedor de P1 antes da próxima versão | Reprovação da candidata e aprovação da alternativa |
+| Identificar consumidores fora da visão | Operação antes de declarar recuperação externa | Lista conciliada ou lacuna comunicada |
+| Retirar orientação manual redundante | Responsável pelo guia depois de tornar o teste obrigatório | Uma sessão nova encontra o comando e detecta a inversão |
+
+<details>
+<summary>Exercício comentado · Um consumidor ainda lê a tabela original</summary>
+
+A visão foi corrigida e a operação recebeu uma confirmação de leitura correta. Outro consumidor lê diretamente entregas. É seguro encerrar?
+
+Encerre somente a parcela observada. Identifique quais exportações o segundo consumidor produziu, em qual intervalo e para quem. Combine uma substituição ou compensação com o responsável e peça uma leitura posterior. Se o destino não puder ser observado, comunique a incerteza e registre quem assume a pendência. Alterar a linha original destruiria parte da evidência usada para identificar os arquivos afetados.
+
+</details>
+
+**Entrega da parte VII.** Escreva uma atualização durante a contenção e outra após a conferência. Anexe linha do tempo, impacto com denominadores, risco residual, reparo repetido e regressão que teria mudado a decisão inicial. A [oficina de operação](plantao.qmd) reúne todo o percurso.

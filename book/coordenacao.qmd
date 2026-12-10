@@ -1,25 +1,90 @@
-# VI. Coordenação e autonomia
+# 16. Quando delegar outra decisão?
 
-*Projeto de parte · sinopses para redação*
+A equipe de Pedidos recebeu duas propostas. A primeira economiza espaço em eventos de valor inteiro em reais. A segunda simplifica o leitor que produz o relatório. Há duas sessões disponíveis e uma pessoa para revisar. Você abriria as duas agora? Escreva o que cada uma precisaria devolver para que a resposta fosse sim.
 
-Dois agentes podem trabalhar em arquivos diferentes e produzir uma integração incorreta sem conflito textual. A primeira pergunta é qual dependência os dois compartilham.
+Uma solução tentadora cria um planejador, dois programadores, um revisor e um supervisor. Distribui o pedido e pede ao supervisor uma síntese. Se todos consultarem a mesma amostra antiga, podem concordar com a entrega errada. Ter cinco relatos concordantes informa pouco quando todos dependem da mesma observação.
 
-## 16. Fluxos e agentes
+A pergunta útil para desenhar o trabalho é **qual decisão muda quando chega uma observação nova?** Se a resposta já está fixada por contrato, podemos implementar a transição em código. Se depende de descobrir como outros consumidores interpretam um evento, alguém precisa investigar e talvez voltar com uma pergunta.
 
-Separar etapas conhecidas, como compilar, das que dependem da observação anterior, como escolher uma hipótese de diagnóstico. Comparar uma sessão, uma sequência fixa e delegação concorrente. Definir limite de tentativas, orçamento agregado, saída por incerteza e responsável pela decisão pendente.
+## Desenhe primeiro uma execução inteira
 
-## 17. Concorrência e integração
+Na [oficina de manutenção](manutencao.qmd), P2 aparece como 12 em duas representações. Uma sessão pode seguir a entrada até o arquivo, descobrir onde a unidade desaparece, escolher uma hipótese concorrente e propor a menor correção. O programa pode preparar a carga, executar a proposta em cópia, comparar a carteira e interromper diante de uma divergência. A pessoa responsável pelo contrato decide se outra interpretação é admissível.
 
-Desenhar o grafo das tarefas. Reservar uma cópia de trabalho por alteração, identificar contratos compartilhados e executar a suíte sobre a combinação efetiva. Comparar tempo no caminho mais longo com custo de todas as tentativas. Parar de abrir tarefas quando a revisão acumula trabalho demais.
+| Transição | Quem decide | Evidência e saída se faltar |
+|---|---|---|
+| Recebida → delimitada | Responsável por Pedidos | P1, acervo e consumidor afetado. Devolver dúvida de produto se a unidade estiver indefinida |
+| Delimitada → reproduzida | Investigador | Entrada, comando e primeira divergência. Parar se a base for outra |
+| Reproduzida → proposta | Autor | Correção pequena e teste que falha antes. Devolver conflito de escopo ao responsável |
+| Proposta → verificada | Controlador | Composição identificada e resultado de verificador externo. Reter se faltar um grupo |
+| Verificada → prévia registrada | Destino autorizado | Concessão vigente e recibo. Conciliar uma resposta perdida |
 
-## 18. Interrupção e retomada
+O desenho mais simples usa uma sessão para as duas decisões investigativas e programas para verificações repetíveis. Um erro de compilação conhecido pode voltar diretamente ao autor com a linha que falhou. Se o teste exigir mudar P1, voltar ao autor com “tente novamente” só consome orçamento.
 
-Persistir identificador da demanda, revisão, efeitos confirmados, dúvida e próxima verificação. Se houver interrupção após criar uma proposta externa, procurar o recibo antes de repetir. Revalidar a base e testar uma retomada por outra ferramenta sem compartilhar contexto privado.
+## Quatro alternativas para o mesmo pedido
 
-## Evidência de aprendizagem
+**Uma sessão.** É uma boa primeira referência quando as escolhas dividem contexto. A pessoa que entendeu a semântica da unidade aproveita esse conhecimento ao escrever a regressão. O risco é repetir a própria interpretação no teste. Entregar exemplos independentes ao verificador reduz esse risco com pouco custo de passagem.
 
-L06 e L09. Detectar um conflito semântico e recuperar uma sessão interrompida preservando um único efeito no destino sintético.
+**Sequência fixa.** Preparar, reproduzir, propor, verificar e registrar têm dependências previsíveis. Um programa escolhe a transição pelas saídas. Pode haver um modelo dentro de uma etapa. É possível repetir a preparação sem pagar outra interpretação do requisito.
 
-**Leituras.** [Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), [Symphony](https://github.com/openai/symphony/blob/main/SPEC.md) e [Anthropic](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents).
+**Consultas simultâneas.** Um investigador lê o caminho de escrita e outro inventaria consumidores antigos. Ambos recebem a mesma revisão e só leem. Cada um devolve evidência com localização. Quem integra resolve divergências e conserva uma pergunta aberta se os inventários não cobrem o mesmo período. Aqui a concorrência pode valer o custo de preparar duas cópias.
 
-[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)
+**Delegação dinâmica.** A investigação descobre um exportador que ninguém conhecia. Se houver orçamento e permissão de leitura, o coordenador pode abrir uma pergunta específica sobre ele. Quando essa bifurcação é rara, uma pausa humana pode ser mais econômica do que manter um coordenador autônomo em todas as tarefas.
+
+A [taxonomia da Anthropic](https://www.anthropic.com/research/building-effective-agents) ajuda a separar caminhos predefinidos de escolhas feitas durante a execução. O [relato da Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) permite estudar como uma equipe combinou etapas programadas e etapas de agente. O que vale transferir para Pedidos é a pergunta sobre quem controla cada transição. A escala e a infraestrutura do relato precisam de justificativa local.
+
+## Delegue uma pergunta que possa voltar sem resposta
+
+Uma tarefa secundária pode terminar com evidência, incerteza ou impedimento. Em qualquer dos três estados, o coordenador conserva a responsabilidade pela integração. Uma transferência de controle é mais exigente. O sucessor precisa receber também as pendências, verificar a autoridade e saber que o executor anterior perdeu o direito de escrever.
+
+```json
+{
+  "tarefa": "T17/leitores",
+  "base": "r1",
+  "pergunta": "Quem interpreta o valor sem consultar a unidade?",
+  "permitido": ["ler a copia", "executar a consulta local"],
+  "limite_de_consultas": 2,
+  "devolver": ["consumidor", "evidencia", "lacuna"],
+  "se_insuficiente": "devolver ao integrador sem editar"
+}
+```
+
+Na prática, substitua r1 por uma referência verificável, incluindo alterações locais relevantes. O [capítulo 19](integridade.qmd) trata da identidade do conteúdo. O pedido acima comunica o limite. O controlador precisa restringir as ferramentas e debitar o uso. Um texto pedindo duas consultas dificilmente limita chamadas internas de outra ferramenta.
+
+## Reserve a integração antes de abrir trabalho
+
+Suponha dez unidades de custo para uma demanda. Reserve três para composição e revisão. A reprodução consome duas. Restam cinco para investigar. A recebe duas e B recebe três. Se B consumir três e pedir mais uma, o saldo livre é zero mesmo que o painel ainda mostre a reserva. Aguarde a devolução do saldo de A ou peça nova decisão. Um cancelamento solicitado ainda pode gerar cobrança.
+
+Uma política possível para o exercício permite uma correção por divergência reproduzida e encerra a tentativa se o mesmo erro voltar sem evidência nova. Use também um prazo de parede para silêncio e um teto global de custo. Ao vencer, cancele novas atribuições, preserve o estado e classifique separadamente respostas tardias e efeitos incertos. O integrador pode ler um achado tardio como pista para outra revisão. Aplicá-lo diretamente à base atual exigiria nova verificação.
+
+A [especificação do Symphony](https://github.com/openai/symphony/blob/main/SPEC.md) oferece um exemplo de atribuição, acompanhamento e reconciliação. Experimente separar o estado da demanda no quadro, o processo em execução e o resultado persistido no destino. Um cartão encerrado pode coexistir com um processo vivo e uma gravação ainda desconhecida.
+
+## O que o coordenador faz com duas respostas plausíveis?
+
+Imagine as devoluções abaixo. São exemplos construídos para revisar a decisão do coordenador.
+
+> A · Li a gravação em `pedidos/fluxo.py`. Na forma mista, P2 conserva unidade explícita. Posso habilitar essa escrita na próxima versão.
+>
+> B · Executei a consulta antiga com o leitor simplificado. Todas as linhas coincidem. Posso retirar a conversão por unidade.
+
+Separe em cada resposta a constatação da recomendação. A primeira sessão não demonstrou quais leitores receberão a escrita. A segunda não demonstrou que todo acervo futuro conservará a representação antiga. Uma síntese que aprove ambas extrapola as duas observações.
+
+O coordenador pode transformar a discordância em trabalho finito. Solicite a uma rotina a leitura de P2 na combinação proposta e a comparação com P1. Se divergir, retenha a junção e devolva ao autor o menor exemplo. Se coincidir, rode o restante da matriz, incluindo estorno e unidade desconhecida. Se o contrato estiver ambíguo, devolva a decisão de significado ao produto. Criar uma terceira sessão para votar nas recomendações manteria a mesma lacuna de cobertura.
+
+Uma regra útil para revisar a própria arquitetura é apagar mentalmente um dos agentes. Se tudo o que falta puder ser reconstruído de uma consulta conhecida, implemente essa consulta no controlador. Preserve a delegação quando ela trouxer uma decisão que depende de evidência ainda desconhecida ou uma redução de prazo que compense o custo de integrar.
+
+## Como decidir se a divisão merece permanecer
+
+Selecione famílias de manutenção antes do ensaio. Compare a sessão única com a divisão de leitura usando a mesma base, orçamento, aceite e autoridade. Alterne as condições entre tarefas comparáveis para reduzir memória da solução. Conte preparação, espera, integração, reaberturas e abandonos. Registre a cauda do tempo até aceite e o custo por aceite segundo o [protocolo de campo](campo.qmd). Preserve tarefas que excederam o prazo no denominador de tentativas.
+
+Uma hipótese refutável seria que separar o inventário reduz espera nas mudanças com muitos consumidores sem aumentar falsas aprovações. Se a maior parte da espera migrar para a revisão, retire a divisão ou limite a entrada. Se só uma pergunta recorrente consumir tempo, experimente primeiro um índice de consumidores verificável.
+
+<details>
+<summary>Exercício comentado · Uma resposta silenciosa e outra atrasada</summary>
+
+A termina sem encontrar leitores externos. B fica em silêncio. O prazo acaba, a base muda e B responde que encontrou uma exportação. O coordenador pode aceitar a versão antiga?
+
+Registre cobertura parcial no prazo. Preserve o achado de B com revisão e hora. Verifique se aquela exportação existe na base nova e se depende da interpretação alterada. Reabra apenas as conclusões dependentes e contabilize o custo tardio. A ausência de achados de A era limitada ao escopo pesquisado. Nenhuma das respostas concede permissão de gravação.
+
+</details>
+
+**Entrega do capítulo.** Desenhe a menor sequência capaz de concluir a demanda. Para cada delegação adicional, nomeie a decisão variável, a reserva, o dono da integração e a observação que eliminaria a divisão. No [capítulo 17](integracao.qmd), teste a composição antes de confiar nas duas respostas.

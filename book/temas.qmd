@@ -1,6 +1,6 @@
 # Mapa temático
 
-Abra uma parte para escolher a decisão que precisa tomar. As partes II a V têm capítulos completos. A [primeira entrega](oficina.qmd) combina II e V. A [oficina de manutenção](manutencao.qmd) combina III e IV. As quatro partes restantes apresentam sinopses. Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
+Abra uma parte para escolher a decisão que precisa tomar. As partes II a VII têm capítulos completos. A [primeira entrega](oficina.qmd) combina II e V. A [oficina de manutenção](manutencao.qmd) combina III e IV. A [troca de plantão](plantao.qmd) combina VI e VII. As duas partes restantes apresentam sinopses. Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
 
 <details>
 <summary>I. Trabalho e delegação</summary>
@@ -82,9 +82,9 @@ L01, L05 e L07. Produzir um parecer que uma terceira pessoa consiga contestar ex
 
 Dois agentes podem trabalhar em arquivos diferentes e produzir uma integração incorreta sem conflito textual. A primeira pergunta é qual dependência os dois compartilham.
 
-16. Fluxos e agentes
-17. Concorrência e integração
-18. Interrupção e retomada
+16. [Fluxos e agentes](coordenacao.qmd)
+17. [Concorrência e integração](integracao.qmd)
+18. [Interrupção e retomada](retomada.qmd)
 
 L06 e L09. Detectar um conflito semântico e recuperar uma sessão interrompida preservando um único efeito no destino sintético.
 
@@ -97,13 +97,13 @@ L06 e L09. Detectar um conflito semântico e recuperar uma sessão interrompida 
 
 A revisão aprovou a alteração. Qual versão foi realmente exposta e quem consegue interrompê-la antes que mais usuários sejam afetados?
 
-19. Integridade da entrega
-20. Exposição gradual e recuperação
-21. Incidentes e aprendizagem
+19. [Integridade da entrega](integridade.qmd)
+20. [Exposição gradual e recuperação](operacao.qmd)
+21. [Incidentes e aprendizagem](incidentes.qmd)
 
 L08 e L10. Mostrar que outra pessoa identifica o artefato afetado, interrompe a exposição e verifica o estado posterior. Registrar efeitos que a reversão não desfez.
 
-[Explorar esta parte](operacao.qmd)
+[Explorar esta parte](integridade.qmd)
 
 </details>
 

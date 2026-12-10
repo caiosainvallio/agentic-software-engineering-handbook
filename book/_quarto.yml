@@ -5,7 +5,7 @@ project:
 lang: pt-BR
 book:
   title: "Engenharia de software com agentes"
-  subtitle: "Agentic Software Engineering Handbook · Edição 0.3"
+  subtitle: "Agentic Software Engineering Handbook · Edição 0.4"
   search: true
   page-navigation: true
   sidebar:
@@ -22,12 +22,16 @@ book:
       chapters: [ambiente.qmd, reproducao.qmd, autoridade.qmd]
     - part: "V. Implementação e verificação"
       chapters: [verificacao.qmd, piloto.qmd, revisao.qmd]
+    - part: "VI. Coordenação e autonomia"
+      chapters: [coordenacao.qmd, integracao.qmd, retomada.qmd]
+    - part: "VII. Entrega e operação"
+      chapters: [integridade.qmd, operacao.qmd, incidentes.qmd]
     - part: "Prática e avaliação"
-      chapters: [oficina.qmd, manutencao.qmd, laboratorios.qmd, habilidades.qmd, campo.qmd]
+      chapters: [oficina.qmd, manutencao.qmd, plantao.qmd, laboratorios.qmd, habilidades.qmd, campo.qmd]
     - part: "Pesquisa e modelos de trabalho"
       chapters: [pesquisa.qmd, fabricas.qmd]
     - part: "Demais partes em planejamento"
-      chapters: [trabalho.qmd, coordenacao.qmd, operacao.qmd, adocao.qmd]
+      chapters: [trabalho.qmd, adocao.qmd]
   appendices: [leitura.qmd, referencias.qmd]
 format:
   html:

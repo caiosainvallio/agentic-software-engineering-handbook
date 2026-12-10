@@ -1,6 +1,6 @@
-# Registro de verificação · edição 0.3
+# Registro de verificação · edição 0.4
 
-10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.2](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.2.0/VERIFICACAO.md).
+10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.3](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.3.0/VERIFICACAO.md).
 
 ## Parte II · Descoberta, contrato e fatias
 
@@ -33,11 +33,27 @@ Esses números descrevem casos construídos. L04 testa se as condições estão 
 
 Também foram preservados L06, em que duas mudanças isoladas passam e a composição inicial falha, e L11, em que descartar 55 minutos de abandono distorce o custo por aceite. A referência encontra 40 minutos em B.
 
+## Partes VI e VII · Troca de plantão
+
+Execute `python3 scripts/operacao.py` na raiz da prática extraída. O [registro](labs/evidencia-operacao.json) congela códigos e sinais de nove controles. A opção de manutenção `--registrar` substitui o registro após revisão. Os resultados descrevem cenários construídos, sem agentes reais ou promoção de software em produção.
+
+| Ensaio | Resultado e contraprova |
+|---|---|
+| L06 e L08 | Dois processos testam árvores separadas. Ambas preservam a carteira. A junção altera P2 e E4. O retorno recupera ambas as linhas. O destino do L08 continua recusando gravações indevidas nos 15 casos de autorização. |
+| L09 | A política inicial passa em 3/10 e a referência em 10/10. O processo termina com 75 antes ou depois da transação. Outro processo consulta o destino. O verificador exige a decisão, a nota e o efeito. Mudança de base invalida o aceite apesar do recibo válido. |
+| L10 | A política inicial passa em 4/11, interromper sempre em 7/11 e a referência em 11/11. Três casos exercitam o controle anterior à política. A mudança de conteúdo, revisão ou ambiente impede iniciar. |
+| Incidente | Uma entre quatro entregas expostas diverge, em dezesseis atendidas. A sonda posterior acerta antes do reparo. Duas recuperações criam uma única correção. O cliente CSV lê as dezesseis linhas antes e depois. O original permanece consultável. |
+| Regressão | A candidata que passou nas três vendas iniciais acerta 2/4 conversões na nova prova. A estável acerta 4/4. |
+
+A suíte de 16 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
+
+Na revisão local da edição, 49 comandos dos novos capítulos e da oficina foram executados a partir da prática extraída, incluindo saídas 1 e 75 deliberadas. O capítulo 21 reutilizou a pasta do capítulo 20. Esse percurso manual complementa os controles automatizados.
+
 ## Repetir a verificação
 
 - `make check` verifica numeração, navegação e destinos locais nos textos, gera os três pacotes de prática, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
-- `make build` também renderiza o livro, verifica as 27 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os três pacotes também disponíveis separadamente.
-- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os seis experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
+- `make build` também renderiza o livro, verifica as 32 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os três pacotes também disponíveis separadamente.
+- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os nove experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
 
 ## Limites
 

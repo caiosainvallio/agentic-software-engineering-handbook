@@ -116,3 +116,5 @@ Confirme se a prioridade é observável e qual contrato está vigente. Construa 
 </details>
 
 **Entrega da parte V.** Um parecer vinculado à revisão, uma regressão que falha pelo motivo certo, uma alternativa válida e uma lista de decisões ainda abertas. Compare com a proposta da [skill de revisão](habilidades.qmd). O passo seguinte é testar a transferência para uma demanda inédita.
+
+**Próxima decisão.** O [capítulo 16](coordenacao.qmd) examina quando dividir o trabalho e quem responde pela composição.

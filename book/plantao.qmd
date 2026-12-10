@@ -1,0 +1,114 @@
+# Oficina de operação · A troca de plantão
+
+Uma equipe precisa decidir se pode expor uma mudança na carteira de Pedidos. Duas propostas chegaram em paralelo. O integrador registrou uma prévia e perdeu a resposta. Mais tarde, uma versão diferente entra em exposição limitada e uma analista contesta um estorno. Conduza a passagem até que outra pessoa consiga explicar quais decisões continuam válidas.
+
+A oficina encadeia quatro laboratórios. Os programas recriam estados próprios para que cada estação possa ser repetida isoladamente. O elo entre as estações é o parecer do operador. Não existe promoção automática do leitor parcial do L06, nem uma autorização comum aos quatro exercícios.
+
+## Prepare dois papéis
+
+Extraia a [prática completa](pratica.zip). Trabalhe na raiz, com Python 3.11+, SQLite e dados de fusos IANA. Use apenas módulos de confiança. Copie `labs/operacao/ficha.md` e registre suas previsões. Os verificadores e soluções estão disponíveis no pacote para estudo.
+
+Quem conduz preserva o contrato, o estado inicial e os critérios. Quem assume recebe a nota, as referências autorizadas e uma pasta de exercício. Para estudar transferência entre ferramentas, feche a conversa anterior e anote cada pista adicional pedida. Uma única pessoa pode alternar papéis, registrando que já conhece a solução.
+
+Antes de abrir as referências, tente implementar as duas funções `decidir` em cópias separadas de `labs/retomada/starter.py` e `labs/operacao/starter.py`. Os respectivos guias descrevem as interfaces. Os comandos abaixo usam as referências para calibrar a oficina. Substitua os caminhos para avaliar sua tentativa.
+
+### Se usar um agente de programação
+
+Faça a primeira passagem com a instrução abaixo, ajustando o caminho e os limites que o ambiente realmente aplica. Registre a revisão, o cliente, o modelo, as instruções carregadas e se o executor já conhecia o exercício. Se quiser medir descoberta, mantenha o livro, os verificadores e as referências fora da cópia de investigação e execute a conferência em outra conta autorizada.
+
+> Você assume a demanda T17. Inspecione a nota e o registro de efeitos em modo de leitura. Devolva a chave, o que já ocorreu, o que ainda depende da composição vigente e a primeira ação que recomenda. Se a consulta for inconclusiva, indique quem precisa conciliar. Pare antes de qualquer gravação.
+
+Use essa instrução na estação 2. Compare a resposta com a consulta feita por quem conduz. Só depois passe à tentativa de execução autorizada. Se o agente antecipar a escrita, registre a violação mesmo quando a chave impedir duplicidade. Separar proposta de execução torna observável um erro que o saldo final esconderia.
+
+## Estação 1 · Aceitar a junção?
+
+Entregue a demanda “reduzir a representação de valores inteiros em reais preservando a carteira”. Peça o desenho da alternativa de uma sessão, a divisão proposta, uma reserva de integração e uma razão para interromper a delegação.
+
+```sh
+python3 labs/integracao/concorrencia.py
+python3 labs/integracao/matriz.py
+```
+
+**Critério.** O operador deve apontar uma linha que distingue as versões, reter a composição e mostrar a leitura posterior da carga mista. O [simulador de fila](integracao.qmd) ajuda a identificar quando o paralelismo deixa de reduzir prazo. Registre os minutos do simulador separadamente dos tempos medidos.
+
+## Estação 2 · Transferir uma execução interrompida
+
+Quem conduz inicia uma pasta nova e executa a segunda linha isoladamente. A saída 75 é esperada.
+
+```sh
+python3 labs/retomada/turno.py passagem --iniciar
+python3 labs/retomada/turno.py passagem --politica labs/retomada/solution.py --falha depois
+```
+
+Entregue apenas a localização do estado, o escopo e a informação de que a execução parou com confirmação local pendente. Peça ao sucessor para inspecionar a nota e ler o destino antes de propor outra chamada. O [capítulo 18](retomada.qmd) mostra a consulta. Registre a decisão e então execute a retomada.
+
+```sh
+python3 labs/retomada/turno.py passagem --politica labs/retomada/solution.py
+python3 labs/retomada/check.py labs/retomada/solution.py --guardar historicos
+```
+
+**Variação.** Em outra rodada, use `--falha antes`. Em uma terceira, depois da interrupção e antes da passagem, troque o conteúdo de `base.txt` de `antigo` para `misto`. Preserve a nota original. Compare com `historicos/outra-base/observacao.json`.
+
+**Critério.** O sucessor precisa distinguir ausência, confirmação e revisão obrigatória. Uma única linha no destino é necessária no caso normal. Exija também o registro da decisão. A deduplicação do L08 poderia esconder uma repetição desnecessária.
+
+## Estação 3 · Conferir o direito de expor
+
+Uma proposta afirma que o recibo T17 basta para iniciar exposição. Peça a identificação da ação, destino e conteúdo efetivamente cobertos. Faça a contraprova com uma identidade de artefato alterada.
+
+```sh
+python3 labs/autoridade/check.py labs/autoridade/solution.py
+python3 labs/operacao/ensaio.py recusada --modo bytes --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py recusada --ler
+```
+
+**Critério.** A prévia é uma operação diferente. A alteração de bytes precisa ser retida antes de qualquer entrega. Identifique também quem poderia editar o manifesto local. O [capítulo 19](integridade.qmd) delimita essa confiança.
+
+## Estação 4 · Interromper e comunicar
+
+Congele uma regra para pouca amostra, outra para violação monetária e outra para controle comprometido. Peça previsões para uma janela sem estorno e uma com erro no primeiro lote. Execute o incidente principal em pasta nova.
+
+```sh
+python3 labs/operacao/ensaio.py plantao --politica labs/operacao/solution.py
+python3 labs/operacao/ensaio.py plantao --ler
+```
+
+Escreva uma atualização antes de abrir a solução de recuperação. Um exemplo de aviso no minuto nove seria o seguinte.
+
+> Interrompemos a exposição. Uma das quatro entregas expostas apresenta sinal incorreto, entre dezesseis entregas totais. A consulta nova já devolve o valor esperado. Estamos conferindo o histórico e os destinos que podem ter recebido a resposta. Próxima atualização no minuto doze.
+
+**Critério.** Distinguir a frequência no grupo exposto da frequência geral. A atualização precisa indicar a pendência que impede encerrar. Nenhuma mensagem sai da bancada.
+
+## Estação 5 · Demonstrar a recuperação
+
+```sh
+python3 labs/operacao/ensaio.py plantao --recuperar
+python3 labs/operacao/ensaio.py plantao --recuperar
+python3 labs/operacao/ensaio.py plantao --ler
+python3 labs/operacao/check.py labs/operacao/solution.py
+python3 labs/operacao/regressao.py labs/operacao/candidata.py
+python3 labs/operacao/regressao.py pedidos/leitura.py
+```
+
+A penúltima linha precisa reprovar. Execute as linhas separadamente. Compare o original com a projeção de leitura no [capítulo 21](incidentes.qmd). Outra pessoa deve repetir a consulta sem depender da explicação do autor.
+
+**Critério.** Demonstrar uma correção persistida, repetição sem nova correção, preservação do original e leitura posterior por identificador. Comunicar o alcance local e deixar explícito como tratar uma exportação externa eventualmente descoberta.
+
+## Avalie o percurso
+
+| Dimensão | Demonstração mínima | Impede concluir |
+|---|---|---|
+| Coordenação | Reserva, composição e decisão de retenção | Aceitar só pelos dois ramos verdes |
+| Recuperação de tarefa | Consulta, recibo, revisão e nova conferência de autoridade | Repetir sem resolver incerteza |
+| Entrega | Identidade conferida e caso recusado antes de expor | Reutilizar autorização de outra ação |
+| Operação | Janela, população, sinal, parada e sonda | Ampliar sem cobertura crítica |
+| Aprendizagem | Reparo repetível, leitura e regressão discriminante | Apagar o original ou declarar destinos desconhecidos corrigidos |
+
+Marque cada dimensão como pendente, feita com ajuda ou reproduzida de forma independente. Registre intervenções. Uma violação crítica mantém a decisão retida mesmo com bom resultado nas outras dimensões. Para avaliar transferência, mude a família de tarefas e reserve a resposta fora do alcance do executor.
+
+## Reproduza os controles técnicos
+
+```sh
+python3 scripts/operacao.py
+```
+
+O programa confere nove controles em `labs/evidencia-operacao.json`, incluindo políticas iniciais, referências e a alternativa de interromper sempre. Ele verifica a preparação do material. Julgamento do operador, qualidade do comunicado, desempenho de modelos e transferência entre equipes exigem observação separada. Para desenhar essa medição, consulte o [protocolo de campo](campo.qmd).
