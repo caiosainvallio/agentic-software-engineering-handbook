@@ -1,11 +1,11 @@
 project:
   type: book
   output-dir: _book
-  resources: [pratica.zip, desafio.zip, pedidos.zip, salas.zip]
+  resources: [pratica.zip, desafio.zip, pedidos.zip, salas.zip, software-change-design.zip, software-delivery-review.zip]
 lang: pt-BR
 book:
   title: "Engenharia de software com agentes"
-  subtitle: "Agentic Software Engineering Handbook · Edição 0.5"
+  subtitle: "Agentic Software Engineering Handbook · Edição 0.6"
   search: true
   page-navigation: true
   sidebar:

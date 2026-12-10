@@ -41,7 +41,7 @@ Cada frase tem uma testemunha diferente. O agente que só recuperou a nota antig
 
 **Verificação automática.** Se a dúvida for “o arquivo conserva a unidade?”, um teste com duas representações pode responder a cada mudança. Lembrar o executor por escrito de tomar cuidado transfere para ele uma verificação que o projeto consegue fazer.
 
-**Procedimento reutilizável.** Quando a investigação exige julgamento e aparece em projetos diferentes, experimentar uma skill. Medir se o cliente a encontra, se o executor aplica o procedimento e se a entrega melhora. A [proposta de skills](habilidades.qmd) separa esses efeitos.
+**Procedimento reutilizável.** Quando a investigação exige julgamento e aparece em projetos diferentes, experimentar uma skill. Medir se o cliente a encontra, se o executor aplica o procedimento e se a entrega melhora. A [avaliação das skills](habilidades.qmd) separa esses efeitos.
 
 Essas opções se combinam. No caso de Pedidos, um mapa aponta o contrato, um comando prepara o acervo, um teste detecta perda de escala e o ADR explica quando rever a fronteira. Nenhum deles precisa reproduzir os outros três integralmente.
 

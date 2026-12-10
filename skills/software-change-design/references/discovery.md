@@ -1,0 +1,29 @@
+# Resolve the right ambiguity
+
+## Reconstruct an episode
+
+Start from a person or downstream program, a triggering event, a decision they must make and the consequence of a wrong result. Ask for the last occurrence only if the supplied evidence lacks one. Locate the smallest input you can safely reproduce. Preserve the original and minimize sensitive details. For greenfield work, describe the intended journey and mark examples as proposed.
+
+Record where a claim came from. Execution establishes what this revision did. Product policy establishes intended meaning. A historical note can explain why the old behavior exists. An external side effect requires authorization at the destination. If those sources disagree, state which question each answers. Inspect existing definitions before involving the user.
+
+## Choose the next move
+
+| Situation | Action | Stop condition |
+|---|---|---|
+| An implementation detail has an established local convention | Follow it, cite the location when material | Reopen if another consumer depends on a different representation |
+| Two interpretations produce the same observable outcome in scope | Use the simpler reversible choice and state it if material | Defer the wider policy |
+| Interpretations change a user's eligibility, rights, money, retention or irreversible state | Show one discriminating example and ask the decision owner | Leave the dependent edit or write pending |
+| A requirement is clear but cannot yet be observed | Add or propose a minimal probe and a control | Report the missing evidence if unavailable |
+| A prior operation may already have written | Use an authorized independent lookup by intention and content | Escalate inconclusive reconciliation before another write |
+
+## Make the question testable
+
+“Should we improve filtering?” gives the owner little to decide. For a subscription pause, ask whether an invoice already scheduled for tomorrow still runs. Show the expected invoice and account state under each choice. Establish the effective instant, applicable account and consumer if those change the outcome. A useful question can be answered without reading the code.
+
+While waiting, identify both callers, reproduce the current path, prepare non-destructive fixtures and document invariants common to both answers. Avoid writing a test that canonizes an unresolved rule. After the decision, record its source and scope and remove obsolete alternatives from executable expectations.
+
+## Design useful cases
+
+A routine success demonstrates reachability. A neighboring counterexample distinguishes the intended rule from a simpler wrong implementation. An equivalent input catches representation dependence. An unchanged consumer catches collateral damage. An empty result catches stale caches or ignored filters. Select cases by risk. Give private evaluators the rule and public examples while keeping their unused cases under separate control.
+
+A bug fix needs a failure that distinguishes the base from the intended change. If reproduction fails, retain competing explanations and the next probe. For an internal refactor, define an observable invariant and the maintenance objective. For an investigation request, end at the supported diagnosis and smallest discriminating experiment.

@@ -4,7 +4,7 @@
 
 ## Sumário da edição
 
-A edição 0.5 reúne as oito partes, 24 capítulos e doze laboratórios. As quatro oficinas acompanham a [primeira entrega](book/oficina.qmd), a [manutenção](book/manutencao.qmd), a [troca de plantão](book/plantao.qmd) e a [transferência](book/transferencia.qmd).
+A edição 0.6 reúne as oito partes, 24 capítulos e doze laboratórios. As quatro oficinas acompanham a [primeira entrega](book/oficina.qmd), a [manutenção](book/manutencao.qmd), a [troca de plantão](book/plantao.qmd) e a [transferência](book/transferencia.qmd).
 
 | Parte | Capítulos | Prática associada |
 |---|---|---|
@@ -17,7 +17,7 @@ A edição 0.5 reúne as oito partes, 24 capítulos e doze laboratórios. As qua
 | [VII. Entrega e operação](book/integridade.qmd) | 19. [Integridade da entrega](book/integridade.qmd) · 20. [Exposição gradual e recuperação](book/operacao.qmd) · 21. [Incidentes e aprendizagem](book/incidentes.qmd) | L08 e L10 |
 | [VIII. Evidência e adoção](book/adocao.qmd) | 22. [Avaliar o processo](book/adocao.qmd) · 23. [Medir valor e manutenção](book/valor.qmd) · 24. [Projetar a fábrica local](book/fabrica-local.qmd) | L11 e L12 |
 
-Os materiais complementares reúnem mapa temático, glossário, fichas de pesquisa e repositórios, correspondência com aulas, guias de laboratório, protocolos de campo, referências e propostas de skills. A [navegação](book/_quarto.yml) distingue os materiais atuais.
+Os materiais complementares reúnem mapa temático, glossário, fichas de pesquisa e repositórios, correspondência com aulas, guias de laboratório, protocolos de campo, referências e duas skills experimentais. A [navegação](book/_quarto.yml) distingue os materiais atuais.
 
 ## Dois projetos e uma prova de transferência
 
@@ -42,6 +42,7 @@ A cada revisão, conferir fontes e versões, reproduzir comandos numa cópia lim
 | 0.3 · manutenção | III e IV redigidas, Pedidos ampliado, L03, L04 e L08 executáveis | Controles reproduzidos em cópia extraída, incluindo retorno de versão e recusa de gravação. Falta observar a passagem a outro operador. |
 | 0.4 · operação | VI e VII redigidas, L06 ampliado, L09 e L10 executáveis | Retomada, composição, contenção e reparo reproduzidos. A passagem entre operadores independentes segue pendente. |
 | 0.5 · campo | I e VIII redigidas, L11 ampliado, L12 executável, primeira edição integral | Calibração técnica e retorno reproduzidos. Faltam a rodada independente em material reservado e o ensaio das skills. |
+| 0.6 · skills | Desenho de mudança e revisão de entrega em pacotes independentes | [Ensaio inicial](skills/evaluation/results.md) em material didático. Faltam descoberta espontânea, transferência e medida de custo humano. |
 | 1.0 · revisão | Revisar as oito partes, acessibilidade, referências e distribuição | Compilação limpa, revisão externa registrada, exercícios independentes e limites explícitos. Distribuir somente skills com uso justificado. |
 
 A sequência 4 → 5 → 6 → 13 → 14 → 15 já permite acompanhar uma entrega inteira. Os números organizam a leitura, sem obrigar a escrever o livro em ordem. Não há compromisso de automatizar toda a fábrica ao final.

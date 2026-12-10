@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Change Design"
+  short_description: "Transforme uma demanda em uma mudança verificável"
+  default_prompt: "Use $software-change-design para delimitar esta mudança, verificar as premissas no projeto e definir exemplos de aceite e retorno."

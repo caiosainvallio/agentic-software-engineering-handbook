@@ -1,8 +1,14 @@
-# Duas candidatas a skill
+# Duas skills para desenhar e revisar mudanças
 
-A primeira proposta separa a decisão de **o que delegar** da decisão de **aceitar o que voltou**. Ambos os procedimentos podem ser usados por uma pessoa trabalhando com uma única ferramenta. Os nomes em inglês seguem a portabilidade do handbook anterior. Ainda são desenhos para ensaio.
+Quando a demanda ainda admite duas interpretações, comece pelo desenho. Quando existe uma alteração concreta, comece pela revisão. Uma única pessoa pode usar qualquer procedimento. Se você pretende fazer o L12 sem pistas, volte a esta página depois da tentativa.
+
+**Pacotes experimentais** · [Baixar desenho de mudança](software-change-design.zip) · [Baixar revisão da entrega](software-delivery-review.zip) · [Prática completa com protocolo de ensaio](pratica.zip)
+
+Cada ZIP contém uma pasta autônoma. Extraia em diretório temporário, leia `SKILL.md` e copie a pasta inteira para o catálogo reconhecido pelo seu cliente. Evite duplicar uma instalação existente. Abra uma sessão nova e confira se o nome aparece e se as instruções são lidas ao chamar a skill. Os procedimentos estão em inglês e podem ser usados em português. Para retirar, mova a pasta para fora do catálogo e abra outra sessão.
 
 ## 1. `software-change-design`
+
+> Use `$software-change-design` para investigar o pedido. Mostre uma entrada em que duas interpretações mudariam o resultado. Resolva o que puder no projeto e deixe a decisão restante com o responsável. Só planeje.
 
 **Quando usar.** Uma demanda ambígua, uma mudança que atravessa consumidores ou um trabalho grande demais para revisar de uma vez. Em uma correção pequena com contrato claro, executar o teste diretamente pode bastar.
 
@@ -15,6 +21,8 @@ A primeira proposta separa a decisão de **o que delegar** da decisão de **acei
 **Teste da skill.** L02 mede se outra sessão prevê casos novos. L03 verifica compatibilidade. Um pedido trivial testa excesso de processo. Uma demanda cuja resposta já está no código testa interrupção desnecessária. Reprovar se inventar a regra ou criar um ticket externo sem autoridade.
 
 ## 2. `software-delivery-review`
+
+> Use `$software-delivery-review` para conferir esta proposta contra o acordo. Reproduza pelo caminho do consumidor e diga até onde a evidência permite avançar. Preserve a entrega.
 
 **Quando usar.** Há uma alteração concreta e uma decisão de integração ou liberação. Para uma pergunta conceitual sem diff, a revisão completa provavelmente acrescenta pouco.
 
@@ -36,16 +44,38 @@ A primeira proposta separa a decisão de **o que delegar** da decisão de **acei
 
 A recomendação pode ser aceitar no escopo verificado, reter por falha demonstrada ou declarar evidência insuficiente. A skill não concede permissão de merge ou publicação.
 
+### Experimento com uma troca de pacote
+
+O acordo pode permanecer em texto. Se houver várias cópias em circulação, os dois pacotes incluem o mesmo verificador opcional em Python 3.11+. Ele compara o plano congelado, a revisão, os registros de observação e, quando aplicável, o arquivo e o destino de distribuição. Em uma cópia temporária de qualquer skill, execute a partir da pasta que contém `SKILL.md`.
+
+```sh
+python3 scripts/handoff.py plan example/plan.json
+python3 scripts/handoff.py review example/plan.json example/observations.json \
+  --candidate example/change.md --artifact example/bundle.md --target sandbox
+```
+
+No exemplo sintético, ambas as etapas têm cobertura declarada. Acrescente uma linha a `example/bundle.md` e repita a segunda chamada. A integração continua elegível. A liberação perde o vínculo com o arquivo conferido e o comando termina com código 1. Agora imagine que alguém inventou o relato e calculou todos os hashes corretamente. Qual conferência detectaria isso? Reabra a saída com um consumidor independente e conte os itens esperados a partir da entrada aprovada.
+
+O arquivo `references/handoff.md` detalha campos, códigos de saída e limites. Na prática completa, `tests/test_skills.py` aplica o procedimento à saída real do L01. O avaliador do laboratório fornece a expectativa independente.
+
 ## Fronteira com as skills existentes
 
 - `agent-architecture` entra quando a mudança altera decisões, ferramentas ou autoridade do **agente do produto**.
 - `agent-evals` entra para diagnosticar trajetórias, calibrar avaliadores ou comparar condições, inclusive o próprio ensaio das novas skills.
 - Um diagnóstico de ambiente pode vir a justificar `software-harness`. Primeiro medir em L04 se um comando de reprodução e um mapa curto resolvem o problema. A distribuição global fica condicionada à transferência entre projetos.
 
-## Como decidir se merecem existir
+## O que observamos no primeiro ensaio
+
+Em quatro pedidos públicos, as sessões com orientação explícita e a sessão de comparação chegaram às mesmas decisões funcionais principais. Em Salas, ambas perceberam que uma transferência ativa reaparecia com sala e data antigas no CSV. Ambas aceitaram outra implementação que mudava a formatação do JSON.
+
+A diferença mais instrutiva surgiu ao perguntar pela distribuição. A sessão sem consulta às skills aceitou distribuir a própria proposta avaliada. A revisão orientada pediu evidência sobre o pacote a distribuir. As duas leituras cabiam no pedido. Para distingui-las, o próximo ensaio deve especificar o objeto e incluir um pacote trocado depois da revisão.
+
+Há uma passagem por condição, com tarefas agrupadas de formas diferentes. A comparação não mede ganho de produtividade nem descoberta espontânea. Na prática completa, consulte `skills/evaluation/results.md` e reproduza os insumos com `python3 -B skills/evaluation/prepare.py pasta-nova`.
+
+## Como decidir sobre adoção
 
 Ensaiar três condições em sessões limpas. A executa com o pedido usual. B recebe a skill explicitamente. C tem a skill disponível no catálogo, sem instrução de acionamento. B contra A estima valor quando usada. C contra B ajuda a localizar falhas de descoberta, mas a mera presença de um catálogo também muda o contexto. Registrar acionamento real, execução dos passos necessários e efeito final.
 
-Incluir casos em que nenhuma skill deveria ser escolhida. Medir falsos acionamentos, omissões, tempo humano, custo disponível e aceite independente. Se B não superar uma instrução curta, simplificar. Se B ajudar e C raramente acionar, revisar descrição e exemplos. Se uma regra for mecânica, comparar com um comando do projeto. Só empacotar após repetir o resultado em outro domínio e documentar limitações.
+Incluir casos em que nenhuma skill deveria ser escolhida. Medir falsos acionamentos, omissões, tempo humano, custo disponível e aceite independente. Se B não superar uma instrução curta, simplificar. Se B ajudar e C raramente acionar, revisar descrição e exemplos. Se uma regra for mecânica, comparar com um comando do projeto. Antes de recomendar uso geral, repetir o resultado em outro domínio e documentar limitações.
 
-Um pacote futuro terá `SKILL.md`, exemplos contrastantes, referências curtas, modelo de saída, casos de teste e registro de avaliação. Manter casos reservados fora do pacote. Testar descoberta separadamente em cada cliente. Uma mudança de modelo ou catálogo pode alterar a decisão.
+Manter casos reservados fora do pacote. Testar descoberta separadamente em cada cliente. Uma mudança de modelo ou catálogo pode alterar a decisão.

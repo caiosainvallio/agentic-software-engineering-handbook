@@ -1,0 +1,28 @@
+---
+name: software-delivery-review
+description: "Review a concrete software change, PR, combined diff or release candidate against intended behavior. Use for independent acceptance, reproducible findings, integration and rollout decisions (revisão de entrega, aceite, liberação). Skip speculative design, model benchmarking and routine implementation without a review request."
+---
+
+# Review the delivered behavior
+
+Answer the user's decision in their language and requested format. Scale effort to observable risk. For a narrow code review, lead with actionable findings or explicitly say none were found. Avoid imposing a release ceremony on a local fix. Review alone grants no authority to edit the delivery, merge, publish, contact others or exercise live effects.
+
+## Establish what is being judged
+
+1. Identify the requested stage, intended behavior, exclusions, owner and authoritative examples. Distinguish agreed rules from guesses, candidate claims and reviewer preferences. If a material rule is unsettled, explain the two outcomes and continue independent checks.
+2. Identify the actual base and candidate. Inspect the complete effective change including staged, unstaged and relevant untracked files, removed checks, generated outputs and concurrent changes. Record drift, local overrides and whether the submitted result includes them. When comparing folders, name both. Pin the tested state before reusing any evidence.
+3. Follow one affected path to its final consumer and effects. Look for other readers, alternate entry points and adjacent behavior that must survive. Rank plausible failures by impact and reach. Spend verification effort where it could change the decision.
+
+## Try to disprove the strongest claim
+
+Use [independent verification](references/verification.md) for oracle choice, controls and joins. Predict an observation from the contract before using the candidate as evidence. Read changed tests and assertions even when green. Inspect unfamiliar commands before executing them. Prefer an isolated copy with synthetic inputs, local destinations and no secrets. Keep reserved cases out of shared material. If safe execution is unavailable, distinguish static evidence from unrun checks.
+
+Compare the same input on base and candidate where relevant. Observe the actual output, persisted state or destination independently. Challenge a plausible wrong implementation with a discriminating input. Include an unchanged path and accept equivalent implementations. For interacting branches, check the exact combination. Separate introduced defects from inherited problems that still affect acceptance. Rerun affected checks if the candidate changes.
+
+## Make a bounded recommendation
+
+Use [delivery and recovery](references/release.md) for material exposure, compatibility or external writes. Decide integration and exposure separately when requested. For each relevant scope, retain on a demonstrated blocker, mark insufficient evidence when a material question remains open, or recommend acceptance within the verified limits. State what would change each answer. Never turn missing evidence into a successful check or a fictional defect. A positive recommendation conveys no authority to act.
+
+Follow the [report examples](references/report.md) when useful. Sort findings by severity. Give location in the change, trigger, impact, expected and actual result, reproduction and smallest remedy. Include tested identity, skipped checks, residual uncertainty and responsible next decision. Preserve evidence without leaking sensitive inputs. If asked to fix too, distinguish the original finding from the retest.
+
+Ordinary review needs no special format. For a frozen structured handoff see [optional coverage check](references/handoff.md) and [local helper](scripts/handoff.py). Independently inspect the underlying evidence. For an undefined change use change design. For evaluating model trajectories use agent evaluations where available. See [sources](references/sources.md) for further study.

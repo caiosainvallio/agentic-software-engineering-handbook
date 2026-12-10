@@ -24,7 +24,7 @@ Não faz sentido tirar a média desses dois percentuais. Variam a população, a
 
 [SkillsBench, versão 4](https://arxiv.org/abs/2602.12670v4) relata 87 tarefas em oito domínios e 18 configurações de modelo e ambiente. Sob as condições comparadas, a média de aprovação passa de 33,9% para 50,5% com skills selecionadas. São **16,6 pontos percentuais**. A variação entre configurações importa. O benchmark não mede a capacidade de descobrir automaticamente a skill certa em nosso catálogo de trabalho nem a manutenção de um produto meses depois.
 
-**Hipótese.** Uma orientação curta que aponte o comando difícil de descobrir pode ajudar mais do que descrever toda a árvore. Para testá-la, separar a presença da orientação, sua descoberta espontânea e o benefício quando invocada explicitamente. Registrar consultas desnecessárias. Ver [propostas de skills](habilidades.qmd).
+**Hipótese.** Uma orientação curta que aponte o comando difícil de descobrir pode ajudar mais do que descrever toda a árvore. Para testá-la, separar a presença da orientação, sua descoberta espontânea e o benefício quando invocada explicitamente. Registrar consultas desnecessárias. Ver [ensaio das skills](habilidades.qmd).
 
 ## 4. Quando o avaliador está errado
 

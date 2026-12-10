@@ -1,4 +1,4 @@
-# Registro de verificação · edição 0.5
+# Registro de verificação · edição 0.6
 
 10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.4](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.4.0/VERIFICACAO.md).
 
@@ -62,16 +62,22 @@ Execute `python3 scripts/operacao.py` na raiz da prática extraída. O [registro
 | Incidente | Uma entre quatro entregas expostas diverge, em dezesseis atendidas. A sonda posterior acerta antes do reparo. Duas recuperações criam uma única correção. O cliente CSV lê as dezesseis linhas antes e depois. O original permanece consultável. |
 | Regressão | A candidata que passou nas três vendas iniciais acerta 2/4 conversões na nova prova. A estável acerta 4/4. |
 
-A suíte de 22 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
+A suíte de 31 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
 
 Na revisão local da edição, 49 comandos dos novos capítulos e da oficina foram executados a partir da prática extraída, incluindo saídas 1 e 75 deliberadas. O capítulo 21 reutilizou a pasta do capítulo 20. Esse percurso manual complementa os controles automatizados.
 
+## Skills experimentais
+
+Cada pacote contém instruções, metadados do cliente, referências, exemplo e um verificador opcional. A compilação compara os arquivos compartilhados, extrai cada ZIP isoladamente, verifica os links internos e executa o exemplo. O validador de estrutura do criador de skills foi executado localmente nos dois pacotes.
+
+Nove testes adicionais exercitam cobertura, identidade e erros de entrada. Um deles usa a saída real do aceite do L01 para reter a base com 3/5 e reconhecer a solução com 5/5 no escopo de integração. A verificação de arquivos não julga a veracidade de um relato. O [ensaio comportamental](skills/evaluation/results.md) e o [protocolo](skills/evaluation/protocol.md) ficam fora dos pacotes instaláveis.
+
 ## Repetir a verificação
 
-- `make check` verifica numeração, navegação e destinos locais nos textos, gera os quatro pacotes de prática, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
-- `make build` também renderiza o livro, verifica as 37 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os quatro pacotes também disponíveis separadamente.
+- `make check` verifica numeração, navegação e destinos locais nos textos, gera os quatro pacotes de prática e as duas skills, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
+- `make build` também renderiza o livro, verifica as 37 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os seis pacotes também disponíveis separadamente.
 - Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os doze experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
 
 ## Limites
 
-O exercício de descoberta é roteirizado. A calibração da cópia devolvida aplica uma correção conhecida. Não houve ensaio com leitor independente nem comparação de produtividade de agentes reais. Um conjunto público não serve como amostra reservada. A verificação no Chrome não é auditoria completa de acessibilidade. A Agenda não inclui persistência de revisões, autenticação nem implantação. As duas skills continuam propostas.
+O exercício de descoberta é roteirizado. A calibração da cópia devolvida aplica uma correção conhecida. Não houve ensaio com leitor independente nem comparação de produtividade de agentes reais. Um conjunto público não serve como amostra reservada. A verificação no Chrome não é auditoria completa de acessibilidade. A Agenda não inclui persistência de revisões, autenticação nem implantação. As duas skills seguem experimentais.

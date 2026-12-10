@@ -1,7 +1,7 @@
 # Guia de leitura {.unnumbered}
 
 ::: {.abertura}
-[EDIÇÃO 0.5  ·  DEZEMBRO DE 2026]{.selo}
+[EDIÇÃO 0.6  ·  DEZEMBRO DE 2026]{.selo}
 
 [Que parte de uma mudança vale delegar?]{.chamada}
 
@@ -37,7 +37,7 @@ Acompanhe uma mudança desde a primeira sugestão até a manutenção por outra 
 | VII · Entrega e operação | [19. Integridade](integridade.qmd) · [20. Exposição gradual](operacao.qmd) · [21. Incidentes](incidentes.qmd) |
 | VIII · Evidência e adoção | [22. Avaliar o processo](adocao.qmd) · [23. Valor e manutenção](valor.qmd) · [24. Fábrica local](fabrica-local.qmd) |
 
-Esta é a primeira edição com o texto integral, [doze laboratórios executáveis](laboratorios.qmd) e quatro oficinas. A revisão externa e o ensaio das [duas propostas de skills](habilidades.qmd) permanecem abertos.
+Esta edição reúne o texto integral, [doze laboratórios executáveis](laboratorios.qmd), quatro oficinas e [duas skills experimentais](habilidades.qmd) para desenhar e revisar mudanças. A revisão externa e a avaliação de uso em outros projetos permanecem abertas.
 
 ## Doze experimentos no navegador
 

@@ -7,5 +7,7 @@ book/pratica.zip
 book/desafio.zip
 book/pedidos.zip
 book/salas.zip
+book/software-change-design.zip
+book/software-delivery-review.zip
 *.sqlite
 dist/

@@ -1,10 +1,10 @@
 # Agentic Software Engineering Handbook
 
-**Engenharia de software com agentes · Edição 0.5 · 10 de dezembro de 2026**
+**Engenharia de software com agentes · Edição 0.6 · 10 de dezembro de 2026**
 
 Quando vale delegar uma mudança de software? Como verificar a entrega e saber se outra pessoa conseguirá mantê-la? Esta primeira edição integral acompanha três projetos em oito partes, da sugestão no editor à decisão de adoção pela equipe.
 
-**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.5.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.5.0/pratica.zip) · [Desafio de Pedidos](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.5.0/pedidos.zip) · [Desafio da Agenda](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.5.0/desafio.zip) · [Desafio de Salas](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.5.0/salas.zip) · [Verificações](VERIFICACAO.md)
+**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.6.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.6.0/pratica.zip) · [Desafio de Pedidos](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.6.0/pedidos.zip) · [Desafio da Agenda](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.6.0/desafio.zip) · [Desafio de Salas](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.6.0/salas.zip) · [Verificações](VERIFICACAO.md)
 
 Para começar do início, leia [Da sugestão à entrega](book/trabalho.qmd). Se você vai participar do L12 sem pistas, abra somente o desafio de Salas antes de consultar a parte VIII ou o pacote completo.
 
@@ -27,7 +27,14 @@ Para começar do início, leia [Da sugestão à entrega](book/trabalho.qmd). Se 
 | VII · Entrega e operação | [19. Integridade](book/integridade.qmd) · [20. Exposição gradual](book/operacao.qmd) · [21. Incidentes](book/incidentes.qmd) |
 | VIII · Evidência e adoção | [22. Avaliar o processo](book/adocao.qmd) · [23. Valor e manutenção](book/valor.qmd) · [24. Fábrica local](book/fabrica-local.qmd) |
 
-O [programa editorial](ESTRUTURA.md) tem 24 capítulos, [12 laboratórios executáveis](labs/README.md) e 12 experimentos interativos. A edição segue como prévia até revisão externa. O ensaio com operadores independentes e a avaliação das [duas propostas de skills](skills/README.md) permanecem pendentes.
+O [programa editorial](ESTRUTURA.md) tem 24 capítulos, [12 laboratórios executáveis](labs/README.md) e 12 experimentos interativos. A edição segue como prévia até revisão externa. A avaliação com operadores independentes permanece pendente.
+
+## Duas skills experimentais
+
+- [Desenhar a mudança](skills/software-change-design/SKILL.md) · [Baixar software-change-design](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.6.0/software-change-design.zip)
+- [Revisar a entrega](skills/software-delivery-review/SKILL.md) · [Baixar software-delivery-review](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.6.0/software-delivery-review.zip)
+
+Consulte a [instalação e os exemplos](skills/README.md). Os pacotes são independentes. O [ensaio inicial](skills/evaluation/results.md) registra as decisões observadas e os limites da comparação.
 
 ## Reproduzir os exercícios
 

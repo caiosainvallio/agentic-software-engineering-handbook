@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Delivery Review"
+  short_description: "Confira a entrega e separe integração de liberação"
+  default_prompt: "Use $software-delivery-review para confrontar esta alteração com o contrato e indicar o que pode ser integrado ou liberado."

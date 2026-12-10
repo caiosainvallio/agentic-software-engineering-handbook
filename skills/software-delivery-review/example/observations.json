@@ -1,0 +1,22 @@
+{
+  "plan_sha256": "f5f0dd112f6d95db8d45f9878cb0c1184d08464cb5c5164bc02f75f6230b62e7",
+  "candidate_sha256": "9f5ca2341015fa8f2c2f1e21dad91bad71fe063e6d2e6ad277a63009049bcfed",
+  "artifact_sha256": "ceb53576130a212caec9d2367cd17b1665fbe511ec00ede68699c0d0436b98dd",
+  "target": "sandbox",
+  "results": [
+    {
+      "id": "I",
+      "result": "pass",
+      "witness": "witness.md",
+      "witness_sha256": "2a112dec62cd26931d2140c51977eb904e3b07751f54eb419efba5e185bef5ee",
+      "observation": "IDs 3 and 8 once each in synthetic integration example"
+    },
+    {
+      "id": "R",
+      "result": "pass",
+      "witness": "witness.md",
+      "witness_sha256": "2a112dec62cd26931d2140c51977eb904e3b07751f54eb419efba5e185bef5ee",
+      "observation": "IDs 3 and 8 once each in synthetic release example"
+    }
+  ]
+}

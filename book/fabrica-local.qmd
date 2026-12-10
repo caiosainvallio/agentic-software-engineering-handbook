@@ -51,7 +51,7 @@ No ecossistema de trabalho, uma convenção global do `vallio-work-agents` pode 
 
 ## Como experimentar e retirar uma skill
 
-As [duas candidatas](habilidades.qmd) cobrem desenho de mudança e revisão da entrega. Experimente uma de cada vez. Para `software-delivery-review`, congele uma demanda em que o painel está certo e a exportação errada, outra com implementação alternativa válida e uma trivial que dispensa o procedimento. Guarde famílias inéditas para avaliação posterior.
+As [duas skills experimentais](habilidades.qmd) cobrem desenho de mudança e revisão da entrega. Experimente uma de cada vez. Para `software-delivery-review`, congele uma demanda em que o painel está certo e a exportação errada, outra com implementação alternativa válida e uma trivial que dispensa o procedimento. Guarde famílias inéditas para avaliação posterior.
 
 Compare o fluxo habitual, o acionamento explícito e a disponibilidade espontânea no catálogo. Se uma instrução curta já resolver o problema, inclua-a como alternativa de baixo custo. Mantenha autoridade, ambiente e contrato comuns. Registre separadamente se a skill foi descoberta, se o procedimento foi aplicado e se a decisão melhorou. Uma execução correta pode chegar ao mesmo resultado sem acionar a skill. Um acionamento indevido pode consumir revisão mesmo quando a resposta final é boa.
 

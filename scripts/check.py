@@ -18,6 +18,8 @@ PRACTICE = BOOK / "pratica.zip"
 CHALLENGE = BOOK / "desafio.zip"
 ORDERS = BOOK / "pedidos.zip"
 ROOMS = BOOK / "salas.zip"
+SKILLS = ("software-change-design", "software-delivery-review")
+PACKAGES = (PRACTICE, CHALLENGE, ORDERS, ROOMS, *(BOOK / (n + ".zip") for n in SKILLS))
 L12 = ROOT / "labs/transferencia"
 PARTICIPANT = ("README.md", "exemplo.json", "agenda_salas.py", "expansao.py", "salas.py", "tests/test_antigo.py")
 # Publish only the teaching material. A local evaluation may contain private cases.
@@ -40,7 +42,7 @@ def run(root, args, code, expected):
 
 
 def exercises(root):
-    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 22 tests", "OK"])
+    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 31 tests", "OK"])
     run(root, ["scripts/transferencia.py", "--pacote", str(ROOMS)], 0, ["Calibração reproduzida"])
     run(root, ["scripts/operacao.py"], 0, ["Operação reproduzida"])
     run(root, ["scripts/manutencao.py", "--pacote", str(ORDERS)], 0, ["Oficina reproduzida"])
@@ -151,12 +153,55 @@ def challenge():
         run(ROOT, cmd, 1, ["arquivo diverge da tela", "2/7 consultas"])
 
 
+def skill_packages():
+    included = []
+    shared = {}
+    for name in SKILLS:
+        folder = ROOT / "skills" / name
+        refs = ("discovery", "slices", "brief") if name == SKILLS[0] else ("verification", "release", "report")
+        common = ["scripts/handoff.py", "references/handoff.md",
+                  *("example/" + f for f in ("plan.json", "observations.json", "witness.md",
+                                             "change.md", "bundle.md"))]
+        for path in common:
+            data = (folder / path).read_bytes()
+            require(shared.setdefault(path, data) == data, f"Skill copies differ: {path}")
+        paths = [*common, "SKILL.md", "agents/openai.yaml", "references/sources.md",
+                 *(f"references/{r}.md" for r in refs)]
+        files = [folder / path for path in paths]
+        included.extend(files)
+        require(all(f.is_file() and not f.is_symlink() for f in files), name)
+        require(f"name: {name}\n" in (folder / "SKILL.md").read_text(), name)
+        require("$" + name in (folder / "agents/openai.yaml").read_text(), name)
+        package = BOOK / (name + ".zip")
+        archive(package, folder.parent, files)
+        with tempfile.TemporaryDirectory() as tmp:
+            with ZipFile(package) as z:
+                z.extractall(tmp)
+            root = Path(tmp) / name
+            for f in root.rglob("*.md"):
+                for href in re.findall(r"\]\(([^)]+)\)", f.read_text()):
+                    url = urlsplit(href)
+                    if not url.scheme and url.path:
+                        target = (f.parent / unquote(url.path)).resolve()
+                        require(target.is_relative_to(root.resolve()) and target.is_file(), href)
+            run(root, ["scripts/handoff.py", "plan", "example/plan.json"], 0, ["plan_sha256"])
+            run(root, ["scripts/handoff.py", "review", "example/plan.json",
+                       "example/observations.json", "--candidate", "example/change.md",
+                       "--artifact", "example/bundle.md", "--target", "sandbox"], 0,
+                ["integration eligible", "release eligible"])
+
+    return included
+
+
 def sources():
     files = [*ROOT.glob("*.md"), ROOT / "Makefile", BOOK / "_quarto.yml",
              BOOK / "estilo.css", *BOOK.glob("*.qmd")]
-    for name in ("labs", "laboratorio", "skills", "scripts", "agenda", "pedidos", "tests"):
+    for name in ("labs", "laboratorio", "scripts", "agenda", "pedidos", "tests"):
         files.extend(f for f in (ROOT / name).rglob("*")
                      if not f.is_relative_to(L12) and f.suffix in {".py", ".md", ".json", ".cjs"})
+    files.append(ROOT / "skills/README.md")
+    files.extend(ROOT / "skills/evaluation" / n for n in ("prepare.py", "protocol.md", "results.md"))
+    files.extend(skill_packages())
     files.extend(L12 / nome for nome in INSTRUCTOR)
     files.extend(L12 / "inicio" / nome for nome in PARTICIPANT)
     nav = (BOOK / "_quarto.yml").read_text()
@@ -174,7 +219,7 @@ def sources():
             if url.scheme or not url.path:
                 continue
             target = (f.parent / unquote(url.path)).resolve()
-            require(target in (PRACTICE, CHALLENGE, ORDERS, ROOMS) or target in files, f"Broken link {f}: {href}")
+            require(target in PACKAGES or target in files, f"Broken link {f}: {href}")
     require(sorted(chapters) == list(range(1, 25)), "Check chapter numbering")
     challenge()
     with tempfile.TemporaryDirectory() as tmp:
@@ -226,7 +271,7 @@ def html():
             require(target.is_file() and target.is_relative_to(SITE), f"{path}: {href}")
             if target in pages and url.fragment and not url.fragment.startswith("/"):
                 require(unquote(url.fragment) in pages[target].ids, f"{path}: {href}")
-    for package in (PRACTICE, CHALLENGE, ORDERS, ROOMS):
+    for package in PACKAGES:
         require((SITE / package.name).read_bytes() == package.read_bytes(), f"Stale {package.name}")
     require((SITE / "search.json").is_file(), "Missing search index")
     out = ROOT / "dist/handbook-html.zip"

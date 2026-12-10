@@ -1,0 +1,24 @@
+{
+  "intent": "Preserve invoice items",
+  "base": "synthetic B0",
+  "owner": "Reporting lead",
+  "boundaries": "Local item export in sandbox",
+  "forbidden": "No external delivery",
+  "open": [],
+  "cases": [
+    {
+      "id": "I",
+      "stage": "integration",
+      "input": "Export invoice 17 with items 3 and 8 from candidate",
+      "expected": "Both item IDs exactly once",
+      "oracle": "Count the two source line items independently"
+    },
+    {
+      "id": "R",
+      "stage": "release",
+      "input": "Export invoice 17 with items 3 and 8 from unpacked bundle in sandbox",
+      "expected": "Both item IDs exactly once",
+      "oracle": "Count the two source line items independently"
+    }
+  ]
+}
