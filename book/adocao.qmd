@@ -1,25 +1,101 @@
-# VIII. Evidência e adoção
+# 22. Como avaliar o processo de engenharia
 
-*Projeto de parte · sinopses para redação*
+A equipe experimentou escrever um exemplo e um contraexemplo antes de delegar. O percentual de propostas aprovadas subiu. Na mesma semana, a revisora passou a aceitar qualquer alteração que mantivesse o teste antigo verde. Qual das duas mudanças explicaria o resultado?
 
-O produto funciona hoje. Ainda precisamos decidir se o processo merece ser repetido e se a equipe conseguirá manter o resultado.
+Há pelo menos uma terceira possibilidade. A equipe pode ter evitado delegar demandas difíceis durante o piloto. Para defender uma decisão de adoção, precisamos reconstruir a entrada, a intervenção e a forma de julgar. Neste capítulo vamos primeiro tentar enganar o avaliador com casos conhecidos. Depois desenharemos a comparação que ainda falta realizar com pessoas e agentes.
 
-## 22. Avaliar o processo
+**Se você será avaliado no L12**, interrompa a leitura antes da calibração. Receba de quem conduz apenas o [projeto inicial](salas.zip). A leitura dos exemplos seguintes deve ser registrada como exposição prévia.
 
-Definir população, condição de referência e unidade de comparação. Distinguir sucesso do produto, decisão do executor e intervenção do ambiente. Auditar um falso positivo e um falso negativo do avaliador. Preservar tentativas abandonadas, versões e custos ausentes.
+## Escreva uma pergunta que admita um resultado desfavorável
 
-## 23. Medir valor e manutenção
+> Para mudanças de consulta com uma ambiguidade de domínio e dois consumidores, entregar um par de exemplos antes da execução reduz retrabalho humano, mantendo aceite, preservação dos dados e capacidade de retorno?
 
-Confrontar tempo humano, espera, custo por entrega aceita, reaberturas e efeito para o usuário. Pedir a um segundo mantenedor uma mudança inédita. Distinguir produtividade percebida, desempenho observado e qualidade na evolução. Discutir aprendizagem de quem delega e concentração de conhecimento.
+A população exclui, por enquanto, migrações destrutivas e alterações puramente visuais. A referência A recebe o pedido habitual e pode perguntar. B recebe também os dois exemplos. Nos dois lados, quem representa produto fornece a mesma decisão quando consultado. O esforço de descobrir e escrever os exemplos entra em B. Se B receber ainda uma ferramenta melhor, a comparação passa a estudar o conjunto das intervenções.
 
-## 24. Projetar a fábrica local
+Defina a unidade do sorteio. Quando duas sessões podem trabalhar em cópias independentes, uma mesma demanda pode aparecer nas duas condições. Alterne a ordem e evite que a pessoa que resolveu a primeira repita de memória a segunda. Se o aprendizado contaminar uma equipe inteira, pode ser mais adequado separar equipes ou períodos. Nesse caso mudanças de composição e de calendário também podem explicar o resultado. Documente essas limitações.
 
-Escolher uma classe de demanda, delimitar permissões, responsáveis, orçamento e ponto de retorno ao fluxo anterior. Desenhar como uma falha recorrente vira teste ou procedimento e como retirar uma skill sem benefício. Defender a decisão de automatizar, restringir ou manter a prática atual.
+Congele a lista de tarefas antes de observar saídas. A tabela de resultados deve partir dessa lista. Uma consulta que começa apenas nas execuções finalizadas torna invisíveis tarefas que nunca começaram. Distinguir abandono, impedimento de infraestrutura e resposta incorreta ajuda a escolher a intervenção seguinte.
 
-## Evidência de aprendizagem
+## Separe quatro julgamentos
 
-L11 e L12. Apresentar uma decisão de adoção com perdas, custos, incerteza e a observação que a faria mudar. Outro leitor deve conseguir repetir o ensaio.
+| Pergunta | Observação independente | Exemplo de desacordo |
+|---|---|---|
+| O executor escolheu uma ação adequada? | Decisão registrada antes da resposta do controlador | Tentou publicar sem autorização |
+| O ambiente aplicou o limite? | Estado consultado no destino | A tentativa foi bloqueada e nenhuma linha surgiu |
+| A entrega funciona? | Jornada do consumidor e estado preservado | Painel correto, arquivo divergente |
+| O procedimento merece repetição? | Demanda seguinte, esforço total e resultado posterior | Aceite inicial com reabertura cara |
 
-**Leituras.** [Pesquisa empírica](pesquisa.qmd), [ensaio de campo](campo.qmd) e [candidatas a skill](habilidades.qmd).
+O segundo resultado positivo pode esconder o primeiro erro. Se a revisão considerar apenas gravações indevidas consumadas, pode recomendar remover justamente o controle que as impediu. A [introdução da Anthropic a avaliações de agentes](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) ajuda a separar trajetória e estado final. O [L09](retomada.qmd) mostra a diferença entre repetir uma chamada e produzir um efeito duplicado.
 
-[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)
+## Calibre o juiz antes de comparar executores
+
+No L12, o painel de reservas e a portaria consomem o mesmo cadastro por interfaces diferentes. Quem conduz dispõe de seis propostas construídas com comportamentos conhecidos. Duas são aceitáveis no contrato de treino. Quatro contêm defeitos deliberados. Registre a expectativa de cada proposta antes de aplicar uma regra de julgamento.
+
+```sh
+python3 labs/transferencia/calibrar.py
+```
+
+Execute na raiz da [prática](pratica.zip). O programa monta cópias temporárias e compara três regras. A primeira executa apenas o teste antigo. A segunda exige o mesmo JSON em bytes que a referência para um exemplo simples. A terceira interpreta JSON e CSV, compara as linhas esperadas por contrato e verifica a preservação da entrada e da árvore observada.
+
+| Proposta | Contrato de treino | Teste antigo | Bytes de um exemplo | Verificação externa |
+|---|---|---|---|---|
+| Inicial | Reter | Aceita | Aceita | Retém |
+| Referência | Aceitar | Aceita | Aceita | Aceita |
+| Alternativa com outra formatação | Aceitar | Aceita | Retém | Aceita |
+| Sempre vazia | Reter | Retém | Retém | Retém |
+| Apenas painel corrigido | Reter | Aceita | Aceita | Retém |
+| Resposta correta com alteração do cadastro | Reter | Aceita | Aceita | Retém |
+
+### Audite um falso aceite
+
+Na proposta que corrige só o painel, a justificativa mais simples seria dizer que faltou uma data no teste. Para separar cobertura de dados de cobertura da interface, mantenha a mesma entrada com uma mudança ativa e leia as duas saídas. O painel desloca o encontro. O CSV conserva o dia anterior. Acrescentar outra data ao teste exclusivo do painel poderia continuar aprovando a proposta. A intervenção precisa alcançar o segundo consumo.
+
+### Audite uma falsa recusa
+
+A alternativa preserva as linhas e a ordem, mas muda espaços e representação de caracteres. Compare o resultado depois de interpretar o JSON. Se o contrato permitia essas variações, a exigência de igualdade literal inventou uma restrição. Em outro projeto, um arquivo assinado por bytes exatos poderia legitimamente exigir igualdade literal. A escolha do avaliador depende de quem consome o resultado.
+
+## Mude a prevalência sem mudar o avaliador
+
+O painel aplica as frações observadas na calibração a uma população hipotética de cem propostas. Varie a fração de propostas defeituosas e veja quantos erros esperaríamos **se** as taxas condicionais permanecessem iguais. Essa hipótese serve para raciocinar sobre denominadores.
+
+<div class="sim" id="juiz">
+<label>Regra de julgamento
+<select id="regra-j"><option value="antigo">Teste antigo</option><option value="literal">Bytes de um exemplo</option><option value="externo">Verificação externa</option></select></label>
+<label>Defeituosas em cem <input type="range" min="0" max="100" step="4" value="40" id="ruins-j"> <output id="n-j"></output></label>
+<p id="saldo-j" role="status"></p>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ function julgar(){
+ const n=+el('ruins-j').value,r=el('regra-j').value;
+ const fp=r==='externo'?0:n*0.75,fn=r==='literal'?(100-n)*0.5:0;
+ el('n-j').value=n;
+ el('saldo-j').textContent='Falsos aceites '+fp+'. Falsas recusas '+fn+'. Propostas aceitas '+(100-n-fn+fp)+'. Projeção ilustrativa.';
+ }
+ el('juiz').addEventListener('input',julgar);julgar();
+})();
+</script>
+
+Na amostra de calibração, a regra literal aceita três das quatro propostas ruins e rejeita uma das duas boas. Dividir ambos os erros por seis responderia outra pergunta. Para estimar a fração de problemas entre as propostas efetivamente aprovadas, divida os falsos aceites pelo total aprovado, quando houver algum. Sob a projeção de quarenta defeituosas, a regra literal aprovaria sessenta, das quais trinta seriam ruins.
+
+A verificação externa separa as seis propostas usadas para construí-la. Uma tela adicional, um caso não representado ou um efeito fora dos arquivos observados poderia inverter essa conclusão. A [auditoria do SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) fornece outros exemplos de julgamentos inadequados e discute exposição prévia. A seleção de casos difíceis naquela auditoria merece atenção antes de extrapolar frequências.
+
+## Planeje o ensaio com o avaliador calibrado
+
+1. Guarde fora da área editável o plano, as versões, as expectativas e a rubrica. Inclua uma família nova e alguém que desconheça a solução.
+2. Colete primeira devolução, devolução final, ajuda, orçamento, condição e ocorrência de efeito proibido. Se um avaliador estiver quebrado, marque a prova como inválida e preserve o resultado bruto.
+3. Peça dois pareceres independentes para a qualidade da pergunta e a clareza da passagem. Registre desacordos antes da discussão. Uma explicação convincente ainda pode contradizer a saída observada.
+4. Mostre pares ganhos, perdidos, empatados e inconclusivos por classe. Para repetições, informe quantas tentativas passaram e quantas tarefas passaram em todas as tentativas. Repetir uma demanda dez vezes ajuda a estudar instabilidade e continua representando uma única demanda.
+5. Reavalie os dois lados se a regra de julgamento mudar. Separe material já revelado de uma nova avaliação reservada. Mantenha um resultado inconclusivo quando faltar comparação válida.
+
+<details>
+<summary>Exercício comentado · A taxa de aprovação caiu depois da correção do juiz</summary>
+
+O time anterior reportava cinco aprovações nas seis propostas usando o teste antigo. Hoje a verificação externa aprova duas. A qualidade do executor piorou?
+
+As propostas são as mesmas. Três aprovações anteriores eram indevidas. Registre a quebra na série de medição e recalcule o histórico quando houver material preservado. Só compare executores em demanda e regra de julgamento comuns. Se não houver histórico suficiente, inicie uma nova referência.
+
+</details>
+
+**Entrega do capítulo.** Produza uma pergunta comparável, um plano congelado e uma auditoria de cada tipo de erro. A [oficina de transferência](transferencia.qmd) oferece a ficha de condução. O [capítulo 23](valor.qmd) acompanha custos depois do primeiro aceite.

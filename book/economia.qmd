@@ -1,0 +1,88 @@
+# 3. Economia da delegação
+
+Uma correção manual levaria cinco minutos. Preparar uma cópia, explicar o caso e conferir a devolução leva oito. O executor pode escrever a mudança em segundos. Você delegaria?
+
+Para uma ocorrência isolada e de risco equivalente, a intervenção direta parece razoável. A resposta pode mudar se a preparação criar uma prova reutilizável para dezenas de módulos, se outra pessoa precisar aprender a regra ou se a execução assistida evitar uma perda cara. Comece declarando qual desses benefícios espera observar.
+
+## Escolha a unidade antes de medir
+
+Uma sugestão aceita no editor, uma proposta integrada e uma mudança que continua útil depois de duas semanas têm denominadores diferentes. Para comparar duas formas de trabalhar, identifique primeiro a demanda de origem. Se uma condição divide a mesma demanda em cinco propostas, preserve a ligação entre elas. Contar cinco entregas nesse lado recompensaria uma decisão de organização.
+
+Para cada condição, registre pelo menos quatro grandezas.
+
+| Grandeza | Como observar | Erro frequente |
+|---|---|---|
+| Esforço humano | Somar minutos ativos de cada participante em preparação, interação, revisão, correção e acompanhamento | Esquecer quem revisa ou contar duas sessões simultâneas como duas pessoas |
+| Prazo | Medir da admissão até a decisão e, separadamente, até o uso | Começar o relógio só quando o executor abre o arquivo |
+| Despesa | Registrar uso medido, infraestrutura incremental e parcela atribuível de custos fixos | Atribuir custo zero a uma cota compartilhada sem medição |
+| Resultado | Contar aceites, recusas, abandonos, reaberturas e efeitos proibidos | Medir somente tentativas que terminaram em proposta |
+
+Preço e esforço podem conduzir a decisões diferentes. Para estimar despesa econômica, multiplique horas por taxas coerentes com a decisão e acrescente gastos não incluídos nessas taxas. Para planejar capacidade de revisão, mantenha minutos por papel. Dez minutos livres de implementação não compensam automaticamente dez minutos adicionais da única pessoa autorizada a revisar.
+
+## Quanto precisa se repetir?
+
+Suponha mudanças equivalentes, todas aceitas dentro da mesma janela, com risco e resultado comparáveis. O caminho direto custa 20 minutos humanos por demanda. O alternativo exige 120 minutos iniciais para preparar ambiente e verificador. Cada demanda consome mais seis de preparação e acompanhamento e cinco de revisão. Os números são hipóteses didáticas.
+
+Para `n` demandas, o esforço direto é `20 × n`. O alternativo é `120 + (6 + 5) × n`. Cada repetição recupera nove minutos do investimento. Treze ainda deixam três minutos a recuperar. Na décima quarta, a economia acumulada chega a seis. Se o procedimento for invalidado antes disso, a previsão precisa mudar.
+
+<div class="sim" id="escala">
+<label>Demandas antes da próxima mudança de contrato <input id="volume-e" type="range" min="1" max="60" value="14"> <output id="n-e"></output></label>
+<label>Preparação comum em minutos <input id="fixo-e" type="range" min="0" max="300" step="10" value="120"> <output id="f-e"></output></label>
+<label>Revisão por demanda em minutos <input id="revisao-e" type="range" min="0" max="25" value="5"> <output id="r-e"></output></label>
+<p id="saldo-e" role="status"></p>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ function medir(){
+ const n=+el('volume-e').value,f=+el('fixo-e').value,r=+el('revisao-e').value;
+ el('n-e').value=n;el('f-e').value=f;el('r-e').value=r;
+ const a=20*n,b=f+(6+r)*n,d=14-r;
+ const ponto=d>0?'Primeira economia na demanda '+(Math.floor(f/d)+1)+'.':'Nenhum volume produz economia estrita.';
+ el('saldo-e').textContent='Direto '+a+' min. Delegado '+b+' min. '+(a===b?'Empate.':a>b?'Economia de '+(a-b)+' min.':'Acréscimo de '+(b-a)+' min.')+' '+ponto;
+ }
+ el('escala').addEventListener('input',medir);medir();
+})();
+</script>
+
+Aumente a revisão para quatorze minutos. A margem por demanda desaparece. Mesmo com preparação gratuita, nesse ponto há empate. Se a revisão cresce com o tamanho das alterações, modele classes separadas. Uma média única pode esconder que o investimento se paga em uma migração repetida e perde tempo em correções avulsas.
+
+Uma vez construído o verificador, a decisão de usá-lo amanhã pode depender somente do custo restante. Já a decisão de construir outro em um projeto novo precisa voltar a incluir preparação. Registre qual decisão está em discussão para evitar tanto cobrar o investimento duas vezes quanto apagá-lo do histórico.
+
+## L11 · O que acontece quando uma tarefa fica pelo caminho?
+
+Na raiz da [prática](pratica.zip), abra `labs/campo/amostra.json`. Faça a conta antes de executar as duas versões. A primeira deve falhar com código 1.
+
+```sh
+python3 labs/campo/check.py labs/campo/starter.py
+python3 labs/campo/check.py labs/campo/solution.py
+```
+
+| Demanda | A · minutos e resultado | B · minutos e resultado |
+|---|---|---|
+| Simples | 20, aceita | 10, aceita |
+| Legado | 40, aceita | 15, aceita |
+| Ambígua | 30, aceita | 55, abandonada |
+
+A consumiu 90 minutos e aceitou três demandas. B consumiu 80 e aceitou duas. Se perguntarmos quanto tempo B gastou **nas duas que concluiu**, a resposta média é 12,5. Para planejar o esforço por entrega aceita no conjunto admitido, os 55 minutos também consumiram capacidade. A razão passa a 40 em B e 30 em A. Sem nenhum aceite, preserve o esforço e marque a razão como indefinida.
+
+Experimente o [simulador de abandono](campo.qmd). Se a perda cair para 35, a razão empata e B continua com uma entrega a menos. Se o serviço se comprometeu a resolver as três, estime ainda a recuperação. Suponha que alguém conclua a terceira manualmente em mais trinta minutos. A política híbrida consumiria 110 para três aceites, cerca de 36,7 por entrega. Esse último cenário é uma hipótese adicional.
+
+## O custo de um erro pode mudar a fronteira
+
+Imagine que a revisão remova, em média, dois minutos de economia, mas intercepte erros de unidade antes de um relatório externo. Se um incidente reparável consome duzentos minutos humanos, uma redução absoluta de um ponto percentual na probabilidade de incidente compensaria dois minutos por demanda em expectativa. Essa conta pressupõe estimativas confiáveis e perdas comparáveis. Em amostra pequena, uma única ocorrência pode dominar a média.
+
+Algumas consequências ficam fora dessa troca. Uma gravação sem autoridade pode impedir ampliar a operação mesmo que a média de custo seja favorável. Escreva primeiro os limites de admissibilidade. Entre alternativas admissíveis, compare esforço, prazo e resultado. Preserve incerteza quando faltar evidência para estimar o dano.
+
+O [estudo da METR de 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) ilustra a distância entre sensação de ganho e duração medida. A [revisão metodológica posterior](https://metr.org/blog/2026-02-24-uplift-update/) discute seleção de participantes e sessões simultâneas. Para transferir a pergunta ao seu contexto, registre quem recusou o procedimento, quais tarefas ficaram de fora e como mediu sobreposição. O [capítulo sobre produtividade no Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch07.html) propõe começar pela decisão que a medição consegue alterar.
+
+<details>
+<summary>Exercício comentado · A equipe já sabe identificar as tarefas simples?</summary>
+
+B ganhou nas duas tarefas que concluiu. Por que não enviar apenas essas a B na próxima semana?
+
+A classificação precisa ser feita antes de observar o desfecho. Escreva uma regra de admissão baseada em sinais disponíveis na entrada, como existência de contrato e de exemplo reproduzível. Registre as classificações equivocadas e cobre a triagem. Compare a política inteira com A em outra rodada, incluindo o trabalho devolvido a pessoas. Sem essa etapa, a previsão aproveita informação que o responsável pela fila ainda não teria.
+
+</details>
+
+**Entrega da parte I.** Escolha uma classe de demanda, desenhe o processo de referência e estime volume, margem, revisão e condição de desistência. A [parte II](produto.qmd) começa onde essa conta depende da qualidade do pedido. Se você já opera um piloto, avance para a [avaliação do processo](adocao.qmd).

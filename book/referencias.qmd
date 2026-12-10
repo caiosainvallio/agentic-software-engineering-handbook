@@ -33,6 +33,19 @@ Revisão narrativa encerrada em 10/12/2026. Priorizamos estudos que descrevem a 
 - [Cinco bibliotecas de skills](leitura.qmd). As fichas apontam para arquivos em revisões específicas. A leitura foi seletiva e estática.
 - [Agent Engineering Handbook](https://github.com/caiosainvallio/agent-engineering-handbook). Referência editorial e metodológica para experimentos, contraprovas e transferência.
 
+## Leituras aplicadas às partes I e VIII
+
+| Capítulo | Fonte e uso | Limite |
+|---|---|---|
+| 1 | [Software Engineering at Google, revisão](https://abseil.io/resources/swe-book/html/ch09.html). Localizar decisões e responsabilidades na mudança. | A cronologia da Agenda foi construída para o exercício. |
+| 2 | [Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), [OpenAI](https://openai.com/index/harness-engineering/) e [Symphony](https://github.com/openai/symphony/blob/main/SPEC.md). Comparar fluxo, ambiente e fila. | Os quatro arranjos são uma síntese editorial. |
+| 3 | [Software Engineering at Google, produtividade](https://abseil.io/resources/swe-book/html/ch07.html) e [METR, revisão do desenho](https://metr.org/blog/2026-02-24-uplift-update/). Escolher unidade, custos e seleção. | A margem e o volume do simulador são hipóteses. |
+| 22 | [Anthropic, avaliações](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents) e [OpenAI, auditoria de casos](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/). Inspecionar efeitos e erros do juiz. | As seis propostas do L12 calibram o exercício. |
+| 23 | [Echoes of AI](https://arxiv.org/abs/2507.00788v3). Separar construção de manutenção por outra pessoa. | Os cinco pares e a janela de quatorze dias são sintéticos. |
+| 24 | [SkillsBench](https://arxiv.org/abs/2602.12670v4) e [DORA](https://dora.dev/research/2025/dora-report/). Formular uma decisão local com limites de transferência. | As duas skills continuam hipóteses. |
+
+Para o [L12](transferencia.qmd), a [RFC 5545, seção 3.8.4.4](https://www.rfc-editor.org/rfc/rfc5545#section-3.8.4.4) ilustra a identidade de uma ocorrência reagendada. O cartão de produto da oficina define as regras próprias de Reservas.
+
 ## Leituras aplicadas às partes II e V
 
 | Capítulo | Fonte e uso na oficina | Limite da adaptação |

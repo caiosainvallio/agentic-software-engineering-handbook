@@ -1,6 +1,23 @@
-# Registro de verificação · edição 0.4
+# Registro de verificação · edição 0.5
 
-10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.3](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.3.0/VERIFICACAO.md).
+10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.4](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.4.0/VERIFICACAO.md).
+
+## Partes I e VIII · Delegação, avaliação e transferência
+
+Na raiz da prática, `python3 scripts/transferencia.py` confere o [registro de calibração](labs/transferencia/evidencia.json). A compilação usa também o ZIP separado de Salas e exige igualdade com o projeto inicial. Os casos e critérios de treino são públicos dentro da edição. Nenhuma tentativa de uma pessoa ou modelo foi inferida a partir das referências programadas.
+
+| Verificação | Resultado e alcance |
+|---|---|
+| L01 e L11 | O teste do autor da Agenda passa antes da falha externa. O custo por aceite inclui abandono. A cronologia e a margem de delegação do livro são exemplos calculados. |
+| Pares do L11 | Dois ganhos de B, duas perdas e uma comparação inconclusiva. A usa 195 minutos em cinco aceites. B tem 165 minutos conhecidos, quatro aceites e seguimento incompleto. O custo exato por aceite de B permanece ausente. |
+| Desafio de Salas | O teste inicial passa e a aplicação acerta 2/7 grupos. A nova regressão falha na base e passa na correção. A versão alternativa também passa nos sete grupos. |
+| Calibração do julgamento | Entre quatro propostas inadequadas e duas adequadas, comparar bytes de um único exemplo aceita três inadequadas e recusa uma adequada. O avaliador externo separa as seis, inclusive a proposta que altera a entrada. Isso mede a calibração conhecida. |
+| Outra data e segunda demanda | A primeira referência passa em 14 grupos com a variação de datas. Na segunda versão, os sete grupos originais geram 50 consultas em JSON e CSV, com e sem filtro. A regressão da opção nova falha na primeira versão. |
+| Retorno | A troca de versões relê o mesmo cadastro. A primeira versão restaurada preserva as consultas sem filtro. O legado diverge no CSV. A bancada termina na primeira versão corrigida. |
+
+Na revisão local, 31 comandos dos capítulos novos, da oficina, do desafio e do guia de condução foram repetidos a partir dos ZIPs extraídos. As falhas intencionais retornaram o código previsto. O desafio contém seis arquivos e não inclui os cartões, as soluções ou o avaliador.
+
+A [oficina final](book/transferencia.qmd) contém o protocolo para outro mantenedor, uma família inédita e um parecer de adoção. A transferência humana independente, a revisão externa e o benefício das skills ainda não foram medidos.
 
 ## Parte II · Descoberta, contrato e fatias
 
@@ -45,15 +62,15 @@ Execute `python3 scripts/operacao.py` na raiz da prática extraída. O [registro
 | Incidente | Uma entre quatro entregas expostas diverge, em dezesseis atendidas. A sonda posterior acerta antes do reparo. Duas recuperações criam uma única correção. O cliente CSV lê as dezesseis linhas antes e depois. O original permanece consultável. |
 | Regressão | A candidata que passou nas três vendas iniciais acerta 2/4 conversões na nova prova. A estável acerta 4/4. |
 
-A suíte de 16 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
+A suíte de 22 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
 
 Na revisão local da edição, 49 comandos dos novos capítulos e da oficina foram executados a partir da prática extraída, incluindo saídas 1 e 75 deliberadas. O capítulo 21 reutilizou a pasta do capítulo 20. Esse percurso manual complementa os controles automatizados.
 
 ## Repetir a verificação
 
-- `make check` verifica numeração, navegação e destinos locais nos textos, gera os três pacotes de prática, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
-- `make build` também renderiza o livro, verifica as 32 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os três pacotes também disponíveis separadamente.
-- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os nove experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
+- `make check` verifica numeração, navegação e destinos locais nos textos, gera os quatro pacotes de prática, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
+- `make build` também renderiza o livro, verifica as 37 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os quatro pacotes também disponíveis separadamente.
+- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os doze experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
 
 ## Limites
 

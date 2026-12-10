@@ -6,5 +6,6 @@ book/_book/
 book/pratica.zip
 book/desafio.zip
 book/pedidos.zip
+book/salas.zip
 *.sqlite
 dist/

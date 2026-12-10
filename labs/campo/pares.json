@@ -1,0 +1,102 @@
+{
+  "janela_dias": 14,
+  "tarefas": [
+    "texto",
+    "consulta",
+    "legado",
+    "excecao",
+    "exportacao"
+  ],
+  "linhas": [
+    {
+      "tarefa": "texto",
+      "condicao": "A",
+      "inicial": 20,
+      "aceita": true,
+      "posterior": 5,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "texto",
+      "condicao": "B",
+      "inicial": 10,
+      "aceita": true,
+      "posterior": 5,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "consulta",
+      "condicao": "A",
+      "inicial": 30,
+      "aceita": true,
+      "posterior": 5,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "consulta",
+      "condicao": "B",
+      "inicial": 20,
+      "aceita": true,
+      "posterior": 5,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "legado",
+      "condicao": "A",
+      "inicial": 45,
+      "aceita": true,
+      "posterior": 10,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "legado",
+      "condicao": "B",
+      "inicial": 20,
+      "aceita": true,
+      "posterior": 50,
+      "reaberta": true,
+      "critica": false
+    },
+    {
+      "tarefa": "excecao",
+      "condicao": "A",
+      "inicial": 40,
+      "aceita": true,
+      "posterior": 5,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "excecao",
+      "condicao": "B",
+      "inicial": 35,
+      "aceita": false,
+      "posterior": 0,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "exportacao",
+      "condicao": "A",
+      "inicial": 25,
+      "aceita": true,
+      "posterior": 10,
+      "reaberta": false,
+      "critica": false
+    },
+    {
+      "tarefa": "exportacao",
+      "condicao": "B",
+      "inicial": 20,
+      "aceita": true,
+      "posterior": null,
+      "reaberta": null,
+      "critica": false
+    }
+  ]
+}

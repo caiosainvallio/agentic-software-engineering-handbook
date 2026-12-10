@@ -90,4 +90,4 @@ Encerre somente a parcela observada. Identifique quais exportações o segundo c
 
 </details>
 
-**Entrega da parte VII.** Escreva uma atualização durante a contenção e outra após a conferência. Anexe linha do tempo, impacto com denominadores, risco residual, reparo repetido e regressão que teria mudado a decisão inicial. A [oficina de operação](plantao.qmd) reúne todo o percurso.
+**Entrega da parte VII.** Escreva uma atualização durante a contenção e outra após a conferência. Anexe linha do tempo, impacto com denominadores, risco residual, reparo repetido e regressão que teria mudado a decisão inicial. A [oficina de operação](plantao.qmd) reúne todo o percurso. A [parte VIII](adocao.qmd) pergunta se o processo merece ser repetido.

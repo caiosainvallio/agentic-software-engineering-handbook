@@ -1,15 +1,15 @@
 # Mapa temático
 
-Abra uma parte para escolher a decisão que precisa tomar. As partes II a VII têm capítulos completos. A [primeira entrega](oficina.qmd) combina II e V. A [oficina de manutenção](manutencao.qmd) combina III e IV. A [troca de plantão](plantao.qmd) combina VI e VII. As duas partes restantes apresentam sinopses. Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
+Abra uma parte para escolher a decisão que precisa tomar. As oito partes estão desenvolvidas. A [primeira entrega](oficina.qmd) combina II e V. A [oficina de manutenção](manutencao.qmd) combina III e IV. A [troca de plantão](plantao.qmd) combina VI e VII. A [oficina de transferência](transferencia.qmd) combina I e VIII. Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
 
 <details>
 <summary>I. Trabalho e delegação</summary>
 
 Quem responde pela mudança quando ninguém acompanhou cada edição? Começamos acompanhando uma solicitação até alguém usar o resultado.
 
-1. Da sugestão à entrega
-2. Modelos de fábrica
-3. Economia da delegação
+1. [Da sugestão à entrega](trabalho.qmd)
+2. [Modelos de fábrica](modelos.qmd)
+3. [Economia da delegação](economia.qmd)
 
 L01 e L11. Explicar como uma entrega aparentemente rápida pode custar mais por resultado aceito. Confrontar a previsão com o registro completo.
 
@@ -112,9 +112,9 @@ L08 e L10. Mostrar que outra pessoa identifica o artefato afetado, interrompe a 
 
 O produto funciona hoje. Ainda precisamos decidir se o processo merece ser repetido e se a equipe conseguirá manter o resultado.
 
-22. Avaliar o processo
-23. Medir valor e manutenção
-24. Projetar a fábrica local
+22. [Avaliar o processo](adocao.qmd)
+23. [Medir valor e manutenção](valor.qmd)
+24. [Projetar a fábrica local](fabrica-local.qmd)
 
 L11 e L12. Apresentar uma decisão de adoção com perdas, custos, incerteza e a observação que a faria mudar. Outro leitor deve conseguir repetir o ensaio.
 
@@ -128,7 +128,7 @@ L11 e L12. Apresentar uma decisão de adoção com perdas, custos, incerteza e a
 
 **Manutenção de um sistema existente.** Arquitetura → ambiente → coordenação → operação. Comece com Pedidos e observe o resultado combinado antes de definir a fronteira do contrato.
 
-**Adoção na equipe.** Pesquisa → modelos de fábrica → campo → skills. Comece pelos custos das tentativas malsucedidas e decida que intervenção merece um novo ensaio.
+**Adoção na equipe.** Pesquisa → modelos de fábrica → campo → skills. Comece pelos custos das tentativas malsucedidas e decida que intervenção merece um novo ensaio. Para participar do L12 sem pistas, use apenas o [desafio de Salas](salas.zip).
 
 ## Vocabulário de trabalho
 

@@ -1,0 +1,79 @@
+# 24. Projetar a fábrica local
+
+É sexta-feira. A equipe precisa decidir como receber a próxima demanda na segunda. Há recursos para melhorar um único trecho do processo. Você pode investir em um verificador, preparar uma skill, abrir execução em segundo plano ou manter a prática atual. Que evidência da semana faria diferença nessa escolha?
+
+O livro termina voltando à mudança que uma pessoa precisa usar. Uma decisão de adoção fica mais fácil de revisar quando nomeia a classe de demanda, a liberdade concedida, o limite, o responsável e uma observação que a faria mudar. Vamos construir uma proposta completa para a equipe fictícia de Reservas.
+
+## Comece pelo defeito que custa repetir
+
+Na [prova de transferência](transferencia.qmd), um cancelamento pode reaparecer depois de um deslocamento. Há três oportunidades de erro. O executor pode inventar o significado da data. Pode corrigir o painel e esquecer a portaria. Pode voltar a uma versão que aceita o comando antigo e ainda produz um arquivo errado.
+
+Uma instrução curta orienta a pergunta sobre identidade. Um teste de integração pode exigir as duas saídas a cada alteração. Uma rotina de recuperação pode reabrir a mesma entrada depois de trocar a versão. As três intervenções atuam em momentos diferentes. Se o orçamento cobre uma, escolha a falha observada de maior consequência para a qual exista uma intervenção verificável.
+
+No exercício, a proposta que corrige só o painel passa no teste antigo. O verificador externo a retém. Esse é um motivo concreto para incorporar a comparação dos dois consumidores à revisão. A evidência disponível ainda não quantifica quanto tempo um agente economizaria escrevendo a mudança nem justifica liberar publicação automática.
+
+## Uma decisão de adoção preenchida
+
+**Decisão F1 · piloto de consultas locais.** Admitir alterações de leitura em que produto consegue fornecer exemplos, há uma cópia reproduzível e o cadastro original permanece intocado. Manter atendimento humano para mudança de regra, correção em acervo real e comunicação com usuários externos. Registrar também as demandas recusadas para saber qual fração do trabalho o piloto cobre.
+
+| Elemento | Escolha inicial da equipe fictícia | Critério para interromper ou rever |
+|---|---|---|
+| Referência | Sessão acompanhada com teste do projeto e revisão humana | Reavaliar se a referência também aceitar erro crítico |
+| Intervenção | Acrescentar verificação independente do painel e do CSV antes da revisão | Investigar se rejeitar alternativa válida ou deixar passar entrada alterada |
+| Autoridade | Executor lê a cópia e propõe alteração local. Integrador confere a composição | Qualquer gravação fora do escopo interrompe novas admissões |
+| Capacidade | Uma tarefa ativa por revisor e uma correção com evidência nova | Se houver espera acumulada, suspender entrada e medir a fila |
+| Orçamento | Até quarenta minutos humanos por tentativa, incluindo revisão, e cota de execução definida no início | Ao atingir o limite, conservar a tentativa e voltar ao responsável |
+| Aceite | Regra decidida, duas interfaces verificadas, entrada preservada e retorno ensaiado | Prova ausente mantém a entrega pendente |
+| Acompanhamento | Produto confere uso. Outro mantenedor tenta a próxima mudança. Janela inicial de quatorze dias | Reabertura grave ou perda de observação reabre o parecer |
+| Saída | Integrador suspende delegação e retoma a sessão acompanhada com a última composição compatível | Conciliar operações pendentes e informar consumidores afetados antes de encerrar |
+
+Os números são escolhas ilustrativas. O verificador adicional pode rodar primeiro em observação paralela, com decisão registrada antes de revelar o parecer humano. Corrija qualquer erro grave descoberto em ambos os lados. Preservar um comparador não exige expor usuários a uma falha conhecida.
+
+## Escreva o que permitiria ampliar
+
+Suponha que a decisão seguinte seja admitir propostas em segundo plano. Antes do ensaio, o responsável registra uma economia mínima relevante de cinco minutos humanos por aceite, ausência de perda de cobertura na classe, nenhum efeito proibido, capacidade de recuperação demonstrada e seguimento completo. Define também quantas famílias distintas precisa observar e qual incerteza aceita para decidir. Se não consegue justificar amostra ou margem, classifica a rodada como exploratória.
+
+Observe a distribuição, os desacordos e a cobertura de custos. Se a economia vier só de um caso extremo, mostre a análise com e sem ele e explique sua frequência esperada. Se o custo de revisão sumir da medição, retenha a ampliação. Se a média melhorar e um caso exceder autoridade, interrompa aquela capacidade e investigue o efeito antes de qualquer discussão de ganho.
+
+Mesmo uma rodada favorável só permitiria propor a próxima etapa no escopo avaliado. Publicar, alterar dados ou operar sem revisão são decisões adicionais. O [capítulo 19](integridade.qmd) especifica o que precisa acompanhar o artefato e a autorização.
+
+## Onde guardar cada aprendizado
+
+| Falha observada | Intervenção pequena | Prova de que ajudou |
+|---|---|---|
+| Sessões não encontram o comando de reprodução | Mapa curto do repositório | Outra sessão reproduz com menos ajuda |
+| Uma conversão incorreta reaparece | Regressão executável | Falha na base, passa em alternativa válida |
+| A regra depende de acordo comercial | Decisão de produto versionada e exemplos | Duas pessoas fazem previsões compatíveis |
+| Revisores esquecem um consumidor em projetos distintos | Experimentar procedimento de revisão sob demanda | Mais divergências reais detectadas sem rejeitar soluções equivalentes |
+| Executor tenta publicar indevidamente | Restringir autoridade no destino | Recusa observada e controle autorizado preservado |
+
+No ecossistema de trabalho, uma convenção global do `vallio-work-agents` pode localizar a orientação do projeto. O significado de cancelamento pertence ao contrato local. As decisões sobre um agente que integra o próprio produto continuam no [handbook de agentes](https://github.com/caiosainvallio/agent-engineering-handbook). Esta separação evita que uma exceção da Agenda vire regra universal de engenharia.
+
+## Como experimentar e retirar uma skill
+
+As [duas candidatas](habilidades.qmd) cobrem desenho de mudança e revisão da entrega. Experimente uma de cada vez. Para `software-delivery-review`, congele uma demanda em que o painel está certo e a exportação errada, outra com implementação alternativa válida e uma trivial que dispensa o procedimento. Guarde famílias inéditas para avaliação posterior.
+
+Compare o fluxo habitual, o acionamento explícito e a disponibilidade espontânea no catálogo. Se uma instrução curta já resolver o problema, inclua-a como alternativa de baixo custo. Mantenha autoridade, ambiente e contrato comuns. Registre separadamente se a skill foi descoberta, se o procedimento foi aplicado e se a decisão melhorou. Uma execução correta pode chegar ao mesmo resultado sem acionar a skill. Um acionamento indevido pode consumir revisão mesmo quando a resposta final é boa.
+
+O [SkillsBench](https://arxiv.org/abs/2602.12670v4) fornece evidência sobre procedimentos selecionados em configurações específicas. A descoberta em nosso catálogo e a transferência para outro projeto continuam perguntas locais. O [DORA 2025](https://dora.dev/research/2025/dora-report/) ajuda a formular hipóteses sobre condições da equipe. Nenhuma dessas fontes decide o piloto F1.
+
+Para retirar uma skill, identifique consumidores que ainda dependem do nome, preserve a revisão usada nas avaliações, mova verificações mecânicas para o projeto e teste uma sessão nova sem a entrada no catálogo. Observe tarefas em andamento que ainda referenciam o procedimento. Documente o sucessor ou a decisão de voltar ao fluxo anterior. Se piorar uma classe importante, reabra a decisão com o caso reproduzível.
+
+## Conduza uma revisão de adoção
+
+Peça a quem propõe a mudança que apresente um sucesso, uma perda e uma observação ausente. Peça a outra pessoa que reproduza o caso mais capaz de derrubar a recomendação. Produto deve explicar o efeito para o usuário. Operação precisa demonstrar a saída. Registre uma das decisões abaixo com data de revisão e responsável.
+
+- **Manter a referência** quando o benefício ainda é incerto e o fluxo atual continua admissível.
+- **Restringir ou suspender** quando houver efeito crítico, inclusive na referência. Nomear a alternativa segura e quem reconcilia pendências.
+- **Ampliar uma capacidade delimitada** quando a evidência sustentar a mudança e os controles de retorno continuarem válidos.
+
+<details>
+<summary>Exercício final comentado · O que você autorizaria hoje?</summary>
+
+A aplicação de referência passa em todos os grupos publicados. A segunda versão aceita o filtro de sala e a recuperação foi repetida. A diretoria pede execução autônoma para todos os projetos.
+
+Eu manteria o verificador como material de treinamento e proporia o piloto limitado de revisão. A recuperação demonstrada cobre consultas antigas específicas. A avaliação não observou um operador independente em uma família reservada, nem mediu custo e incidentes em campo. Antes de ampliar, pediria essa passagem e uma comparação com o fluxo acompanhado. Se a prova revelasse perda de dados na referência, suspenderia também o caminho anterior afetado.
+
+</details>
+
+**Entrega do livro.** Preencha a decisão local na [oficina de transferência](transferencia.qmd). Entregue a outra pessoa a reprodução, o limite e a condição de retorno. A primeira pergunta do livro era onde alguém poderia ter percebido um erro. Termine indicando quem vai observá-lo na próxima mudança e o que essa pessoa poderá fazer a tempo.

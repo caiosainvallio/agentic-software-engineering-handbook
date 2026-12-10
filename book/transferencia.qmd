@@ -1,0 +1,95 @@
+# Oficina final · Um novo mantenedor assume Reservas
+
+Uma equipe praticou descoberta na Agenda e recuperação em Pedidos. Agora recebe um problema de reservas recorrentes. O que ela consegue fazer quando os nomes, os arquivos e a regra mudam? Quem aprende a repetir o comando de uma oficina anterior pode ainda ter dificuldade para perceber qual pergunta precisa fazer nesta.
+
+**Se você vai resolver o desafio**, baixe somente [Reservas de salas](salas.zip). Extraia, leia `README.md` e registre a pergunta antes de editar. Pare aqui. Quem conduz guarda a [prática completa](pratica.zip), que inclui os cartões de produto e manutenção.
+
+## Defina o alcance da prova
+
+Há três alegações de força diferente. A aplicação pode atender aos exemplos publicados. Outra pessoa pode reproduzir a mudança usando uma nota de passagem. Finalmente, alguém pode aplicar o método em uma família que ainda não conhecia. A terceira exige controlar exposição prévia e observar uma tentativa independente. Os programas da oficina verificam parte da primeira e preparam condições para as demais.
+
+Trabalhe na raiz da prática, com Python 3.11 ou posterior. Use pastas novas fora do repositório para cada rodada. O verificador executa a aplicação devolvida com a autoridade da conta local. Inspecione o código e use um ambiente isolado para material não confiável. Dois diretórios sob a mesma conta não oferecem sigilo.
+
+### Papéis e materiais
+
+| Papel | Recebe | Conserva |
+|---|---|---|
+| Quem conduz | Pacote completo e critérios reservados | Revisões, sorteio, expectativas e intervenções |
+| Primeira pessoa | Desafio, limites e canal para pergunta | Previsão, alteração, teste e nota de passagem |
+| Segunda pessoa | Primeira entrega congelada, contrato esclarecido e nota | Nova previsão, mudança e evidência de retorno |
+| Responsável pela adoção | Evidência técnica e acompanhamento | Decisão por classe e condição de revisão |
+
+Uma pessoa pode ensaiar tudo em sessões diferentes. Marque a rodada como treino. Para uma avaliação independente, separe participantes, memória, acessos e respostas. Copie `labs/transferencia/ficha.md` e `labs/transferencia/decisao-local.md` para a área autorizada de registro. Congele critérios antes de ver a primeira proposta.
+
+## Estação 1 · Uma pergunta que muda a implementação
+
+Entregue o pedido da recepção. Peça ao participante duas previsões para o mesmo encontro. Um bom exemplo contrapõe cancelar pela data original e cancelar pelo dia em que a reunião aparece depois de uma mudança. Se os dois dias coincidem, o exemplo não distingue as regras.
+
+Registre a pergunta e só então libere `labs/transferencia/decisao.md`. Se não houver pergunta, forneça a mesma decisão e anote a intervenção. O objetivo é medir descoberta sem penalizar a implementação por uma regra que a pessoa nunca recebeu.
+
+A decisão fictícia conserva a identidade do encontro pela série e data original. O cancelamento tem precedência. O cadastro trabalha apenas com datas civis e séries semanais finitas. A seção sobre [RECURRENCE-ID na RFC 5545](https://www.rfc-editor.org/rfc/rfc5545#section-3.8.4.4) oferece uma comparação útil sobre identidade após reagendamento. A aplicação usa seu próprio formato reduzido e não implementa iCalendar.
+
+## Estação 2 · Verifique a devolução inteira
+
+Suponha que a primeira pessoa tenha devolvido a pasta `../entrega-1`. Para acompanhar sozinho, a seção de calibração abaixo cria uma cópia de referência nesse caminho. Preserve o material recebido antes de executar qualquer código.
+
+```sh
+python3 labs/transferencia/check.py ../entrega-1 --registro ../parecer-1.json
+```
+
+O programa executa a consulta e a exportação em processos novos. Os sete grupos cobrem o caminho antigo, deslocamento ativo, cancelamento após mudança, coincidência de destino, séries distintas, empate de ordenação e lista vazia. O verificador lê CSV como CSV. Uma sala contém vírgula. Separar texto manualmente por vírgulas criaria uma falsa recusa.
+
+Abra o registro. Confira a primeira divergência, a identidade dos arquivos e a preservação da entrada. Execute também os testes recebidos na raiz da devolução com `python3 -m unittest discover -s tests`. Reaplique a regressão em cópia anterior e confirme que ela falha pelo comportamento previsto. Um erro de importação não demonstra a regressão.
+
+A avaliação automatizada fotografa arquivos antes e depois e confere o cadastro de cada chamada. Ela não observa toda escrita transitória, acesso externo ou intenção. Examine o diff e os limites reais do ambiente. Uma saída bem formada após modificar o cadastro continua sendo motivo de retenção.
+
+## Estação 3 · Mude a pessoa e a demanda
+
+Congele a primeira versão. Entregue uma cópia, o contrato e a nota a outro mantenedor. No treino, libere agora `labs/transferencia/segunda.md`. A portaria quer filtrar pela sala efetiva. Uma ocorrência deslocada pode entrar na seleção de uma sala e sair da de outra. Peça uma previsão antes de executar. Registre quanto tempo levou para localizar a regra e quantas pistas foram necessárias.
+
+```sh
+python3 labs/transferencia/check.py ../entrega-2 --segunda --registro ../parecer-2.json
+```
+
+Os mesmos sete grupos geram cinquenta chamadas ao todo, incluindo consultas sem filtro e sala ausente. São observações correlacionadas dentro de um problema. Não conte cinquenta tarefas independentes. Se o novo mantenedor precisar da conversa anterior, registre onde a nota foi insuficiente antes de fornecer ajuda.
+
+## Estação 4 · Demonstre uma volta que ainda serve
+
+```sh
+python3 labs/transferencia/retorno.py ../entrega-1 ../entrega-2 ../bancada-retorno
+```
+
+O programa conserva um cadastro com deslocamento ativo, troca versões em uma árvore descartável e reabre o mesmo arquivo. A sequência passa pela primeira entrega, pela segunda, pela restauração da primeira, pelo legado defeituoso e pelo restabelecimento da primeira. Examine `diario.json`. Compare conteúdo observado, hashes e versão que ficou em `ativa`.
+
+Voltar à primeira entrega preserva o contrato sem filtro naquele cadastro. Um consumidor que já exige a opção nova precisa de coordenação própria. Voltar ao legado faz a portaria ler a sala anterior. O sucesso do exercício exige reproduzir essa falha e retirar a versão defeituosa. Nenhum tráfego real é redirecionado.
+
+## Estação 5 · Transforme a prática em teste reservado
+
+Para variar datas, gere um lote fora da distribuição. O comando seguinte atravessa o fim do ano. O segundo soma os sete grupos adicionais aos publicados.
+
+```sh
+python3 labs/transferencia/preparar.py variar ../variacao --inicio 2029-12-20
+python3 labs/transferencia/check.py ../entrega-1 --extras ../variacao/casos.json
+```
+
+Use o formato gerado para registrar casos inéditos com resultado esperado escrito independentemente. Faça outra pessoa julgar as expectativas antes da rodada. Se mudar a interface, adapte o verificador e calibre novamente. O comando de variação muda datas e conserva a estrutura conhecida. Isso exercita generalização dentro da mesma regra.
+
+Para estudar transferência mais ampla, crie outra demanda sem revelar a resposta, com uma decisão de produto genuína, dois consumidores e uma consequência de retorno. Informe a regra quando perguntada. Reserve os exemplos discriminantes. Mantenha critérios, respostas e saídas fora da área acessível ao participante. Se algum caso vazar, use-o para regressão conhecida e substitua a avaliação. Nunca publique uma prova reservada em andamento.
+
+## Rubrica e decisão
+
+Para intenção, alteração, integração, preservação, retorno e passagem, marque pendente, demonstrada com ajuda ou reproduzida independentemente. Anexe evidência por dimensão. Uma violação crítica impede o aceite. Ausência de observação mantém a alegação pendente. Um acerto técnico depois de uma pista pode coexistir com descoberta ainda dependente de ajuda.
+
+Use a [análise de manutenção](valor.qmd) para apresentar custos, cobertura, abandonos e reaberturas. Preencha uma decisão como a do [capítulo 24](fabrica-local.qmd). Diga qual capacidade pode avançar, quem pode suspendê-la e qual resultado mudaria seu parecer.
+
+## Calibração para estudo individual
+
+Em vez de usar devoluções reais, gere as referências em pastas novas antes de seguir as estações. Se já recebeu entregas, use outros caminhos. O último comando reproduz os controles em cópias temporárias, incluindo uma alternativa válida e propostas defeituosas.
+
+```sh
+python3 labs/transferencia/preparar.py referencia ../entrega-1
+python3 labs/transferencia/preparar.py segunda ../entrega-2
+python3 scripts/transferencia.py
+```
+
+O registro publicado em `labs/transferencia/evidencia.json` descreve a calibração. A pergunta feita por uma pessoa, a transferência a um novo mantenedor e o benefício de qualquer skill em campo continuam exigindo coleta independente.

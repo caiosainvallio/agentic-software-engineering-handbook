@@ -17,6 +17,13 @@ SITE = BOOK / "_book"
 PRACTICE = BOOK / "pratica.zip"
 CHALLENGE = BOOK / "desafio.zip"
 ORDERS = BOOK / "pedidos.zip"
+ROOMS = BOOK / "salas.zip"
+L12 = ROOT / "labs/transferencia"
+PARTICIPANT = ("README.md", "exemplo.json", "agenda_salas.py", "expansao.py", "salas.py", "tests/test_antigo.py")
+# Publish only the teaching material. A local evaluation may contain private cases.
+INSTRUCTOR = ("README.md", "alternativa.py", "calibrar.py", "casos.py", "check.py",
+              "decisao-local.md", "decisao.md", "evidencia.json", "ficha.md", "filtro.py",
+              "preparar.py", "referencia.py", "regressao.py", "retorno.py", "segunda.md")
 
 
 def require(ok, detail):
@@ -33,7 +40,8 @@ def run(root, args, code, expected):
 
 
 def exercises(root):
-    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 16 tests", "OK"])
+    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 22 tests", "OK"])
+    run(root, ["scripts/transferencia.py", "--pacote", str(ROOMS)], 0, ["Calibração reproduzida"])
     run(root, ["scripts/operacao.py"], 0, ["Operação reproduzida"])
     run(root, ["scripts/manutencao.py", "--pacote", str(ORDERS)], 0, ["Oficina reproduzida"])
     for nome, codigo, representacao, ordem in [
@@ -148,7 +156,9 @@ def sources():
              BOOK / "estilo.css", *BOOK.glob("*.qmd")]
     for name in ("labs", "laboratorio", "skills", "scripts", "agenda", "pedidos", "tests"):
         files.extend(f for f in (ROOT / name).rglob("*")
-                     if f.suffix in {".py", ".md", ".json", ".cjs"})
+                     if not f.is_relative_to(L12) and f.suffix in {".py", ".md", ".json", ".cjs"})
+    files.extend(L12 / nome for nome in INSTRUCTOR)
+    files.extend(L12 / "inicio" / nome for nome in PARTICIPANT)
     nav = (BOOK / "_quarto.yml").read_text()
     for f in BOOK.glob("*.qmd"):
         require(f.name in nav, f"Missing navigation: {f}")
@@ -159,14 +169,12 @@ def sources():
         body = f.read_text()
         if f.suffix == ".qmd":
             chapters.extend(int(n) for n in re.findall(r"^# (\d+)\. ", body, re.M))
-        if "sinopses para redação" in body:
-            chapters.extend(int(n) for n in re.findall(r"^## (\d+)\. ", body, re.M))
         for href in re.findall(r"\]\(([^)]+)\)", body):
             url = urlsplit(href)
             if url.scheme or not url.path:
                 continue
             target = (f.parent / unquote(url.path)).resolve()
-            require(target in (PRACTICE, CHALLENGE, ORDERS) or target in files, f"Broken link {f}: {href}")
+            require(target in (PRACTICE, CHALLENGE, ORDERS, ROOMS) or target in files, f"Broken link {f}: {href}")
     require(sorted(chapters) == list(range(1, 25)), "Check chapter numbering")
     challenge()
     with tempfile.TemporaryDirectory() as tmp:
@@ -174,6 +182,8 @@ def sources():
         run(ROOT, ["labs/ambiente/preparar.py", "curto", str(dest)], 0, ["Cópia criada"])
         archive(ORDERS, dest, [p for p in dest.rglob("*") if p.is_file()])
         run(dest, ["-m", "unittest", "discover", "-s", "tests"], 0, ["OK"])
+    inicio = L12 / "inicio"
+    archive(ROOMS, inicio, [inicio / nome for nome in PARTICIPANT])
     archive(PRACTICE, ROOT, files)
     with tempfile.TemporaryDirectory() as tmp:
         with ZipFile(PRACTICE) as z:
@@ -216,7 +226,7 @@ def html():
             require(target.is_file() and target.is_relative_to(SITE), f"{path}: {href}")
             if target in pages and url.fragment and not url.fragment.startswith("/"):
                 require(unquote(url.fragment) in pages[target].ids, f"{path}: {href}")
-    for package in (PRACTICE, CHALLENGE, ORDERS):
+    for package in (PRACTICE, CHALLENGE, ORDERS, ROOMS):
         require((SITE / package.name).read_bytes() == package.read_bytes(), f"Stale {package.name}")
     require((SITE / "search.json").is_file(), "Missing search index")
     out = ROOT / "dist/handbook-html.zip"

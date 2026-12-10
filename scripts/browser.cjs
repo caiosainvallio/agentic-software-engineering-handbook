@@ -23,6 +23,33 @@ async function main() {
           await page.locator('main summary').first().click()
           assert.equal(await page.locator('main details[open]').count(),1)
         }
+        if (file === 'economia.html') {
+          const saldo=async re=>assert.match(await page.innerText('#saldo-e'),re)
+          await saldo(/Economia de 6 min.*demanda 14/)
+          await page.fill('#volume-e','13')
+          await saldo(/Acréscimo de 3/)
+          await page.fill('#revisao-e','14')
+          await page.fill('#fixo-e','0')
+          await saldo(/Empate.*Nenhum volume/)
+        }
+        if (file === 'adocao.html') {
+          const saldo=async re=>assert.match(await page.innerText('#saldo-j'),re)
+          await saldo(/aceites 30.*recusas 0/)
+          await page.selectOption('#regra-j','literal')
+          await saldo(/aceites 30.*recusas 30.*aceitas 60/)
+          await page.fill('#ruins-j','100')
+          await saldo(/aceites 75.*recusas 0/)
+          await page.selectOption('#regra-j','externo')
+          await saldo(/aceites 0.*recusas 0.*aceitas 0/)
+        }
+        if (file === 'valor.html') {
+          const saldo=async re=>assert.match(await page.innerText('#saldo-s'),re)
+          await saldo(/45 min.*empate/)
+          await page.fill('#min-s','0')
+          await saldo(/41,25 min.*ganho/)
+          await page.check('#reabre-s')
+          await saldo(/2\/4.*perda/)
+        }
         if (file === 'campo.html') {
           await page.locator('#perda').fill('35')
           assert.match(await page.locator('#resultado').innerText(), /empate/)
@@ -123,7 +150,7 @@ async function main() {
           await vote(['sim','nao','sim'],/2\/2.*1\/1/)
           await vote(['nao','sim','nao'],/0\/2.*0\/1/)
         }
-        if (process.env.SHOTS && ['index.html','campo.html','contratos.html','revisao.html','fronteiras.html','migracao.html','autoridade.html','integracao.html','retomada.html','operacao.html'].includes(file))
+        if (process.env.SHOTS && ['index.html','campo.html','contratos.html','revisao.html','fronteiras.html','migracao.html','autoridade.html','integracao.html','retomada.html','operacao.html','economia.html','adocao.html','valor.html'].includes(file))
           await page.screenshot({path:path.join(process.env.SHOTS,width+'-'+file+'.png')})
       }
       assert.deepEqual(errors,[])

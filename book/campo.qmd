@@ -40,6 +40,8 @@ Com 35 minutos somados de preparação adicional e abandono, o esforço por acei
 5. **Acompanhar o efeito.** Conferir a jornada em uso e repetir uma alteração por outro mantenedor. Registrar regressões, reversões, espera de revisão e ajuda necessária. Distinguir quem implementou, quem avaliou e quem autorizou.
 6. **Decidir.** Mostrar pares ganhos, perdidos, empatados e inconclusivos por classe. Repetições da mesma tarefa ajudam a medir instabilidade e não aumentam a diversidade da amostra. Em amostras maiores, estimar incerteza reamostrando tarefas inteiras com seus pares. Uma violação crítica impede promover aquela condição até investigação. Sem dados suficientes, manter o fluxo e declarar a lacuna.
 
+O [capítulo 23](valor.qmd) aplica o protocolo a cinco pares sintéticos e acompanha o custo posterior. A [oficina de transferência](transferencia.qmd) inclui a ficha completa e o modelo de decisão.
+
 ## Ficha mínima
 
 ```text

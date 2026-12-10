@@ -1,0 +1,85 @@
+# 2. Modelos de fábrica de software
+
+Uma equipe resolve dez pedidos por semana. Alguém propõe conectar o quadro de tarefas a um agente e deixar que ele abra propostas durante a noite. Na segunda-feira há trinta propostas aguardando a mesma revisora. Qual capacidade da equipe aumentou? Que observação permitiria dizer que os usuários passaram a receber mudanças melhores ou mais cedo?
+
+Usaremos **fábrica de software** para estudar o arranjo repetível pelo qual uma demanda vira uma mudança utilizável e a experiência volta ao processo. A unidade de análise inclui produto, pessoas, código, ambientes, autoridade e acompanhamento posterior. O termo só é útil se pudermos desenhar uma execução inteira, inclusive os caminhos de recusa.
+
+## Comece por um caso que precise de julgamento
+
+A carteira de Pedidos exibe um saldo baixo. O chamado pede “corrigir a conversão e atualizar todos os relatórios”. Uma parte da tarefa é descobrir onde a unidade muda. Outra é decidir se relatórios antigos devem ser substituídos, retificados ou preservados. O repositório ajuda a responder à primeira. A segunda depende de quem recebeu os relatórios e do compromisso assumido com essas pessoas.
+
+Em uma fábrica que trata todo chamado como autorização completa, uma interpretação apressada pode chegar a vários destinatários enquanto a revisão ainda espera na fila. Uma alternativa divide o pedido em investigação local, proposta verificável e decisão de comunicação. Somente a primeira etapa pode começar com a informação disponível.
+
+## Quatro arranjos operacionais
+
+| Arranjo | Unidade que entra | Fonte para decidir o próximo passo | Onde termina a autoridade típica deste exemplo |
+|---|---|---|---|
+| Bancada interativa | Pergunta e cópia de trabalho | Pessoa e executor examinam a última observação | Alterações locais |
+| Fluxo de mudança com etapas fixas | Demanda delimitada e critérios | Controlador segue resultados e chama diagnóstico quando necessário | Proposta após testes |
+| Serviço que consome uma fila | Item elegível, revisão e orçamento | Coordenador acompanha estado, disponibilidade e pendências | Proposta associada ao item |
+| Entrega guiada por cenários | Comportamento pretendido e ambiente de avaliação | Verificações independentes decidem se a tentativa pode avançar | Exposição somente na classe previamente autorizada |
+
+Esses arranjos podem coexistir. Uma fila pode iniciar um fluxo fixo que inclui uma investigação aberta. Uma bancada interativa pode ter provas melhores que um serviço permanente. A decisão de ampliar autoridade depende da qualidade da observação e da recuperação em cada classe de mudança.
+
+### A integração contínua dentro desse desenho
+
+Considere um programa que recebe uma revisão, executa testes e guarda um relatório. Variar a entrada muda o resultado, mas o programa segue uma sequência conhecida. É possível acrescentar um agente para investigar uma falha desconhecida. A entrada do agente pode se limitar ao relatório, à base identificada e a uma cópia de leitura. O controlador continua responsável por executar novamente os testes exigidos sobre a mudança resultante.
+
+Se a falha recorrente for apenas um comando obsoleto, corrija o comando. Se houver cinco causas frequentes com diagnósticos mecânicos, codifique essas verificações. Reserve a investigação aberta para o trecho em que o resultado anterior realmente muda a hipótese seguinte. Essa escolha reduz custo de interpretação e facilita explicar por que uma tentativa avançou.
+
+## O que aprender com implementações conhecidas
+
+No [relato da Stripe sobre Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), etapas programadas convivem com trechos em que o agente decide. A pergunta transferível é quais operações precisam ocorrer mesmo quando o autor acredita ter terminado. Para Pedidos, uma delas é comparar a exportação com valores de referência. Deixar essa comparação à memória do autor torna duas entregas aparentemente semelhantes difíceis de comparar.
+
+O [relato da OpenAI sobre o ambiente de engenharia](https://openai.com/index/harness-engineering/) destaca o investimento em tornar o projeto observável e navegável. Antes de copiar a infraestrutura, experimente entregar uma cópia limpa e medir quantas intervenções são necessárias para reproduzir uma falha. Se o primeiro impedimento for localizar o contrato, um mapa pequeno pode resolver a questão.
+
+A [especificação do Symphony](https://github.com/openai/symphony/blob/main/SPEC.md) descreve um serviço que coordena trabalho a partir de itens rastreados. Isso introduz perguntas sobre reinício, reaproveitamento de diretórios e reconciliação. Um serviço contínuo herda a responsabilidade por tarefas iniciadas antes da última reinicialização. O [L09](retomada.qmd) torna observável uma dessas obrigações.
+
+O [quadro comparativo de cinco iniciativas](fabricas.qmd) acrescenta a organização por especificação e o uso intensivo de cenários. Os relatos descrevem mecanismos em contextos particulares. Para avaliar produtividade, precisamos também de comparador, população e custo de implantação. A [síntese de pesquisa](pesquisa.qmd) discute essa diferença.
+
+## Projete a versão mínima para Pedidos
+
+Desenhe o caminho nominal com verbos que permitam identificar o responsável.
+
+<div class="percurso">
+<div><strong>1 · Produto delimita</strong><br>Autoriza investigar a carteira. A comunicação sobre relatórios anteriores fica pendente.</div>
+<div><strong>2 · Controlador prepara</strong><br>Identifica a base, cria a cópia e registra critérios, orçamento e acesso.</div>
+<div><strong>3 · Executor investiga</strong><br>Localiza a primeira divergência e devolve proposta ou uma pergunta que altera a solução.</div>
+<div><strong>4 · Integração verifica</strong><br>Testa a composição e os consumidores. Uma divergência retém a proposta.</div>
+<div><strong>5 · Operação decide</strong><br>Confere conteúdo e autorização. Limita a exposição e conserva uma opção de retorno.</div>
+<div><strong>6 · Equipe acompanha</strong><br>Relê o resultado consumido. Um incidente pode reabrir a demanda e mudar o aceite.</div>
+</div>
+
+Agora desenhe as saídas difíceis. Se dois contratos vigentes atribuírem unidades diferentes ao mesmo evento, preserve a entrada e envie a dúvida ao dono do domínio. Se a base mudar, reavalie a composição. Se o destino não confirmar uma escrita, procure o recibo. Se a revisão estiver cheia, suspenda novas admissões antes de criar mais propostas que envelhecem.
+
+Uma descrição operacional cabe em uma ficha.
+
+```text
+Classe admitida       Correção de leitura com exemplo reproduzível
+Exclusões             Regravação histórica, integração externa, mudança de regra
+Entrada mínima        Revisão, evento fictício, consumidor e expectativa
+Tentativas            Uma proposta e uma correção com evidência nova
+Responsável pela fila Integrador de plantão
+Aceite                Releitura independente de carga antiga e mista
+Saída segura          Reter a proposta e conservar o leitor anterior
+Revisão do processo   Após a rodada ou na primeira violação de escopo
+```
+
+Essa é uma hipótese de operação. A primeira entrega talvez dispense fila e funcione em uma sessão acompanhada. Só introduza o serviço se houver trabalho elegível recorrente, espera relevante que ele possa reduzir e alguém capaz de responder por itens interrompidos.
+
+## Onde entram o framework de trabalho e as skills?
+
+O `vallio-work-agents` organiza o contexto de atuação. O contrato do projeto registra o comportamento esperado. Um procedimento reutilizável pode orientar a investigação de mudanças em projetos distintos. O ambiente precisa aplicar as permissões e o avaliador precisa observar o resultado. Copiar uma orientação para o catálogo global não torna uma regra local verdadeira em todos os projetos.
+
+Ao estudar o [handbook de agentes](https://github.com/caiosainvallio/agent-engineering-handbook), a unidade pode ser uma resposta ou ação do agente em operação. Aqui uma entrega pode durar dias, envolver vários executores e continuar produzindo efeitos depois da sessão. Os dois estudos se encontram quando a própria fábrica usa um coordenador agêntico. Avalie a decisão dele e, separadamente, o produto que a equipe entregou.
+
+<details>
+<summary>Exercício comentado · Uma fábrica sem revisão humana de cada alteração</summary>
+
+Uma equipe quer dispensar leitura individual em atualizações mecânicas. Que ensaio faria primeiro?
+
+Mantenha a revisão por uma rodada e registre a decisão automática antes de revelar o parecer humano. Investigue os desacordos com um terceiro critério, como executar o consumidor. Classifique também defeitos percebidos depois por usuários. Restrinja qualquer experimento posterior à classe coberta, com interrupção e responsável definidos. Se a revisão descobrir perda de dados que nenhum cenário observa, transforme essa lacuna em prova antes de reconsiderar a autonomia.
+
+</details>
+
+**Entrega do capítulo.** Desenhe um fluxo atual e um alternativo para a mesma demanda. Marque uma decisão que continua humana, uma que pode virar código, uma que depende de investigação e uma falha que interrompe o fluxo. No [capítulo 3](economia.qmd), estime se a mudança se paga.

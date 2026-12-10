@@ -1,14 +1,16 @@
 # Guia de leitura {.unnumbered}
 
 ::: {.abertura}
-[EDIÇÃO 0.4  ·  DEZEMBRO DE 2026]{.selo}
+[EDIÇÃO 0.5  ·  DEZEMBRO DE 2026]{.selo}
 
-[A versão anterior voltou. O incidente terminou?]{.chamada}
+[Que parte de uma mudança vale delegar?]{.chamada}
 
-Duas mudanças passam separadamente e falham juntas. Uma sessão termina sem saber se gravou. Um estorno continua errado depois da reversão. Assuma o plantão e descubra o que falta conferir em cada decisão.
+Acompanhe uma mudança desde a primeira sugestão até a manutenção por outra pessoa. Investigue falhas na Agenda e em Pedidos, teste o que aprendeu em Reservas e decida qual autonomia sua equipe consegue sustentar.
 
-[Estudar coordenação](coordenacao.qmd) · [Assumir o plantão](plantao.qmd) · [Baixar a prática](pratica.zip)
+[Começar pelo capítulo 1](trabalho.qmd) · [Escolher um tema](temas.qmd) · [Baixar a prática](pratica.zip)
 :::
+
+**Vai resolver o desafio final sem pistas?** Baixe apenas [Reservas de salas](salas.zip) e registre sua pergunta antes de consultar a parte VIII ou a prática completa.
 
 ## Escolha um percurso
 
@@ -18,23 +20,28 @@ Duas mudanças passam separadamente e falham juntas. Uma sessão termina sem sab
 
 **Coordenação e operação.** A [troca de plantão](plantao.qmd) começa com propostas concorrentes e termina com a leitura posterior ao reparo. Use o pacote completo para L09 e L10.
 
-**Condução dos exercícios.** O [pacote completo](pratica.zip) contém as duas aplicações, soluções, verificadores e fichas. Extraia o ZIP e execute os comandos na raiz. Use Python 3.11+, SQLite, dados de fusos IANA e acesso a portas de loopback para a Agenda. Os verificadores executam código de confiança.
+**Transferência e adoção.** A [oficina final](transferencia.qmd) combina I e VIII. Quem conduz avalia uma mudança em outro domínio, passa a manutenção a uma segunda pessoa e registra a decisão sobre o fluxo local.
 
-## Seis partes desenvolvidas
+**Condução dos exercícios.** O [pacote completo](pratica.zip) contém os três projetos, soluções, verificadores e fichas. Extraia o ZIP e execute os comandos na raiz. Use Python 3.11+, SQLite, dados de fusos IANA e acesso a portas de loopback para a Agenda. Os verificadores executam código de confiança.
+
+## Oito partes e 24 capítulos
 
 | Parte | Capítulos |
 |---|---|
+| I · Trabalho e delegação | [1. Da sugestão à entrega](trabalho.qmd) · [2. Modelos de fábrica](modelos.qmd) · [3. Economia](economia.qmd) |
 | II · Produto e especificação | [4. Descoberta](produto.qmd) · [5. Exemplos](contratos.qmd) · [6. Fatias](fatias.qmd) |
 | III · Arquitetura e evolução | [7. Legado](arquitetura.qmd) · [8. Fronteiras](fronteiras.qmd) · [9. Migrações](migracao.qmd) |
 | IV · Ambiente e contexto | [10. Conhecimento](ambiente.qmd) · [11. Reprodução](reproducao.qmd) · [12. Autoridade](autoridade.qmd) |
 | V · Implementação e verificação | [13. Implementação](verificacao.qmd) · [14. Aceite](piloto.qmd) · [15. Revisão](revisao.qmd) |
 | VI · Coordenação e autonomia | [16. Delegação](coordenacao.qmd) · [17. Integração](integracao.qmd) · [18. Retomada](retomada.qmd) |
 | VII · Entrega e operação | [19. Integridade](integridade.qmd) · [20. Exposição gradual](operacao.qmd) · [21. Incidentes](incidentes.qmd) |
+| VIII · Evidência e adoção | [22. Avaliar o processo](adocao.qmd) · [23. Valor e manutenção](valor.qmd) · [24. Fábrica local](fabrica-local.qmd) |
 
-O programa prevê oito partes e 24 capítulos. Dezoito capítulos estão desenvolvidos. Os demais têm sinopses no [mapa temático](temas.qmd). Há [onze laboratórios executáveis](laboratorios.qmd) e [duas propostas de skills](habilidades.qmd).
+Esta é a primeira edição com o texto integral, [doze laboratórios executáveis](laboratorios.qmd) e quatro oficinas. A revisão externa e o ensaio das [duas propostas de skills](habilidades.qmd) permanecem abertos.
 
-## Nove experimentos no navegador
+## Doze experimentos no navegador
 
+- [Encontre o volume em que a delegação se paga](economia.qmd#escala).
 - [Avance o relógio ou cancele um edital](contratos.qmd).
 - [Combine versões do produtor e do leitor](fronteiras.qmd).
 - [Descubra quando o retorno perde informação](migracao.qmd).
@@ -44,5 +51,7 @@ O programa prevê oito partes e 24 capítulos. Dezoito capítulos estão desenvo
 - [Decida se uma tarefa interrompida pode prosseguir](retomada.qmd#retomar).
 - [Teste os limites da exposição gradual](operacao.qmd#canario).
 - [Varie o custo de uma tarefa abandonada](campo.qmd).
+- [Compare falsos aceites e falsas recusas](adocao.qmd#juiz).
+- [Investigue o custo da manutenção posterior](valor.qmd#seguimento).
 
 Para desenhar o processo de uma equipe, consulte os [modelos de fábrica](fabricas.qmd), a [pesquisa empírica](pesquisa.qmd) e as [referências comentadas](referencias.qmd). Esta síntese independente estuda o desenvolvimento de software com agentes. O [handbook de engenharia de agentes](https://github.com/caiosainvallio/agent-engineering-handbook) trata da situação complementar em que o próprio produto toma decisões com um modelo.

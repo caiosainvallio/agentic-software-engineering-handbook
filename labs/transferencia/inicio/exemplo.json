@@ -1,0 +1,30 @@
+{
+  "series": [
+    {
+      "serie": "Oficina",
+      "inicio": "2027-03-01",
+      "quantidade": 3,
+      "sala": "Azul"
+    },
+    {
+      "serie": "Clube",
+      "inicio": "2027-03-08",
+      "quantidade": 1,
+      "sala": "Verde"
+    }
+  ],
+  "mudancas": [
+    {
+      "serie": "Oficina",
+      "origem": "2027-03-08",
+      "dia": "2027-03-09",
+      "sala": "Verde"
+    }
+  ],
+  "cancelamentos": [
+    {
+      "serie": "Oficina",
+      "data": "2027-03-08"
+    }
+  ]
+}

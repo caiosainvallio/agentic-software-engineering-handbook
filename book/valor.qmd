@@ -1,0 +1,97 @@
+# 23. O valor que aparece na mudança seguinte
+
+A primeira pessoa terminou a alteração em vinte minutos. Duas semanas depois, outra gastou cinquenta para entender por que a consulta e o arquivo discordavam. Em qual orçamento a equipe registrou esses cinquenta minutos?
+
+Na [parte I](economia.qmd), medimos esforço até a decisão inicial. Agora prolongamos a observação. A unidade continua sendo a demanda de origem. Uma reabertura pode gerar um chamado com outro número e ainda pertencer à mesma história econômica.
+
+## Defina a janela e o efeito de interesse
+
+Suponha um piloto de quatorze dias após cada decisão inicial. Separe correção de defeito já presente, ampliação legítima de escopo e trabalho sem vínculo conhecido. Combine como atribuir uma correção que serve a várias demandas. Uma regra possível divide o esforço entre as afetadas e mantém um identificador comum para impedir dupla contagem.
+
+Acompanhamento incompleto é frequente perto da data de corte. Uma entrega aceita ontem teve menos oportunidade de reabrir do que outra aceita há um mês. Informe quantas completaram a janela. Se houver muitas observações parciais, espere, reporte por tempo de exposição ou use um desenho apropriado a eventos ao longo do tempo. Tratar ausência de registro como ausência de problema favorece artificialmente o grupo mais recente.
+
+Defina também um resultado do usuário. Em Reservas, a recepção precisa saber quais encontros esperar e a portaria precisa chamar as pessoas na sala correta. Um possível indicador é a fração de encontros para os quais os dois consumidores recebem a informação certa antes do início. A concordância entre eles, sozinha, ainda permite que ambos estejam errados. Use uma referência independente e registre encontros sem observação.
+
+## L11 ampliado · Reconstrua os pares
+
+A amostra abaixo é um segundo exercício sintético, independente das três tarefas do [simulador de abandono](campo.qmd). O plano contém cinco demandas em duas condições. A coluna inicial soma todos os minutos humanos até aceite ou desistência. A coluna posterior acumula acompanhamento e manutenção atribuídos durante a janela. O sinal de reabertura é registrado separadamente.
+
+| Tarefa | A · inicial + posterior | B · inicial + posterior | Observação |
+|---|---:|---:|---|
+| Texto | 20 + 5 | 10 + 5 | Ambas aceitas |
+| Consulta | 30 + 5 | 20 + 5 | Ambas aceitas |
+| Legado | 45 + 10 | 20 + 50 | B reabriu |
+| Exceção | 40 + 5 | 35 + 0 | B abandonou |
+| Exportação | 25 + 10 | 20 + desconhecido | B sem seguimento completo |
+
+Na raiz da [prática](pratica.zip), execute a análise. Abra `labs/campo/pares.json` e confira a soma antes de interpretar a decisão.
+
+```sh
+python3 labs/campo/pares.py
+```
+
+O programa parte da lista planejada e admite no máximo uma linha por demanda e condição. Consolide repetições conscientemente antes de usar esse formato. Registre as tentativas originais em separado. Uma linha ausente mantém a demanda visível. Um minuto desconhecido permanece `null` no campo de origem.
+
+**Como ler o resultado.** A tem cinco aceites, cinco acompanhamentos completos e 195 minutos, ou 39 por aceite. B tem quatro aceites, três acompanhamentos completos entre os aceitos e 165 minutos já conhecidos. Uma das três acompanhadas reabriu. A quarta ainda pode mudar a fração final de reabertura. Dividir um por quatro e apresentar a taxa como definitiva esconderia essa incerteza.
+
+O esforço inicial de B soma 105 minutos, contra 160 em A. O leitor que parar nessa comparação pode concluir que B é mais econômico. Depois do acompanhamento, mesmo atribuindo zero minutos adicionais à exportação, B teria ao menos 41,25 minutos por aceite. Esse limite inferior já supera 39. O valor exato continua desconhecido. A conta pressupõe que não haverá novos aceites dentro desse registro e que os minutos adicionais são não negativos.
+
+### A classificação também é uma escolha
+
+A regra ilustrativa dá precedência ao aceite. Entre duas aceitas com seguimento conhecido, prefere a que não reabriu e depois compara esforço total. Duas recusas recebem categoria própria. Uma observação crítica pede investigação mesmo quando há lacunas. Dados essenciais ausentes deixam a comparação correspondente inconclusiva.
+
+B ganha em texto e consulta, perde em legado e exceção e fica inconclusiva em exportação. No legado, a preferência por A coincide com o custo observado de 55 contra 70. Se a correção em B tivesse levado só cinco minutos, o custo favoreceria B e a regra ainda preferiria A pela reabertura. Discuta essa prioridade **antes** de escolher a regra para a sua equipe. Uma reabertura administrativa pode merecer tratamento diferente de uma regressão que impede uso.
+
+## Complete uma observação sem confundir hipótese com medição
+
+O painel preenche a lacuna de B com uma hipótese. Altere minutos e reabertura. O programa de linha de comando preserva a lacuna original.
+
+<div class="sim" id="seguimento">
+<label>Minutos posteriores em exportação <input type="range" min="0" max="80" value="15" id="min-s"> <output id="n-s"></output></label>
+<label><input type="checkbox" id="reabre-s"> A exportação de B reabriu na janela</label>
+<p role="status" id="saldo-s"></p>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ function calcular(){
+ const m=+el('min-s').value,r=el('reabre-s').checked;
+ el('n-s').value=m;
+ const par=r||m>15?'perda':m===15?'empate':'ganho';
+ el('saldo-s').textContent='Hipótese para B. '+((165+m)/4).toLocaleString('pt-BR')+' min por aceite. Reaberturas '+(r?2:1)+'/4. Exportação resulta em '+par+' para B.';
+ }
+ el('seguimento').addEventListener('input',calcular);calcular();
+})();
+</script>
+
+A conclusão sobre o esforço agregado resiste a essas variações. A conclusão sobre exportação pode mudar. Isso permite agir de forma limitada. Mantenha a referência nas tarefas ambíguas e formule outra rodada para investigar se os ganhos nas duas tarefas simples se repetem. Com uma tarefa por classe, a diferença observada pode pertencer àquela demanda particular.
+
+## Meça manutenção com outra pessoa
+
+A [pesquisa Echoes of AI](https://arxiv.org/abs/2507.00788v3) separou construção e evolução por novos participantes. A ausência de diferença estatisticamente detectada nas condições do estudo deixa abertas outras aplicações, efeitos pequenos e períodos maiores. Uma adaptação útil é congelar a primeira entrega e introduzir uma mudança que o autor não conhecia.
+
+No [L12](transferencia.qmd), a segunda pessoa recebe a aplicação, o contrato e a nota de passagem. O instrutor conserva a conversa original. Marque quatro instantes distintos.
+
+1. A pessoa reproduz a versão recebida.
+2. Ela localiza a fronteira que precisa mudar e faz uma previsão verificável.
+3. A nova mudança funciona sem quebrar os consumidores anteriores.
+4. Outra leitura confirma o retorno à versão combinada.
+
+Registre cada pergunta dirigida ao autor e o tempo esperando resposta. Uma pessoa que termina rapidamente consultando o autor seis vezes pode indicar concentração de conhecimento. Para distinguir dificuldade do projeto de familiaridade individual, alterne mantenedores entre famílias comparáveis e registre experiência anterior. Para estudar aprendizagem, peça também uma previsão sobre uma entrada nova antes de permitir outra execução. Compare a justificativa posterior com a previsão preservada.
+
+### Um desenho que pode inverter a decisão
+
+Imagine que a equipe A documente bastante e a equipe B mantenha poucos arquivos de orientação. Se o segundo mantenedor puder consultar livremente a equipe B e precisar trabalhar sozinho em A, o ensaio mede duas condições de suporte diferentes. Escolha entre medir a experiência real de cada arranjo completo ou isolar o efeito da documentação oferecendo o mesmo acesso. Em ambos os desenhos, cobre o tempo de quem foi interrompido.
+
+Quando houver mais tarefas, examine distribuições e a cauda de espera além da média. Para incerteza de diferenças pareadas, mantenha A e B juntos ao reamostrar demandas. Se várias demandas compartilham a mesma equipe ou defeito de origem, considere essa dependência ao escolher a unidade de reamostragem. Cinco linhas construídas para ensino não sustentam inferência populacional.
+
+<details>
+<summary>Exercício comentado · O autor se sente mais produtivo e a fila piorou</summary>
+
+O autor relata menos esforço para começar. O prazo mediano aumentou e a revisora teve mais interrupções. Quem está certo?
+
+As três observações podem coexistir. Meça tempo até a primeira proposta, espera pela revisão, esforço da revisora, trabalho reaberto e resultado do usuário. A experiência de quem programa merece registro próprio. Teste uma redução do trabalho simultâneo mantendo o aceite. Uma melhora na sensação de fluência pode justificar o uso assistido mesmo que a ampliação para uma fila autônoma continue sem suporte.
+
+</details>
+
+**Entrega do capítulo.** Apresente ganhos, perdas, empates e lacunas com seus denominadores. Inclua uma previsão de manutenção e uma condição que a refute. O [capítulo 24](fabrica-local.qmd) transforma esse parecer em uma política de trabalho revisável.

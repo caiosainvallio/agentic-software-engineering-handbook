@@ -1,25 +1,79 @@
-# I. Trabalho e delegação
+# 1. Da sugestão à entrega
 
-*Projeto de parte · sinopses para redação*
+Às 23h40, uma analista ainda tem vinte minutos para inscrever uma proposta. Ela atualiza a Agenda e o edital desaparece da lista de oportunidades. De manhã, a equipe encontra um teste verde, uma revisão aprovada e uma mensagem informando que a tarefa terminou. Em qual desses momentos alguém poderia ter percebido o erro?
 
-Quem responde pela mudança quando ninguém acompanhou cada edição? Começamos acompanhando uma solicitação até alguém usar o resultado.
+Este livro acompanha a mudança de software até o ponto em que outra pessoa depende dela. A pergunta que atravessa as oito partes é **quando vale delegar uma decisão e que evidência permite sustentar essa delegação?** Para começar, escolha uma mudança recente do seu trabalho. Anote o pedido, o primeiro resultado que alguém conseguiu observar e quem ainda conseguiria interromper a mudança naquele instante.
 
-## 1. Da sugestão à entrega
+Se você vai participar da prova de transferência do fim do livro, combine antes com quem conduz quais materiais pode consultar. O [desafio de reservas](salas.zip) permite começar sem as respostas do instrutor.
 
-Reconstruir o caminho de uma correção feita com autocompletar, uma sessão interativa e uma tarefa delegada. Identificar quem observa cada erro e quanto tempo ele pode se propagar. Desenhar uma linha do tempo com decisões humanas, execução e espera.
+## O que muda quando o executor escolhe o próximo passo?
 
-## 2. Modelos de fábrica
+Na complementação de código, a pessoa mantém uma sequência curta de decisões. Abre o arquivo, posiciona o cursor, examina a sugestão, executa um teste e escolhe a próxima intervenção. Mesmo uma sugestão de muitas linhas pode ocupar um único passo nessa sequência.
 
-Comparar os [modelos de trabalho](fabricas.qmd) pela unidade delegada, pela fonte de verdade e pela autoridade de publicação. Distinguir uma automação de CI, uma sessão que escolhe o próximo passo e um serviço que consome uma fila. Marcar onde uma decisão ambígua volta ao produto.
+Em uma sessão interativa, o executor pode percorrer arquivos, formular uma hipótese, executar um teste e escolher a leitura seguinte à luz da falha. A pessoa ainda acompanha o diagnóstico e pode redirecionar o trabalho. Em uma tarefa delegada, parte maior dessa sequência ocorre entre dois contatos com quem fez o pedido. A intervenção seguinte talvez só aconteça quando houver uma proposta pronta, um impedimento ou o esgotamento do orçamento.
 
-## 3. Economia da delegação
+Chamaremos de **trabalho agêntico** o trecho em que um sistema recebe um objetivo, observa o ambiente e escolhe ações subsequentes dentro de limites. Um comando fixo que roda a suíte é automação útil nesse trecho. A propriedade que interessa ao desenho é quem escolhe o que fazer diante da saída. Uma mesma ferramenta pode participar dos três arranjos em uma manhã.
 
-Calcular o esforço para preparar a tarefa, acompanhar, revisar e corrigir. Um trabalho de cinco minutos pode justificar uma intervenção direta. Uma migração repetida em dezenas de módulos pode pagar o investimento em um verificador. Usar o simulador de [campo](campo.qmd) para encontrar o ponto em que a revisão domina.
+A autonomia tem várias dimensões. Um investigador pode escolher livremente quais hipóteses testar em uma cópia descartável e não ter permissão para registrar uma proposta. Outro processo pode publicar uma versão aprovada por uma sequência rigorosamente fixa. Perguntar “quanto ele é autônomo?” sem especificar a ação mistura liberdade de investigação com autoridade para produzir efeitos.
 
-## Evidência de aprendizagem
+## Refaça a mesma mudança de três maneiras
 
-L01 e L11. Explicar como uma entrega aparentemente rápida pode custar mais por resultado aceito. Confrontar a previsão com o registro completo.
+O pedido da Agenda é separar os vencidos preservando acesso ao cadastro. Para esta primeira leitura, admita que produto já decidiu que a data inclui o dia inteiro de São Paulo. No [capítulo 4](produto.qmd) voltaremos ao momento em que essa regra ainda precisava ser descoberta.
 
-**Leituras.** [Comparação dos experimentos de produtividade](pesquisa.qmd).
+| Arranjo | Primeira decisão delegada | Quem pode notar o relógio errado | Até onde o erro pode ir |
+|---|---|---|---|
+| Sugestão no editor | Como escrever a comparação | Autor ao ler a expressão e escolher o exemplo | Até a integração, se aceitar a linha sem testar a fronteira |
+| Sessão acompanhada | Onde diagnosticar e como corrigir | Pessoa ou agente ao comparar duas representações do instante | Até o arquivo exportado, se ambos conferirem só a tela |
+| Tarefa em segundo plano | Investigar, editar e preparar uma devolução | Verificador externo ao executar o cenário de virada | Até a proposta, se o destino exigir esse aceite antes de integrar |
 
-[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)
+Esses alcances dependem das permissões descritas. Delegar um trecho maior pode limitar melhor o dano quando a cópia é isolada e a saída passa por uma verificação independente. Acompanhar cada edição pode produzir falsa confiança se ninguém fizer a pergunta que distingue as interpretações.
+
+## Observe a primeira oportunidade de detectar a falha
+
+Baixe a [prática completa](pratica.zip). Extraia e abra a pasta que contém `laboratorio`. Use Python 3.11 ou posterior com dados de fusos IANA. Os exemplos são sintéticos. Execute apenas código de confiança.
+
+```sh
+python3 -B -m unittest discover -s laboratorio/projeto -v
+python3 laboratorio/aceite.py laboratorio/projeto/filtro.py
+python3 laboratorio/aceite.py laboratorio/solucao.py
+```
+
+Execute as linhas separadamente. A primeira passa. A segunda sai com código 1 e acerta três de cinco cenários. A terceira acerta os cinco. Antes de ler a solução, localize a diferença entre o relógio do teste original e o do cenário que falha.
+
+O teste original varia cinco tipos de edital durante a tarde. Às 23h59min59s locais de 12 de maio, a representação UTC já indica dia 13. Extrair a data diretamente dessa representação antecipa o vencimento. A mesma regra incorreta consegue satisfazer vários exemplos se todos evitarem a janela em que as interpretações divergem.
+
+A prova externa acrescenta uma observação que poderia ter sido feita antes da primeira edição. A intervenção mais barata para essa família talvez seja conservar esse exemplo no projeto. A discussão sobre qual modelo escreve melhor a comparação pode esperar até sabermos se o ambiente torna o erro visível.
+
+## Reconstrua a linha do tempo
+
+Considere esta cronologia hipotética de uma sessão em segundo plano. Os tempos ilustram como medir um processo. Nenhum deles foi coletado no exercício.
+
+| Hora | Evento | O que já se sabe |
+|---|---|---|
+| 9h00–9h06 | Analista e engenheira delimitam o pedido | Há uma regra civil e uma exclusão de escopo |
+| 9h06–9h16 | Executor investiga e abre uma proposta | O próprio teste passou |
+| 9h16–9h41 | Proposta aguarda revisão | A comparação errada já existe e continua sem observação independente |
+| 9h41–9h46 | Revisora reproduz a virada | Existe uma divergência verificável |
+| 9h46–9h54 | Executor corrige e repete a prova | A função atende à amostra |
+| 9h54–10h00 | Analista confere a jornada integrada | Consulta e arquivo concordam na versão observada |
+
+O prazo foi de sessenta minutos. As duas pessoas presentes nos seis minutos iniciais somam doze minutos humanos. Admitindo uma pessoa na revisão e uma na conferência final, sem acompanhamento adicional, o esforço humano soma 23 minutos. Conte separadamente os dezoito minutos das duas execuções e os 25 de fila. Somar todos esses números como se fossem tempo de calendário contaria duas vezes a preparação compartilhada.
+
+Se a prova externa rodasse automaticamente às 9h16, o diagnóstico poderia chegar antes da revisão. Isso não garante entrega 25 minutos mais cedo. A proposta corrigida talvez ainda aguardasse a mesma revisora. Para escolher uma intervenção, descubra qual dependência determina o próximo uso possível.
+
+## Redija uma delegação verificável
+
+> Reproduza a classificação do último segundo local e compare com o mesmo instante em UTC. Trabalhe em cópia. Preserve cadastro e ordem. Entregue a primeira divergência, uma regressão que falhe na base e a alteração mínima. Se a regra exigir hora específica por instituição, devolva a decisão ao produto. A autorização termina na proposta.
+
+A pessoa responsável pode conferir o resultado sem reconstituir cada pensamento do executor. Precisa da base, dos comandos, do estado observado e do que ficou sem prova. A [discussão de revisão no Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch09.html) ajuda a examinar também legibilidade, conhecimento compartilhado e manutenção futura.
+
+<details>
+<summary>Exercício comentado · A função passou. A analista pode usar?</summary>
+
+A referência passou em cinco cenários. O autor quer encerrar a demanda. Qual observação ainda poderia contrariá-lo?
+
+Abra a consulta pela interface usada pela analista e exporte a mesma seleção. Uma função correta pode estar ligada a uma opção errada ou a um link que ignora o filtro. O [L05](verificacao.qmd) reproduz essa diferença. Aceite a função no escopo demonstrado e deixe a entrega da jornada pendente. Se a tarefa original fosse apenas fornecer a função a outra equipe, identifique esse consumidor e confira a interface combinada.
+
+</details>
+
+**Entrega do capítulo.** Faça uma linha do tempo de uma mudança própria. Marque decisão, responsável, evidência, espera e último ponto de interrupção antes de um efeito externo. O [capítulo 2](modelos.qmd) usa esse desenho para escolher o que merece virar rotina.

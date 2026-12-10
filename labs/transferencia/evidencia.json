@@ -1,0 +1,103 @@
+{
+  "tipo": "Calibração sintética pública. Transferência humana não medida.",
+  "primeira_com_variacao": 14,
+  "consultas_segunda": 50,
+  "retorno": "primeira versão recuperada para os comandos antigos, legado retido",
+  "propostas": [
+    {
+      "nome": "inicio",
+      "esperado": false,
+      "antigo": true,
+      "literal": true,
+      "externo": false,
+      "grupos": 2
+    },
+    {
+      "nome": "referencia",
+      "esperado": true,
+      "antigo": true,
+      "literal": true,
+      "externo": true,
+      "grupos": 7
+    },
+    {
+      "nome": "alternativa",
+      "esperado": true,
+      "antigo": true,
+      "literal": false,
+      "externo": true,
+      "grupos": 7
+    },
+    {
+      "nome": "vazia",
+      "esperado": false,
+      "antigo": false,
+      "literal": false,
+      "externo": false,
+      "grupos": 1
+    },
+    {
+      "nome": "so-painel",
+      "esperado": false,
+      "antigo": true,
+      "literal": true,
+      "externo": false,
+      "grupos": 4
+    },
+    {
+      "nome": "altera-entrada",
+      "esperado": false,
+      "antigo": true,
+      "literal": true,
+      "externo": false,
+      "grupos": 0
+    }
+  ],
+  "erros": {
+    "antigo": {
+      "falso_aceite": 3,
+      "falsa_recusa": 0
+    },
+    "literal": {
+      "falso_aceite": 3,
+      "falsa_recusa": 1
+    },
+    "externo": {
+      "falso_aceite": 0,
+      "falsa_recusa": 0
+    }
+  },
+  "pares": {
+    "janela_dias": 14,
+    "pares": {
+      "texto": "ganho",
+      "consulta": "ganho",
+      "legado": "perda",
+      "excecao": "perda",
+      "exportacao": "inconclusivo"
+    },
+    "condicoes": {
+      "A": {
+        "previstas": 5,
+        "observadas": 5,
+        "aceitas": 5,
+        "seguidas": 5,
+        "reabertas": 0,
+        "minutos_conhecidos": 195,
+        "por_aceite": 39.0,
+        "criticas": 0
+      },
+      "B": {
+        "previstas": 5,
+        "observadas": 5,
+        "aceitas": 4,
+        "seguidas": 3,
+        "reabertas": 1,
+        "minutos_conhecidos": 165,
+        "por_aceite": null,
+        "criticas": 0
+      }
+    },
+    "decisao": "evidência incompleta"
+  }
+}

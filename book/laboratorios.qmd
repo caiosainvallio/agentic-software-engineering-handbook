@@ -2,7 +2,7 @@
 
 [Baixar o pacote de prática](pratica.zip). Extraia o ZIP e execute os comandos na pasta que contém `laboratorio` e `labs`. Use Python 3.11+ e a base de fusos IANA. O L05 e a Agenda também usam portas locais em loopback. O ensaio opcional no navegador requer Node.js, Playwright e Chrome. Os verificadores executam os arquivos fornecidos. Trabalhe com código confiável. Os casos são públicos e sintéticos.
 
-## Onze experiências disponíveis
+## Doze experiências disponíveis
 
 A [oficina integrada](oficina.qmd) combina L02, L05, L01 e L07, nessa ordem de estudo. O [desafio separado](desafio.zip) permite praticar L05 sem entregar o gabarito.
 
@@ -83,11 +83,11 @@ python3 labs/operacao/check.py labs/operacao/solution.py
 python3 scripts/operacao.py
 ```
 
-## Experiência planejada
+### Transferência e decisão de adoção
 
-| Oficina | Estado inicial e intervenção | Contraprova e entrega exigida |
-|---|---|---|
-| L12 · Transferência | Um leitor recebe uma alteração inédita em reservas de salas. Há conflito entre recorrência e cancelamento. | Exercitar exceção em outra data, integração e reversão. Outra pessoa deve reproduzir o resultado sem a conversa original. |
+**L11 ampliado.** Execute `python3 labs/campo/pares.py`. O [capítulo 23](valor.qmd) acompanha cinco pares, uma reabertura e uma lacuna na janela de manutenção. A amostra é independente do exercício inicial.
+
+**L12 · Reservas de salas.** Quem participa recebe apenas o [projeto inicial](salas.zip). Quem conduz segue a [oficina final](transferencia.qmd) e guarda os cartões de decisão, a segunda demanda e a rubrica. A prova inclui uma exceção em outra data, dois consumidores, recuperação e passagem a outra pessoa. Para reproduzir a calibração conhecida, execute `python3 scripts/transferencia.py` no pacote completo. Uma prova independente exige material inédito fora do contexto do participante.
 
 ## Como conduzir a oficina
 
