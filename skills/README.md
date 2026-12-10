@@ -11,7 +11,7 @@ Uma correção trivial pode seguir direto para o teste. Se o próprio produto fo
 
 ## Instalação individual
 
-Na [prévia 0.6](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/tag/v0.6.0), baixe o ZIP com o nome desejado e extraia em pasta temporária. Inspecione o conteúdo. Copie a pasta que contém `SKILL.md`, incluindo suas subpastas, para um único diretório de skills reconhecido pelo cliente. Evite duplicar o mesmo nome. Se já houver uma cópia, compare versões antes de substituir. Para retirar, mova essa pasta para fora do catálogo e abra uma sessão nova.
+Na [edição 0.6](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/tag/v0.6.0), baixe o ZIP com o nome desejado e extraia em pasta temporária. Inspecione o conteúdo. Copie a pasta que contém `SKILL.md`, incluindo suas subpastas, para um único diretório de skills reconhecido pelo cliente. Evite duplicar o mesmo nome. Se já houver uma cópia, compare versões antes de substituir. Para retirar, mova essa pasta para fora do catálogo e abra uma sessão nova.
 
 Exemplo a partir da raiz deste repositório ou da prática completa, para um perfil Codex que já usa `~/.codex/skills`. Se o cliente usar `~/.agents/skills`, ajuste o destino. Também é possível limitar o experimento a um projeto usando `.agents/skills` nesse projeto. Instale apenas as pastas escolhidas. Mantenha `evaluation` fora do catálogo.
 

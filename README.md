@@ -1,5 +1,7 @@
 # Agentic Software Engineering Handbook
 
+**[Ler o handbook online](https://caiosainvallio.github.io/agentic-software-engineering-handbook/)** · [Escolher um tema](https://caiosainvallio.github.io/agentic-software-engineering-handbook/temas.html) · [Laboratórios](https://caiosainvallio.github.io/agentic-software-engineering-handbook/laboratorios.html) · [Skills](https://caiosainvallio.github.io/agentic-software-engineering-handbook/habilidades.html)
+
 **Engenharia de software com agentes · Edição 0.6 · 10 de dezembro de 2026**
 
 Quando vale delegar uma mudança de software? Como verificar a entrega e saber se outra pessoa conseguirá mantê-la? Esta primeira edição integral acompanha três projetos em oito partes, da sugestão no editor à decisão de adoção pela equipe.
@@ -27,7 +29,7 @@ Para começar do início, leia [Da sugestão à entrega](book/trabalho.qmd). Se 
 | VII · Entrega e operação | [19. Integridade](book/integridade.qmd) · [20. Exposição gradual](book/operacao.qmd) · [21. Incidentes](book/incidentes.qmd) |
 | VIII · Evidência e adoção | [22. Avaliar o processo](book/adocao.qmd) · [23. Valor e manutenção](book/valor.qmd) · [24. Fábrica local](book/fabrica-local.qmd) |
 
-O [programa editorial](ESTRUTURA.md) tem 24 capítulos, [12 laboratórios executáveis](labs/README.md) e 12 experimentos interativos. A edição segue como prévia até revisão externa. A avaliação com operadores independentes permanece pendente.
+O [programa editorial](ESTRUTURA.md) tem 24 capítulos, [12 laboratórios executáveis](labs/README.md) e 12 experimentos interativos. A edição 0.6 está publicada e a revisão externa continua em aberto. A avaliação com operadores independentes permanece pendente.
 
 ## Duas skills experimentais
 
@@ -56,7 +58,7 @@ Extraia o pacote completo ou use o repositório. Na raiz, com Python 3.11+, base
 
 Extraia o ZIP do livro inteiro e abra `index.html`. Para usar a busca, sirva a pasta extraída com `python3 -m http.server 8000 --bind 127.0.0.1` e abra [localhost](http://127.0.0.1:8000/).
 
-Com Make, `make check` monta e testa os pacotes de prática. `make build` também renderiza com Quarto CLI (testado com 1.6.40), confere o HTML e gera `dist/handbook-html.zip`. `make preview` compila e abre um servidor local na porta 8000. Os ensaios opcionais de navegador estão no [registro](VERIFICACAO.md). A integração contínua compila o livro no GitHub. Não há publicação pública automática.
+Com Make, `make check` monta e testa os pacotes de prática. `make build` também renderiza com Quarto CLI (testado com 1.6.40), confere o HTML e gera `dist/handbook-html.zip`. `make preview` compila e abre um servidor local na porta 8000. Os ensaios opcionais de navegador estão no [registro](VERIFICACAO.md). A integração contínua compila o livro no GitHub. A publicação no [GitHub Pages](https://caiosainvallio.github.io/agentic-software-engineering-handbook/) usa a raiz da branch `gh-pages`. Para atualizar o site, publique nessa branch o conteúdo extraído do `handbook-html.zip` da edição validada, mantendo `.nojekyll` na raiz. Alterações em `main` passam pela verificação sem substituir automaticamente a edição online.
 
 ## Pesquisa e relação com os outros projetos
 
