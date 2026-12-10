@@ -1,0 +1,32 @@
+body {color:#172d39;line-height:1.65}
+h1,h2,h3 {letter-spacing:-.022em;color:#123347}
+a {color:#006a66;text-underline-offset:.17em}
+.sidebar-navigation a.active {color:#00645f!important;font-weight:650}
+.abertura {background:#103445;color:#f3fcfc;border-radius:10px;padding:clamp(1.1rem,4vw,2.5rem);margin:1.3rem 0 2rem}
+.abertura a {color:#9cf0de}
+.chamada {font-size:clamp(1.6rem,3vw,2.2rem);font-weight:650;line-height:1.15}
+.selo {font-size:.78rem;letter-spacing:.10em;color:#9cf0de;font-weight:bold}
+details {margin:1rem 0;padding:.9rem 1.2rem;border:1px solid #b6cfcd;border-radius:6px}
+summary {cursor:pointer;color:#005953;font-weight:650}
+table {font-size:.94em}
+th {background:#eef6f5!important}
+.sim {margin:1.25rem 0;background:#eff6f4;padding:1rem;border-left:4px solid #00726d}
+.sim label {display:block;margin:.6rem 0}
+.sim input {max-width:100%;vertical-align:middle}
+.sim output {font-weight:650}
+@media(max-width:650px){table{font-size:.88em} th,td{overflow-wrap:anywhere}}
+
+.sim select,.sim button {font:inherit;padding:.36rem .65rem;border:1px solid #437772;border-radius:.3rem}
+.sim button {background:#065756;color:white}
+.sim input[type=checkbox] {width:1.15em;height:1.15em;accent-color:#065756}
+.sim :focus-visible {outline:3px solid #a43b04;outline-offset:3px}
+.sim select {max-width:100%}
+.sim label input[type=range] {display:block;width:min(100%,19rem);margin:.5rem 0 .2rem}
+.sim label input[type=range]+output {display:inline-block;min-width:2ch}
+.percurso {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem;margin:1.5rem 0}
+.percurso>div {background:#edf5f4;border-top:3px solid #00716b;padding:.8rem 1rem;border-radius:.2rem}
+.percurso strong {color:#005954}
+@media(max-width:540px){.percurso{grid-template-columns:1fr}}
+.sim table {width:100%}
+.sim th:first-child {white-space:nowrap}
+.sim td,.sim th {padding:.45rem;text-align:left;border-bottom:1px solid #a7c3bf}

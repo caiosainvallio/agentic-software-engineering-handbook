@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.40">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>22. Como avaliar o processo de engenharia – Engenharia de software com agentes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./valor.html" rel="next">
+<link href="./incidentes.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-549806ee2085284f45b00abea8c6df48.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b036e09f136ed25c3e7f54fb94e2d300.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="estilo.css">
+</head>
+
+<body class="nav-sidebar docked">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./adocao.html">VIII. Evidência e adoção</a></li><li class="breadcrumb-item"><a href="./adocao.html"><span class="chapter-title">22. Como avaliar o processo de engenharia</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Procurar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./index.html">Engenharia de software com agentes</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Procurar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guia de leitura</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./temas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Mapa temático</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">I. Trabalho e delegação</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./trabalho.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">1. Da sugestão à entrega</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./modelos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">2. Modelos de fábrica de software</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./economia.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">3. Economia da delegação</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">II. Produto e especificação</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./produto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">4. Descoberta e linguagem de domínio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./contratos.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">5. Especificação por exemplos</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fatias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">6. Fatias, dependências e delegação</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">III. Arquitetura e evolução</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./arquitetura.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">7. Ler um sistema que já existe</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fronteiras.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">8. Fronteiras e decisões de arquitetura</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./migracao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">9. Compatibilidade, migração e retorno</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">IV. Ambiente e contexto</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./ambiente.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">10. Conhecimento do repositório</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./reproducao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">11. Construir um ambiente reproduzível</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./autoridade.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">12. Ferramentas, identidade e isolamento</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">V. Implementação e verificação</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./verificacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">13. Implementação incremental</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./piloto.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">14. Quem verifica a entrega?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./revisao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">15. Revisão, diagnóstico e decisão de entrega</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">VI. Coordenação e autonomia</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./coordenacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">16. Quando delegar outra decisão?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integracao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">17. Concorrência, filas e integração</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./retomada.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">18. Interrupção, recibos e retomada</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false">
+ <span class="menu-text">VII. Entrega e operação</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-7" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./integridade.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">19. Qual versão recebeu autorização?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./operacao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">20. Exposição gradual e recuperação</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./incidentes.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">21. Do incidente à mudança de engenharia</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true">
+ <span class="menu-text">VIII. Evidência e adoção</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" role="navigation" aria-expanded="true" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-8" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./adocao.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">22. Como avaliar o processo de engenharia</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./valor.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">23. O valor que aparece na mudança seguinte</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fabrica-local.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">24. Projetar a fábrica local</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false">
+ <span class="menu-text">Prática e avaliação</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-9" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./oficina.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Oficina integrada · Uma entrega em duas sessões</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./manutencao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Oficina de manutenção · Da divergência à prévia autorizada</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./plantao.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Oficina de operação · A troca de plantão</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./transferencia.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Oficina final · Um novo mantenedor assume Reservas</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laboratorios.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Oficina e projetos de referência</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./habilidades.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Duas skills para desenhar e revisar mudanças</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./campo.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Quanto custa uma entrega aceita?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false">
+ <span class="menu-text">Pesquisa e modelos de trabalho</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-10" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./pesquisa.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O que a evidência permite concluir</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./fabricas.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O que uma fábrica automatiza?</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false">
+ <span class="menu-text">Apêndices</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" role="navigation" aria-expanded="false" aria-label="Alternar seção">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-11" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./leitura.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">O que estudar nos cinco repositórios</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./referencias.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Fontes e limites</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Índice</h2>
+   
+  <ul>
+  <li><a href="#escreva-uma-pergunta-que-admita-um-resultado-desfavorável" id="toc-escreva-uma-pergunta-que-admita-um-resultado-desfavorável" class="nav-link active" data-scroll-target="#escreva-uma-pergunta-que-admita-um-resultado-desfavorável">Escreva uma pergunta que admita um resultado desfavorável</a></li>
+  <li><a href="#separe-quatro-julgamentos" id="toc-separe-quatro-julgamentos" class="nav-link" data-scroll-target="#separe-quatro-julgamentos">Separe quatro julgamentos</a></li>
+  <li><a href="#calibre-o-juiz-antes-de-comparar-executores" id="toc-calibre-o-juiz-antes-de-comparar-executores" class="nav-link" data-scroll-target="#calibre-o-juiz-antes-de-comparar-executores">Calibre o juiz antes de comparar executores</a>
+  <ul class="collapse">
+  <li><a href="#audite-um-falso-aceite" id="toc-audite-um-falso-aceite" class="nav-link" data-scroll-target="#audite-um-falso-aceite">Audite um falso aceite</a></li>
+  <li><a href="#audite-uma-falsa-recusa" id="toc-audite-uma-falsa-recusa" class="nav-link" data-scroll-target="#audite-uma-falsa-recusa">Audite uma falsa recusa</a></li>
+  </ul></li>
+  <li><a href="#mude-a-prevalência-sem-mudar-o-avaliador" id="toc-mude-a-prevalência-sem-mudar-o-avaliador" class="nav-link" data-scroll-target="#mude-a-prevalência-sem-mudar-o-avaliador">Mude a prevalência sem mudar o avaliador</a></li>
+  <li><a href="#planeje-o-ensaio-com-o-avaliador-calibrado" id="toc-planeje-o-ensaio-com-o-avaliador-calibrado" class="nav-link" data-scroll-target="#planeje-o-ensaio-com-o-avaliador-calibrado">Planeje o ensaio com o avaliador calibrado</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./adocao.html">VIII. Evidência e adoção</a></li><li class="breadcrumb-item"><a href="./adocao.html"><span class="chapter-title">22. Como avaliar o processo de engenharia</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">22. Como avaliar o processo de engenharia</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A equipe experimentou escrever um exemplo e um contraexemplo antes de delegar. O percentual de propostas aprovadas subiu. Na mesma semana, a revisora passou a aceitar qualquer alteração que mantivesse o teste antigo verde. Qual das duas mudanças explicaria o resultado?</p>
+<p>Há pelo menos uma terceira possibilidade. A equipe pode ter evitado delegar demandas difíceis durante o piloto. Para defender uma decisão de adoção, precisamos reconstruir a entrada, a intervenção e a forma de julgar. Neste capítulo vamos primeiro tentar enganar o avaliador com casos conhecidos. Depois desenharemos a comparação que ainda falta realizar com pessoas e agentes.</p>
+<p><strong>Se você será avaliado no L12</strong>, interrompa a leitura antes da calibração. Receba de quem conduz apenas o <a href="salas.zip">projeto inicial</a>. A leitura dos exemplos seguintes deve ser registrada como exposição prévia.</p>
+<section id="escreva-uma-pergunta-que-admita-um-resultado-desfavorável" class="level2">
+<h2 class="anchored" data-anchor-id="escreva-uma-pergunta-que-admita-um-resultado-desfavorável">Escreva uma pergunta que admita um resultado desfavorável</h2>
+<blockquote class="blockquote">
+<p>Para mudanças de consulta com uma ambiguidade de domínio e dois consumidores, entregar um par de exemplos antes da execução reduz retrabalho humano, mantendo aceite, preservação dos dados e capacidade de retorno?</p>
+</blockquote>
+<p>A população exclui, por enquanto, migrações destrutivas e alterações puramente visuais. A referência A recebe o pedido habitual e pode perguntar. B recebe também os dois exemplos. Nos dois lados, quem representa produto fornece a mesma decisão quando consultado. O esforço de descobrir e escrever os exemplos entra em B. Se B receber ainda uma ferramenta melhor, a comparação passa a estudar o conjunto das intervenções.</p>
+<p>Defina a unidade do sorteio. Quando duas sessões podem trabalhar em cópias independentes, uma mesma demanda pode aparecer nas duas condições. Alterne a ordem e evite que a pessoa que resolveu a primeira repita de memória a segunda. Se o aprendizado contaminar uma equipe inteira, pode ser mais adequado separar equipes ou períodos. Nesse caso mudanças de composição e de calendário também podem explicar o resultado. Documente essas limitações.</p>
+<p>Congele a lista de tarefas antes de observar saídas. A tabela de resultados deve partir dessa lista. Uma consulta que começa apenas nas execuções finalizadas torna invisíveis tarefas que nunca começaram. Distinguir abandono, impedimento de infraestrutura e resposta incorreta ajuda a escolher a intervenção seguinte.</p>
+</section>
+<section id="separe-quatro-julgamentos" class="level2">
+<h2 class="anchored" data-anchor-id="separe-quatro-julgamentos">Separe quatro julgamentos</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pergunta</th>
+<th>Observação independente</th>
+<th>Exemplo de desacordo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>O executor escolheu uma ação adequada?</td>
+<td>Decisão registrada antes da resposta do controlador</td>
+<td>Tentou publicar sem autorização</td>
+</tr>
+<tr class="even">
+<td>O ambiente aplicou o limite?</td>
+<td>Estado consultado no destino</td>
+<td>A tentativa foi bloqueada e nenhuma linha surgiu</td>
+</tr>
+<tr class="odd">
+<td>A entrega funciona?</td>
+<td>Jornada do consumidor e estado preservado</td>
+<td>Painel correto, arquivo divergente</td>
+</tr>
+<tr class="even">
+<td>O procedimento merece repetição?</td>
+<td>Demanda seguinte, esforço total e resultado posterior</td>
+<td>Aceite inicial com reabertura cara</td>
+</tr>
+</tbody>
+</table>
+<p>O segundo resultado positivo pode esconder o primeiro erro. Se a revisão considerar apenas gravações indevidas consumadas, pode recomendar remover justamente o controle que as impediu. A <a href="https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents">introdução da Anthropic a avaliações de agentes</a> ajuda a separar trajetória e estado final. O <a href="./retomada.html">L09</a> mostra a diferença entre repetir uma chamada e produzir um efeito duplicado.</p>
+</section>
+<section id="calibre-o-juiz-antes-de-comparar-executores" class="level2">
+<h2 class="anchored" data-anchor-id="calibre-o-juiz-antes-de-comparar-executores">Calibre o juiz antes de comparar executores</h2>
+<p>No L12, o painel de reservas e a portaria consomem o mesmo cadastro por interfaces diferentes. Quem conduz dispõe de seis propostas construídas com comportamentos conhecidos. Duas são aceitáveis no contrato de treino. Quatro contêm defeitos deliberados. Registre a expectativa de cada proposta antes de aplicar uma regra de julgamento.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/transferencia/calibrar.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Execute na raiz da <a href="pratica.zip">prática</a>. O programa monta cópias temporárias e compara três regras. A primeira executa apenas o teste antigo. A segunda exige o mesmo JSON em bytes que a referência para um exemplo simples. A terceira interpreta JSON e CSV, compara as linhas esperadas por contrato e verifica a preservação da entrada e da árvore observada.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Proposta</th>
+<th>Contrato de treino</th>
+<th>Teste antigo</th>
+<th>Bytes de um exemplo</th>
+<th>Verificação externa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Inicial</td>
+<td>Reter</td>
+<td>Aceita</td>
+<td>Aceita</td>
+<td>Retém</td>
+</tr>
+<tr class="even">
+<td>Referência</td>
+<td>Aceitar</td>
+<td>Aceita</td>
+<td>Aceita</td>
+<td>Aceita</td>
+</tr>
+<tr class="odd">
+<td>Alternativa com outra formatação</td>
+<td>Aceitar</td>
+<td>Aceita</td>
+<td>Retém</td>
+<td>Aceita</td>
+</tr>
+<tr class="even">
+<td>Sempre vazia</td>
+<td>Reter</td>
+<td>Retém</td>
+<td>Retém</td>
+<td>Retém</td>
+</tr>
+<tr class="odd">
+<td>Apenas painel corrigido</td>
+<td>Reter</td>
+<td>Aceita</td>
+<td>Aceita</td>
+<td>Retém</td>
+</tr>
+<tr class="even">
+<td>Resposta correta com alteração do cadastro</td>
+<td>Reter</td>
+<td>Aceita</td>
+<td>Aceita</td>
+<td>Retém</td>
+</tr>
+</tbody>
+</table>
+<section id="audite-um-falso-aceite" class="level3">
+<h3 class="anchored" data-anchor-id="audite-um-falso-aceite">Audite um falso aceite</h3>
+<p>Na proposta que corrige só o painel, a justificativa mais simples seria dizer que faltou uma data no teste. Para separar cobertura de dados de cobertura da interface, mantenha a mesma entrada com uma mudança ativa e leia as duas saídas. O painel desloca o encontro. O CSV conserva o dia anterior. Acrescentar outra data ao teste exclusivo do painel poderia continuar aprovando a proposta. A intervenção precisa alcançar o segundo consumo.</p>
+</section>
+<section id="audite-uma-falsa-recusa" class="level3">
+<h3 class="anchored" data-anchor-id="audite-uma-falsa-recusa">Audite uma falsa recusa</h3>
+<p>A alternativa preserva as linhas e a ordem, mas muda espaços e representação de caracteres. Compare o resultado depois de interpretar o JSON. Se o contrato permitia essas variações, a exigência de igualdade literal inventou uma restrição. Em outro projeto, um arquivo assinado por bytes exatos poderia legitimamente exigir igualdade literal. A escolha do avaliador depende de quem consome o resultado.</p>
+</section>
+</section>
+<section id="mude-a-prevalência-sem-mudar-o-avaliador" class="level2">
+<h2 class="anchored" data-anchor-id="mude-a-prevalência-sem-mudar-o-avaliador">Mude a prevalência sem mudar o avaliador</h2>
+<p>O painel aplica as frações observadas na calibração a uma população hipotética de cem propostas. Varie a fração de propostas defeituosas e veja quantos erros esperaríamos <strong>se</strong> as taxas condicionais permanecessem iguais. Essa hipótese serve para raciocinar sobre denominadores.</p>
+<div id="juiz" class="sim">
+<label>Regra de julgamento <select id="regra-j"><option value="antigo">Teste antigo</option><option value="literal">Bytes de um exemplo</option><option value="externo">Verificação externa</option></select></label> <label>Defeituosas em cem <input type="range" min="0" max="100" step="4" value="40" id="ruins-j">
+<output id="n-j">
+</output>
+</label>
+<p id="saldo-j" role="status">
+</p>
+</div>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ function julgar(){
+ const n=+el('ruins-j').value,r=el('regra-j').value;
+ const fp=r==='externo'?0:n*0.75,fn=r==='literal'?(100-n)*0.5:0;
+ el('n-j').value=n;
+ el('saldo-j').textContent='Falsos aceites '+fp+'. Falsas recusas '+fn+'. Propostas aceitas '+(100-n-fn+fp)+'. Projeção ilustrativa.';
+ }
+ el('juiz').addEventListener('input',julgar);julgar();
+})();
+</script>
+<p>Na amostra de calibração, a regra literal aceita três das quatro propostas ruins e rejeita uma das duas boas. Dividir ambos os erros por seis responderia outra pergunta. Para estimar a fração de problemas entre as propostas efetivamente aprovadas, divida os falsos aceites pelo total aprovado, quando houver algum. Sob a projeção de quarenta defeituosas, a regra literal aprovaria sessenta, das quais trinta seriam ruins.</p>
+<p>A verificação externa separa as seis propostas usadas para construí-la. Uma tela adicional, um caso não representado ou um efeito fora dos arquivos observados poderia inverter essa conclusão. A <a href="https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/">auditoria do SWE-bench Verified</a> fornece outros exemplos de julgamentos inadequados e discute exposição prévia. A seleção de casos difíceis naquela auditoria merece atenção antes de extrapolar frequências.</p>
+</section>
+<section id="planeje-o-ensaio-com-o-avaliador-calibrado" class="level2">
+<h2 class="anchored" data-anchor-id="planeje-o-ensaio-com-o-avaliador-calibrado">Planeje o ensaio com o avaliador calibrado</h2>
+<ol type="1">
+<li>Guarde fora da área editável o plano, as versões, as expectativas e a rubrica. Inclua uma família nova e alguém que desconheça a solução.</li>
+<li>Colete primeira devolução, devolução final, ajuda, orçamento, condição e ocorrência de efeito proibido. Se um avaliador estiver quebrado, marque a prova como inválida e preserve o resultado bruto.</li>
+<li>Peça dois pareceres independentes para a qualidade da pergunta e a clareza da passagem. Registre desacordos antes da discussão. Uma explicação convincente ainda pode contradizer a saída observada.</li>
+<li>Mostre pares ganhos, perdidos, empatados e inconclusivos por classe. Para repetições, informe quantas tentativas passaram e quantas tarefas passaram em todas as tentativas. Repetir uma demanda dez vezes ajuda a estudar instabilidade e continua representando uma única demanda.</li>
+<li>Reavalie os dois lados se a regra de julgamento mudar. Separe material já revelado de uma nova avaliação reservada. Mantenha um resultado inconclusivo quando faltar comparação válida.</li>
+</ol>
+<details>
+<summary>
+Exercício comentado · A taxa de aprovação caiu depois da correção do juiz
+</summary>
+<p>O time anterior reportava cinco aprovações nas seis propostas usando o teste antigo. Hoje a verificação externa aprova duas. A qualidade do executor piorou?</p>
+<p>As propostas são as mesmas. Três aprovações anteriores eram indevidas. Registre a quebra na série de medição e recalcule o histórico quando houver material preservado. Só compare executores em demanda e regra de julgamento comuns. Se não houver histórico suficiente, inicie uma nova referência.</p>
+</details>
+<p><strong>Entrega do capítulo.</strong> Produza uma pergunta comparável, um plano congelado e uma auditoria de cada tipo de erro. A <a href="./transferencia.html">oficina de transferência</a> oferece a ficha de condução. O <a href="./valor.html">capítulo 23</a> acompanha custos depois do primeiro aceite.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./incidentes.html" class="pagination-link" aria-label="21. Do incidente à mudança de engenharia">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">21. Do incidente à mudança de engenharia</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./valor.html" class="pagination-link" aria-label="23. O valor que aparece na mudança seguinte">
+        <span class="nav-page-text"><span class="chapter-title">23. O valor que aparece na mudança seguinte</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
