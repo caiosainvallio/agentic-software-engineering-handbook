@@ -1,0 +1,25 @@
+# VIII. Evidência e adoção
+
+*Projeto de parte · sinopses para redação*
+
+O produto funciona hoje. Ainda precisamos decidir se o processo merece ser repetido e se a equipe conseguirá manter o resultado.
+
+## 22. Avaliar o processo
+
+Definir população, condição de referência e unidade de comparação. Distinguir sucesso do produto, decisão do executor e intervenção do ambiente. Auditar um falso positivo e um falso negativo do avaliador. Preservar tentativas abandonadas, versões e custos ausentes.
+
+## 23. Medir valor e manutenção
+
+Confrontar tempo humano, espera, custo por entrega aceita, reaberturas e efeito para o usuário. Pedir a um segundo mantenedor uma mudança inédita. Distinguir produtividade percebida, desempenho observado e qualidade na evolução. Discutir aprendizagem de quem delega e concentração de conhecimento.
+
+## 24. Projetar a fábrica local
+
+Escolher uma classe de demanda, delimitar permissões, responsáveis, orçamento e ponto de retorno ao fluxo anterior. Desenhar como uma falha recorrente vira teste ou procedimento e como retirar uma skill sem benefício. Defender a decisão de automatizar, restringir ou manter a prática atual.
+
+## Evidência de aprendizagem
+
+L11 e L12. Apresentar uma decisão de adoção com perdas, custos, incerteza e a observação que a faria mudar. Outro leitor deve conseguir repetir o ensaio.
+
+**Leituras.** [Pesquisa empírica](pesquisa.qmd), [ensaio de campo](campo.qmd) e [candidatas a skill](habilidades.qmd).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

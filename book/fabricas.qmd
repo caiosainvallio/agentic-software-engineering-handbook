@@ -1,0 +1,32 @@
+# O que uma fábrica automatiza?
+
+Imagine uma solicitação para mostrar o total faturado de um pedido. O produto precisa decidir se inclui estornos. O agente pode descobrir a convenção de moeda, implementar a consulta e testar o resultado. Um comando pode calcular os totais de referência. Alguém ainda precisa decidir se a exposição a clientes é aceitável. Chamar o conjunto de “fábrica” só ajuda quando conseguimos identificar essas responsabilidades.
+
+## Cinco desenhos que podem coexistir
+
+| Desenho e fonte | O que conduz o trabalho | O que experimentar primeiro | Principal dívida possível |
+|---|---|---|---|
+| [Spec Kit](https://github.github.com/spec-kit/quickstart) | Especificação, plano e divisão em tarefas | Uma segunda sessão implementa um exemplo sem a conversa original | Documentos divergirem da regra vigente |
+| [OpenAI, Harness Engineering](https://openai.com/index/harness-engineering/) | Repositório legível, execução por cópia e sinais disponíveis ao agente | Reproduzir o defeito numa sessão limpa | Manutenção de ambientes e verificações |
+| [Stripe, Minions](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) | Código coordena etapas fixas e trechos de decisão aberta | Fixar a execução de testes e delegar o diagnóstico | Automatizar tentativas caras sem informação nova |
+| [Symphony](https://github.com/openai/symphony/blob/main/SPEC.md) | Um serviço acompanha issues e controla sessões e diretórios por tarefa | Interromper o executor e reconciliar a fila | Tarefas duplicadas e integração tardia |
+| [StrongDM](https://factory.strongdm.ai/) | Especificações e cenários orientam execução com pouca intervenção direta | Separar um avaliador e simular uma dependência externa | Simulação divergir do serviço e cenários omitirem dano real |
+
+Cada linha responde a uma pergunta diferente. Um projeto pode combinar uma especificação curta, execução local interativa e aceite separado. A StrongDM descreve uma escolha deliberada de dispensar revisão humana de código. Para estudá-la, primeiro estimar quais defeitos hoje só aparecem nessa revisão. Uma permissão indevida que nenhum cenário observa continua sendo uma lacuna.
+
+## Como desenhar uma execução
+
+1. **Entrada.** O responsável pelo produto registra o efeito desejado, um exemplo e o que continua proibido. Resolve a dúvida sobre estornos ou restringe a primeira entrega.
+2. **Preparação.** Um processo identifica a base, cria a cópia, fornece dados de teste e limita as credenciais. Se a base já falha, preservar a reprodução para distinguir regressões.
+3. **Trabalho.** O agente escolhe onde intervir e como diagnosticar a falha. Ferramentas executam os comandos obrigatórios. Uma nova tentativa exige informação útil e orçamento restante.
+4. **Aceite.** Outra etapa recupera o contrato original, verifica a revisão candidata e executa casos independentes. Se a base mudou, testa a composição. Uma falha de requisito volta à descoberta.
+5. **Exposição.** A autoridade de liberação examina evidência e risco. Um sinal operacional pode interromper a exposição e acionar recuperação.
+6. **Aprendizagem.** Classificar a primeira divergência. Corrigir o código, a regra, a ferramenta ou o processo responsável. Verificar a intervenção em outra demanda.
+
+## O papel das simulações
+
+Um serviço de cobrança fictício pode devolver sucesso, recusa e resposta perdida. Isso torna possível repetir uma falha cara sem efeitos reais. Compare periodicamente as respostas simuladas com o contrato do provedor e com uma execução autorizada em ambiente de teste. Mesmo uma réplica detalhada pode omitir limites, atrasos e mudanças de comportamento. Registre a última diferença encontrada.
+
+## Uma pergunta para a equipe
+
+Se amanhã o agente entregasse dez vezes mais propostas, qual fila cresceria primeiro? Observe uma alteração que aguardou revisão e outra que voltou por requisito errado. Escolha a intervenção que encurta a espera mais cara sem reduzir a proteção necessária. O [mapa](temas.qmd) indica onde estudá-la.

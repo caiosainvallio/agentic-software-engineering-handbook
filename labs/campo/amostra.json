@@ -1,0 +1,38 @@
+[
+  {
+    "tarefa": "simples",
+    "condicao": "A",
+    "minutos": 20,
+    "aceita": true
+  },
+  {
+    "tarefa": "simples",
+    "condicao": "B",
+    "minutos": 10,
+    "aceita": true
+  },
+  {
+    "tarefa": "legado",
+    "condicao": "A",
+    "minutos": 40,
+    "aceita": true
+  },
+  {
+    "tarefa": "legado",
+    "condicao": "B",
+    "minutos": 15,
+    "aceita": true
+  },
+  {
+    "tarefa": "ambigua",
+    "condicao": "A",
+    "minutos": 30,
+    "aceita": true
+  },
+  {
+    "tarefa": "ambigua",
+    "condicao": "B",
+    "minutos": 55,
+    "aceita": false
+  }
+]

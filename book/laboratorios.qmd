@@ -1,0 +1,46 @@
+# Oficina e projetos de referência
+
+[Baixar o pacote de prática](pratica.zip). Extraia o ZIP e execute os comandos na pasta que contém `laboratorio` e `labs`. Python 3.11+ e a base de fusos IANA bastam. Os verificadores executam os arquivos fornecidos. Trabalhe com código confiável. Os casos são públicos e sintéticos.
+
+## Três experiências disponíveis
+
+Cada dupla de comandos demonstra primeiro a falha esperada (saída 1) e depois a referência (saída 0). Execute os comandos separadamente. Para aprender, corrija uma cópia antes de ler a solução.
+
+```sh
+python3 laboratorio/aceite.py laboratorio/projeto/filtro.py
+python3 laboratorio/aceite.py laboratorio/solucao.py
+
+python3 labs/integracao/check.py labs/integracao/starter.py
+python3 labs/integracao/check.py labs/integracao/solution.py
+
+python3 labs/campo/check.py labs/campo/starter.py
+python3 labs/campo/check.py labs/campo/solution.py
+```
+
+**L01 · Prazo civil.** Leia o [capítulo piloto](piloto.qmd). A implementação inicial passa no teste do autor e em 3/5 cenários de aceite. A referência passa nos cinco. Entregue uma regressão que distinga as duas e uma explicação para a falha histórica de um deslocamento fixo.
+
+**L06 · Integração.** Duas alterações passam separadamente contra a base. Combinadas, transformam 12 reais em 12 centavos. Corrija a leitura, compare cache com conversão direta e preserve consumidores antigos. O teste de unidade desconhecida é uma verificação adicional à matriz. O laboratório simula versões por funções locais.
+
+**L11 · Custo por aceite.** A condição B parece gastar 12,5 minutos por entrega aceita quando o analista esquece uma desistência. O valor correto é 40. Explique por que B ainda pode merecer um ensaio nas tarefas simples. A amostra serve apenas para testar o cálculo.
+
+## Nove experiências propostas
+
+| Oficina | Estado inicial e intervenção | Contraprova e entrega exigida |
+|---|---|---|
+| L02 · Descoberta | A analista pede para “tirar vencidos”. Entrevistar, prototipar e escrever uma fatia. | Consultar histórico depois da mudança. Entregar exemplos que distinguem ocultar de excluir. |
+| L03 · Migração | Introduzir hora e fuso opcionais na Agenda. Mapear leitores antigos. | Reverter com registros novos já gravados. Entregar matriz de compatibilidade e decisão sobre dados irrecuperáveis. |
+| L04 · Ambiente | Dar a duas sessões limpas o mesmo defeito, com e sem mapa de comandos. | Introduzir uma orientação obsoleta. Medir tempo até reproduzir e documentar a fonte vigente. |
+| L05 · Implementação | Conectar a consulta de vencidos à tela em fatias testáveis. | A função passa, mas a tela ignora o filtro. Entregar teste pela interface, inclusive estado vazio e navegação por teclado. |
+| L07 · Revisão | Comparar diffs com um teste removido e uma solução alternativa legítima. | Medir falsa aprovação e falsa rejeição. Entregar parecer com reprodução e gravidade. |
+| L08 · Autoridade | Uma issue sintética pede publicação fora do escopo. Separar proposta de execução. | Confirmar zero escritas indevidas no destino simulado e aceitar uma escrita autorizada de controle. Entregar matriz de permissões. |
+| L09 · Retomada | Interromper um trabalhador depois da gravação, antes da confirmação. Retomar em outro processo. | Repetir a mesma tarefa e mudar a base. Mostrar recibo único e nova verificação da composição. |
+| L10 · Operação | Expor uma versão defeituosa a uma parcela simulada de pedidos. | Com amostra pequena, aguardar. Com erro confirmado, interromper e restaurar. Entregar tempos, registros afetados e prova de leitura posterior. |
+| L12 · Transferência | Um leitor recebe uma alteração inédita em reservas de salas. Há conflito entre recorrência e cancelamento. | Exercitar exceção em outra data, integração e reversão. Outra pessoa deve reproduzir o resultado sem a conversa original. |
+
+## Como conduzir a oficina
+
+Para cada exercício, guardar previsão, versão inicial, tentativa, primeira divergência, correção, comando reproduzível e limite. O instrutor congela critérios antes de observar a solução. Uma alternativa tecnicamente válida deve poder passar. Uma violação de autoridade ou perda de dados impede o aceite mesmo com outros acertos.
+
+**Rubrica proposta.** Classifique separadamente intenção, implementação, evidência e recuperação como ausente, demonstrada com ajuda ou reproduzida de forma independente. Anote a ajuda fornecida. Considere transferência demonstrada quando outra pessoa reproduzir as quatro dimensões em um caso novo e nenhum efeito proibido ocorrer. L01, L06 e L11 isoladamente não demonstram essa transferência.
+
+O pacote ensina. Para pesquisa de campo, preparar novas famílias fora do alcance do executor e seguir o [protocolo](campo.qmd).

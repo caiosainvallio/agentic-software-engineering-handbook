@@ -1,0 +1,55 @@
+# Quanto custa uma entrega aceita?
+
+A primeira métrica de campo é o esforço humano total da condição dividido pelo número de tarefas aceitas. Contabilize preparação, acompanhamento, revisão, reparos e tentativas abandonadas. Meça tempo de calendário à parte. Em trabalho concorrente, somar durações de sessões pode exceder o tempo que a pessoa trabalhou.
+
+## Experimento interativo
+
+A tem três aceites e 90 minutos de esforço humano. B conclui duas tarefas em 25 minutos no total e abandona a terceira. Varie o esforço perdido e o custo de preparação adicional de B. São hipóteses didáticas, sem medição de produtividade real.
+
+<div class="sim">
+<label for="perda">Tempo na tentativa abandonada <output id="p">55</output> min</label>
+<input type="range" id="perda" min="0" max="100" value="55">
+<label for="preparo">Preparação adicional de B <output id="q">0</output> min</label>
+<input type="range" id="preparo" min="0" max="60" value="0">
+<p id="resultado" aria-live="polite">A usa 30 minutos por aceita e B usa 40. A aceita 3/3 e B aceita 2/3.</p>
+</div>
+<script>
+(() => {
+ const el = id => document.getElementById(id)
+ function mostrar() {
+   const p = Number(el('perda').value), q = Number(el('preparo').value)
+   el('p').value = p
+   el('q').value = q
+   const b = (25 + p + q) / 2
+   const custo = b === 30 ? 'Há empate no esforço por aceita.' : (b < 30 ? 'B' : 'A') + ' usa menos esforço por aceita.'
+   el('resultado').textContent = 'A usa 30 minutos por aceita e B usa ' + b.toLocaleString('pt-BR') + '. ' + custo + ' A aceita 3/3 e B aceita 2/3.'
+ }
+ for (const id of ['perda','preparo']) el(id).addEventListener('input',mostrar)
+ mostrar()
+})()
+</script>
+
+Com 35 minutos somados de preparação adicional e abandono, o esforço por aceita empata. A cobertura ainda difere. Sem nenhum aceite, a razão é indefinida. Preserve o esforço total. Faça o [L11](laboratorios.qmd) para investigar o erro no cálculo.
+
+## Protocolo de comparação
+
+1. **Fixar a decisão.** Exemplo proposto para o primeiro piloto, adotar exemplos escritos antes de delegar mudanças ambíguas se reduzirem retrabalho sem perda de cobertura. Definir antes um limite de esforço relevante, piso de qualidade, janela para reabertura, orçamento e violações críticas. Se faltarem limites, tratar a rodada como exploração.
+2. **Amostrar por tarefa.** Começar com uma correção inequívoca, uma ambiguidade e uma alteração com consumidor legado. Para cada par, usar a mesma base, modelo, ferramentas, autoridade, orçamento e critério. Alternar ou sortear a ordem. Isolar memória e soluções. Registrar diferenças de cache, versões e contaminação. Três pares servem para depurar o protocolo.
+3. **Variar um fator.** A recebe o pedido habitual. B recebe também um exemplo e um contraexemplo preparados antes. Nos dois casos há acesso às mesmas decisões do produto quando perguntadas. Cobrar de B a preparação. Em outro ensaio, comparar [skills](habilidades.qmd) mantendo os exemplos iguais.
+4. **Julgar sem conhecer a condição quando possível.** Congelar o aceite em área separada. Verificar um sucesso, uma alternativa válida, um resultado vazio e um erro plausível. Registrar a primeira entrega antes de devolver falhas. Após correção, registrar resultado final e primeira divergência. Casos revelados passam à regressão conhecida.
+5. **Acompanhar o efeito.** Conferir a jornada em uso e repetir uma alteração por outro mantenedor. Registrar regressões, reversões, espera de revisão e ajuda necessária. Distinguir quem implementou, quem avaliou e quem autorizou.
+6. **Decidir.** Mostrar pares ganhos, perdidos, empatados e inconclusivos por classe. Repetições da mesma tarefa ajudam a medir instabilidade e não aumentam a diversidade da amostra. Em amostras maiores, estimar incerteza reamostrando tarefas inteiras com seus pares. Uma violação crítica impede promover aquela condição até investigação. Sem dados suficientes, manter o fluxo e declarar a lacuna.
+
+## Ficha mínima
+
+```text
+Tarefa anônima / família / condição / repetição / ordem
+Base / candidata / versão do avaliador / modelo / cliente / orçamento
+Preparação + interação + revisão + correção (minutos humanos)
+Início / fim / espera / tentativas / gasto e cobertura da medição
+Aceite inicial / final / abandono / efeito proibido / testes ausentes
+Primeira divergência / evidência reproduzível / reabertura na janela
+Decisão / responsável / condição para rever
+```
+
+Dados indisponíveis permanecem ausentes. Uma cota compartilhada não informa custo por tarefa. Preservar dados privados no contexto autorizado. Para o livro, usar exemplos sintéticos ou resultados agregados autorizados. Nenhum ensaio com agentes reais foi realizado nesta edição.

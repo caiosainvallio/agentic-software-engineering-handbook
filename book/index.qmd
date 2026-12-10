@@ -1,0 +1,26 @@
+# Guia de leitura {.unnumbered}
+
+::: {.abertura}
+[PROJETO EDITORIAL  ·  0.1  ·  DEZEMBRO DE 2026]{.selo}
+
+[Quando uma mudança está pronta para sair das mãos do agente?]{.chamada}
+
+Uma correção passa em todos os testes. Duas alterações funcionam separadamente. Uma experiência economiza tempo nas tarefas concluídas. Descubra por que cada uma dessas observações pode levar a uma decisão errada.
+
+[Ler o capítulo piloto](piloto.qmd) · [Baixar os exercícios](pratica.zip)
+:::
+
+Este livro acompanha o trabalho de quem define, constrói, verifica e mantém software com agentes. Você pode percorrê-lo sem usar um modelo. Quando houver um modelo, vamos medir o que ele acrescenta à mesma tarefa.
+
+## O que existe nesta edição
+
+A proposta organiza **24 capítulos em oito partes**. Cada página de parte apresenta três sinopses com decisões e exercícios. O [capítulo 14](piloto.qmd) mostra o formato de redação pretendido. Há três laboratórios executáveis, nove planejados e duas candidatas a skill. Os ganhos de produtividade continuam em aberto.
+
+| Se você quer… | Comece por | Termine com |
+|---|---|---|
+| Entender a ideia de fábrica | [Modelos de trabalho](fabricas.qmd) | Decidir onde a autonomia deve parar. |
+| Aprender fazendo | [Aceite independente](piloto.qmd) | Encontrar um defeito que passou na revisão inicial. |
+| Preparar um projeto existente | [Ambiente e contexto](ambiente.qmd) | Uma reprodução em sessão limpa e uma fronteira de permissão. |
+| Decidir se vale adotar uma prática | [Pesquisa](pesquisa.qmd) e [ensaio de campo](campo.qmd) | Uma comparação que inclua falhas, esforço humano e manutenção. |
+
+O [mapa temático](temas.qmd) aproxima assuntos que aparecem em partes diferentes. A [bibliografia comentada](referencias.qmd) distingue estudos, relatos e especificações. Esta síntese é independente. O [livro de engenharia de agentes](https://github.com/caiosainvallio/agent-engineering-handbook) trata do caso complementar em que o próprio produto toma decisões com um modelo.

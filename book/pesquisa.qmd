@@ -1,0 +1,43 @@
+# O que a evidência permite concluir
+
+Se o assistente termina uma função antes de você, qual foi a economia para o produto? A resposta depende do que aconteceu depois. Nesta revisão narrativa, selecionamos estudos com comparador explícito, relatos que descrevem mecanismos reproduzíveis e documentos que permitem inspecionar o procedimento. A seleção partiu dos cinco repositórios indicados e foi ampliada por tema. É possível que outros estudos levem a conclusões diferentes. Corte de leitura em 10 de dezembro de 2026.
+
+## 1. Tarefas concluídas e tempo por tarefa
+
+[Cui e colaboradores](https://doi.org/10.1287/mnsc.2025.00535) combinaram três experimentos de campo com 4.867 desenvolvedores. A oferta aleatória de um assistente de complementação permitiu estudar seu uso. A estimativa combinada para usuários foi de 26,08% mais tarefas concluídas, com erro padrão de 10,3%. As estimativas individuais eram ruidosas. O resultado interessa a quem decide sobre assistência cotidiana em equipes.
+
+A [METR em 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) acompanhou 16 desenvolvedores experientes em 246 tarefas de seus próprios projetos abertos. Sorteou a permissão de usar ferramentas de IA por tarefa. Nas condições estudadas, o tempo aumentou em média 19%. Os participantes acreditavam ter economizado tempo. A [revisão do desenho em 2026](https://metr.org/blog/2026-02-24-uplift-update/) identifica seleção de quem aceita trabalhar sem IA e dificuldade de medir sessões simultâneas.
+
+Não faz sentido tirar a média desses dois percentuais. Variam a população, a ferramenta, a unidade medida e a intervenção. Mais tarefas por período pode coexistir com maior duração em uma classe de manutenção. Nenhum dos desenhos reproduz uma fábrica inteiramente autônoma.
+
+**Decisão para o livro.** Em L11, medir tempo humano, tempo corrido e fração aceita separadamente. Em campo, estratificar por familiaridade com o código e complexidade. Registrar tarefas recusadas e o motivo. Se o desenho não admitir sorteio, explicitar quais diferenças ficaram sem controle.
+
+## 2. O custo aparece na mudança seguinte?
+
+[Echoes of AI](https://arxiv.org/abs/2507.00788v3) separou construção e manutenção. Entre 151 participantes nas duas fases, uma equipe inicial alterou uma aplicação Java e novos participantes evoluíram soluções sem assistência. A segunda fase não detectou diferença significativa em tempo ou qualidade. Isso deixa em aberto diferenças menores, outros sistemas e horizontes mais longos.
+
+**Decisão.** Dar a um segundo leitor uma alteração imprevista no mesmo módulo. Medir tempo até localizar a fronteira correta, regressões e necessidade de falar com o autor. Uma avaliação que termina no primeiro merge não captura esse custo.
+
+## 3. Instruções permanentes ou procedimento sob demanda?
+
+[Evaluating AGENTS.md, versão 3](https://arxiv.org/abs/2602.11988v3) compara tarefas com e sem instruções de repositório, incluindo arquivos gerados e escritos por desenvolvedores. Os autores não encontram melhora geral de sucesso e observam aumento médio de custo de inferência superior a 20%. [Outra ablação](https://aclanthology.org/2026.realm-1.5/) compara dois agentes em 17 tarefas de três repositórios. A pequena diversidade limita o que se pode excluir sobre efeitos menores.
+
+[SkillsBench, versão 4](https://arxiv.org/abs/2602.12670v4) relata 87 tarefas em oito domínios e 18 configurações de modelo e ambiente. Sob as condições comparadas, a média de aprovação passa de 33,9% para 50,5% com skills selecionadas. São **16,6 pontos percentuais**. A variação entre configurações importa. O benchmark não mede a capacidade de descobrir automaticamente a skill certa em nosso catálogo de trabalho nem a manutenção de um produto meses depois.
+
+**Hipótese.** Uma orientação curta que aponte o comando difícil de descobrir pode ajudar mais do que descrever toda a árvore. Para testá-la, separar a presença da orientação, sua descoberta espontânea e o benefício quando invocada explicitamente. Registrar consultas desnecessárias. Ver [propostas de skills](habilidades.qmd).
+
+## 4. Quando o avaliador está errado
+
+Um teste permissivo aprova uma implementação defeituosa. Um teste que depende de detalhes privados pode reprovar uma solução correta. A [auditoria da OpenAI sobre SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/) encontrou problemas materiais em 59,4% de **138 casos selecionados por dificuldade**. Generalizar essa proporção para toda a base seria um erro de amostragem. O texto também discute exposição prévia ao material público.
+
+O [SWE-Bench Pro](https://proceedings.mlr.press/v306/deng26f.html) permite estudar tarefas mais extensas. Sua unidade de avaliação ainda difere de acompanhar uma mudança em produção. Em L07, o avaliador precisa rejeitar uma resposta constante, aceitar outra implementação válida e detectar um teste removido. Quando duas soluções divergem por ambiguidade legítima, devolver a decisão ao produto.
+
+## 5. Da pessoa para a organização
+
+O [DORA 2025](https://dora.dev/research/2025/dora-report/) interpreta a IA como amplificadora das condições organizacionais. É evidência sobre associações e contexto. Uma equipe com revisão congestionada pode gerar propostas mais rapidamente e aumentar a espera. Uma equipe com retorno rápido dos testes consegue devolver a falha ao executor enquanto a tarefa ainda está ativa.
+
+A pergunta local passa a ser onde o tempo se acumula. Amostrar uma semana de alterações, marcar entrada, início de revisão, correções, integração, exposição e incidentes. Antes de automatizar uma fila, comparar a idade das propostas em aberto e a capacidade de revisão. Evitar usar contagem de commits como medida individual de desempenho.
+
+## O que faria rever a proposta
+
+Se os controles independentes rejeitarem alternativas válidas, corrigir o avaliador antes de comparar agentes. Se o custo de escrever exemplos superar o retrabalho evitado, reservar a entrevista para demandas ambíguas. Se uma sessão resolver as mesmas tarefas com menor custo total, manter a coordenação simples. O [ensaio de campo](campo.qmd) descreve como preservar também resultados negativos.

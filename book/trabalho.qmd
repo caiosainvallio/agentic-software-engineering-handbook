@@ -1,0 +1,25 @@
+# I. Trabalho e delegação
+
+*Projeto de parte · sinopses para redação*
+
+Quem responde pela mudança quando ninguém acompanhou cada edição? Começamos acompanhando uma solicitação até alguém usar o resultado.
+
+## 1. Da sugestão à entrega
+
+Reconstruir o caminho de uma correção feita com autocompletar, uma sessão interativa e uma tarefa delegada. Identificar quem observa cada erro e quanto tempo ele pode se propagar. Desenhar uma linha do tempo com decisões humanas, execução e espera.
+
+## 2. Modelos de fábrica
+
+Comparar os [modelos de trabalho](fabricas.qmd) pela unidade delegada, pela fonte de verdade e pela autoridade de publicação. Distinguir uma automação de CI, uma sessão que escolhe o próximo passo e um serviço que consome uma fila. Marcar onde uma decisão ambígua volta ao produto.
+
+## 3. Economia da delegação
+
+Calcular o esforço para preparar a tarefa, acompanhar, revisar e corrigir. Um trabalho de cinco minutos pode justificar uma intervenção direta. Uma migração repetida em dezenas de módulos pode pagar o investimento em um verificador. Usar o simulador de [campo](campo.qmd) para encontrar o ponto em que a revisão domina.
+
+## Evidência de aprendizagem
+
+L01 e L11. Explicar como uma entrega aparentemente rápida pode custar mais por resultado aceito. Confrontar a previsão com o registro completo.
+
+**Leituras.** [Comparação dos experimentos de produtividade](pesquisa.qmd).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

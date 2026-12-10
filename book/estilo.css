@@ -1,0 +1,17 @@
+body {color:#172d39;line-height:1.65}
+h1,h2,h3 {letter-spacing:-.022em;color:#123347}
+a {color:#006a66;text-underline-offset:.17em}
+.sidebar-navigation a.active {color:#00645f!important;font-weight:650}
+.abertura {background:#103445;color:#f3fcfc;border-radius:10px;padding:clamp(1.1rem,4vw,2.5rem);margin:1.3rem 0 2rem}
+.abertura a {color:#9cf0de}
+.chamada {font-size:clamp(1.6rem,3vw,2.2rem);font-weight:650;line-height:1.15}
+.selo {font-size:.78rem;letter-spacing:.10em;color:#9cf0de;font-weight:bold}
+details {margin:1rem 0;padding:.9rem 1.2rem;border:1px solid #b6cfcd;border-radius:6px}
+summary {cursor:pointer;color:#005953;font-weight:650}
+table {font-size:.94em}
+th {background:#eef6f5!important}
+.sim {background:#eff6f4;padding:1rem;border-left:4px solid #00726d}
+.sim label {display:block;margin:.6rem 0}
+.sim input {max-width:100%;vertical-align:middle}
+.sim output {font-weight:650}
+@media(max-width:650px){table{font-size:.88em} th,td{overflow-wrap:anywhere}}

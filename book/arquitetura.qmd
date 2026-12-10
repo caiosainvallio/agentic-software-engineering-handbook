@@ -1,0 +1,25 @@
+# III. Arquitetura e evolução
+
+*Projeto de parte · sinopses para redação*
+
+Uma alteração local pode quebrar um consumidor que o agente nunca abriu. O caso de faturamento começa com dois inteiros que representam unidades diferentes.
+
+## 7. Leitura de legado
+
+Seguir uma requisição real da entrada ao armazenamento e à exportação. Conferir chamadas dinâmicas e consumidores externos com contratos e amostras autorizadas. Escrever um teste de caracterização e marcar quais comportamentos ainda carecem de confirmação do produto.
+
+## 8. Fronteiras e decisões
+
+Comparar cálculo na leitura e atualização agendada para a situação de um edital. Registrar custo de retificação, latência, dono do estado e condição para rever a decisão. Projetar uma interface pequena que preserve a unidade de medida e encapsule conversões.
+
+## 9. Compatibilidade e migrações
+
+Ensaiar expansão, migração dos leitores e retirada posterior do contrato antigo. No faturamento, incluir unidade explícita, testar leitor antigo com produtor novo e vice-versa, observar divergências e preservar a leitura anterior durante a transição. Verificar se dados escritos pela versão nova podem ser lidos após reversão.
+
+## Evidência de aprendizagem
+
+L03 e L06. Mostrar uma matriz de compatibilidade com ao menos uma combinação problemática, um caminho de migração e um motivo para adiar a retirada do formato antigo.
+
+**Leituras.** [45ck](leitura.qmd) e [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

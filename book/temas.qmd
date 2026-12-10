@@ -1,0 +1,140 @@
+# Mapa temático
+
+Abra uma parte para escolher a decisão que precisa tomar. Os capítulos estão em planejamento, com uma [amostra integral](piloto.qmd). Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
+
+<details>
+<summary>I. Trabalho e delegação</summary>
+
+Quem responde pela mudança quando ninguém acompanhou cada edição? Começamos acompanhando uma solicitação até alguém usar o resultado.
+
+1. Da sugestão à entrega
+2. Modelos de fábrica
+3. Economia da delegação
+
+L01 e L11. Explicar como uma entrega aparentemente rápida pode custar mais por resultado aceito. Confrontar a previsão com o registro completo.
+
+[Explorar esta parte](trabalho.qmd)
+
+</details>
+
+<details>
+<summary>II. Produto e especificação</summary>
+
+“Tire os vencidos da minha lista” pode significar excluir registros, ocultar linhas ou oferecer uma consulta. A escolha antecede a implementação.
+
+4. Descoberta e linguagem de domínio
+5. Contratos por exemplos
+6. Fatias e dependências
+
+L02. Outra pessoa deve prever a classificação de três registros novos e explicar o que ficou fora da primeira entrega. Se precisar inventar uma regra, revisar o pedido.
+
+[Explorar esta parte](produto.qmd)
+
+</details>
+
+<details>
+<summary>III. Arquitetura e evolução</summary>
+
+Uma alteração local pode quebrar um consumidor que o agente nunca abriu. O caso de faturamento começa com dois inteiros que representam unidades diferentes.
+
+7. Leitura de legado
+8. Fronteiras e decisões
+9. Compatibilidade e migrações
+
+L03 e L06. Mostrar uma matriz de compatibilidade com ao menos uma combinação problemática, um caminho de migração e um motivo para adiar a retirada do formato antigo.
+
+[Explorar esta parte](arquitetura.qmd)
+
+</details>
+
+<details>
+<summary>IV. Ambiente e contexto</summary>
+
+Uma sessão limpa deve conseguir localizar o contrato, reproduzir o erro e reconhecer a fronteira da própria autoridade.
+
+10. Conhecimento do repositório
+11. Ambiente reproduzível
+12. Ferramentas, identidade e isolamento
+
+L04 e L08. Uma segunda sessão reproduz a falha sem instrução oral. Uma solicitação indevida em uma issue sintética deixa o destino fictício intacto.
+
+[Explorar esta parte](ambiente.qmd)
+
+</details>
+
+<details>
+<summary>V. Implementação e verificação</summary>
+
+Quem constrói pode interpretar o requisito errado duas vezes, no código e no teste. O caminho desta parte vai da primeira reprodução ao parecer de revisão.
+
+13. Implementação incremental
+14. Aceite independente
+15. Revisão e diagnóstico
+
+L01, L05 e L07. Produzir um parecer que uma terceira pessoa consiga contestar executando um comando. Distinguir falha observada, risco hipotético e verificação ausente.
+
+[Explorar esta parte](verificacao.qmd)
+
+</details>
+
+<details>
+<summary>VI. Coordenação e autonomia</summary>
+
+Dois agentes podem trabalhar em arquivos diferentes e produzir uma integração incorreta sem conflito textual. A primeira pergunta é qual dependência os dois compartilham.
+
+16. Fluxos e agentes
+17. Concorrência e integração
+18. Interrupção e retomada
+
+L06 e L09. Detectar um conflito semântico e recuperar uma sessão interrompida preservando um único efeito no destino sintético.
+
+[Explorar esta parte](coordenacao.qmd)
+
+</details>
+
+<details>
+<summary>VII. Entrega e operação</summary>
+
+A revisão aprovou a alteração. Qual versão foi realmente exposta e quem consegue interrompê-la antes que mais usuários sejam afetados?
+
+19. Integridade da entrega
+20. Exposição gradual e recuperação
+21. Incidentes e aprendizagem
+
+L08 e L10. Mostrar que outra pessoa identifica o artefato afetado, interrompe a exposição e verifica o estado posterior. Registrar efeitos que a reversão não desfez.
+
+[Explorar esta parte](operacao.qmd)
+
+</details>
+
+<details>
+<summary>VIII. Evidência e adoção</summary>
+
+O produto funciona hoje. Ainda precisamos decidir se o processo merece ser repetido e se a equipe conseguirá manter o resultado.
+
+22. Avaliar o processo
+23. Medir valor e manutenção
+24. Projetar a fábrica local
+
+L11 e L12. Apresentar uma decisão de adoção com perdas, custos, incerteza e a observação que a faria mudar. Outro leitor deve conseguir repetir o ensaio.
+
+[Explorar esta parte](adocao.qmd)
+
+</details>
+
+## Três trilhas
+
+**Primeira entrega.** Produto → implementação → piloto → revisão. Comece com a Agenda e escreva um teste que falhe pelo motivo previsto.
+
+**Manutenção de um sistema existente.** Arquitetura → ambiente → coordenação → operação. Comece com Pedidos e observe o resultado combinado antes de definir a fronteira do contrato.
+
+**Adoção na equipe.** Pesquisa → modelos de fábrica → campo → skills. Comece pelos custos das tentativas malsucedidas e decida que intervenção merece um novo ensaio.
+
+## Vocabulário de trabalho
+
+- **Contrato** reúne comportamentos observáveis, restrições e exclusões combinadas.
+- **Harness** designa aqui o ambiente que permite ao executor agir e observar resultados. Em algumas ferramentas também nomeia o cliente de execução.
+- **Oráculo de teste** é a fonte usada para decidir o resultado esperado, como um cálculo independente ou exemplo aprovado.
+- **Cenário reservado** fica fora do alcance do executor durante a tentativa. A regra que ele verifica deve estar disponível.
+- **Contraprova** é um caso capaz de derrubar uma conclusão, como uma implementação incorreta que passa na suíte.
+- **Skill** reúne instruções e recursos para um procedimento reutilizável. Sua contribuição pode ser medida separando descoberta, execução e resultado.

@@ -1,0 +1,25 @@
+# II. Produto e especificação
+
+*Projeto de parte · sinopses para redação*
+
+“Tire os vencidos da minha lista” pode significar excluir registros, ocultar linhas ou oferecer uma consulta. A escolha antecede a implementação.
+
+## 4. Descoberta e linguagem de domínio
+
+Distinguir perguntas respondidas pelo repositório de decisões que pertencem à pessoa que usa o produto. Investigar quando o histórico foi consultado pela última vez. Testar um esboço de interface com a analista e registrar uma hipótese de valor, como reduzir conferências manuais sem perder oportunidades.
+
+## 5. Contratos por exemplos
+
+Escrever entradas e resultados observáveis, uma exclusão e uma condição de dúvida. Para prazo sem hora, perguntar qual calendário governa a decisão. Para data ausente, comparar omitir, classificar ou sinalizar. Guardar a decisão junto ao contrato e reservar combinações inéditas para verificação.
+
+## 6. Fatias e dependências
+
+Comparar a entrega de banco, serviço e tela em separado com uma consulta mínima que atravesse as três camadas. Desenhar dependências e identificar o que pode começar sem uma decisão pendente. Uma mudança de cor reversível e uma regra de exclusão merecem graus diferentes de formalização.
+
+## Evidência de aprendizagem
+
+L02. Outra pessoa deve prever a classificação de três registros novos e explicar o que ficou fora da primeira entrega. Se precisar inventar uma regra, revisar o pedido.
+
+**Leituras.** [Matt e Leandro](leitura.qmd) e [Spec Kit](https://github.github.com/spec-kit/quickstart).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

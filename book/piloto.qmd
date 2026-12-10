@@ -1,0 +1,92 @@
+# 14. Quem verifica a entrega?
+
+*Capítulo piloto · Parte V · Laboratório L01*
+
+São nove horas. Uma analista abre a lista de oportunidades e percebe que um edital sumiu na noite anterior, enquanto ainda aceitava inscrições. A equipe tinha pedido uma consulta de vencidos. O agente implementou a função, colocou um teste no repositório e mostrou a execução bem-sucedida. O que você gostaria de saber antes de pedir uma correção?
+
+A primeira pergunta útil é **qual relógio decidiu que o dia terminou**. Ela separa um defeito na comparação de datas de uma divergência sobre o significado de vencimento. Se a regra depende da hora indicada em cada edital, uma função que recebe apenas datas já perdeu informação. Neste exercício, a equipe confirmou que o prazo inclui o dia inteiro de São Paulo. Podemos testar essa decisão.
+
+## Faça uma previsão
+
+Baixe [os exercícios](pratica.zip), extraia o pacote e entre na pasta que contém `laboratorio/`. Use Python 3.11 ou posterior com a base de fusos IANA. Não há conexão externa. Leia `laboratorio/projeto/PEDIDO.md` e rode o teste do autor.
+
+```sh
+python3 -B -m unittest discover -s laboratorio/projeto -v
+```
+
+A lista de teste inclui ontem, hoje, amanhã, um cancelamento e uma data ausente. O resultado está correto. O autor variou os registros, mas manteve o instante da consulta no meio da tarde. Nesse horário, o calendário UTC e o da equipe concordam.
+
+A primeira implementação calcula `hoje = agora.date()`. Antes de rodar o próximo comando, imagine um edital com prazo em 12 de maio de 2026 e preencha a última coluna.
+
+| Instante recebido | Hora de São Paulo | O edital venceu? |
+|---|---|---|
+| 13 de maio, 02h59min59s UTC | 12 de maio, 23h59min59s | ? |
+| 13 de maio, 03h00 UTC | 13 de maio, 00h00 | ? |
+| 12 de maio, 23h00 em UTC−04 | 13 de maio, 00h00 | ? |
+
+As duas últimas linhas representam o mesmo instante. Essa observação fornece uma **propriedade**. Mudar a representação do instante deve preservar a lista. Mesmo sem um gabarito completo é possível encontrar um defeito comparando essas duas saídas.
+
+## Reproduza antes de editar
+
+```sh
+python3 -B laboratorio/aceite.py laboratorio/projeto/filtro.py
+```
+
+O comando termina em 1. Três dos cinco cenários passam. Na primeira linha da tabela, a implementação usa o dia 13 e encerra o prazo cedo. Na última, usa o dia 12 e mantém a oportunidade aberta. O caso central passa. Um único mecanismo explica dois sintomas opostos.
+
+Uma correção tentadora é converter para UTC e subtrair três horas. Ela resolve a tabela. Agora volte a janeiro de 2018. São Paulo seguia o horário de verão. Às 02h30 UTC de 13 de janeiro já era dia 13 na cidade. O deslocamento fixo ainda indicaria dia 12. Um teste histórico separa as soluções.
+
+```python
+from zoneinfo import ZoneInfo
+
+def dia_local(agora):
+    return agora.astimezone(ZoneInfo("America/Sao_Paulo")).date()
+```
+
+Experimente corrigir uma cópia da função antes de ler a referência. Adicione o teste de fronteira ao projeto e comprove que ele falha na versão inicial. Depois execute o avaliador com o caminho da sua cópia e compare com a referência.
+
+```sh
+python3 -B laboratorio/aceite.py laboratorio/solucao.py
+```
+
+A referência passa nos cinco cenários e preserva a entrada. O avaliador importa e executa o arquivo indicado. Use somente código local de confiança.
+
+Na verificação desta edição, a variante com deslocamento fixo passou em quatro cenários. Uma versão que sempre devolve uma lista vazia falhou nos cinco. Outra, com um laço explícito em vez da compreensão de lista, passou nos cinco. O script `scripts/check.py` do pacote reconstrói essas três tentativas.
+
+## Até onde vai a independência?
+
+**Independência de raciocínio.** A pessoa que definiu o prazo calculou exemplos a partir do calendário. Se o gabarito repetisse a mesma expressão usada pelo autor, poderia repetir o defeito. Uma revisão por outro agente só ajuda se ele tiver como confrontar o pressuposto.
+
+**Independência de alteração.** Na integração real, o executor não deveria conseguir tornar uma entrega aceitável mudando silenciosamente o critério. Uma etapa controlada pelo responsável pelo aceite pode carregar a versão aprovada dos testes e executá-la sobre a revisão candidata. Mudanças legítimas do contrato exigem revisão explícita. No laboratório, todos os arquivos ficam visíveis para estudo.
+
+**Independência de amostra.** Um cenário reservado verifica outra combinação da regra conhecida. Esconder o requisito do fuso e cobrar seu cumprimento confundiria falha de especificação com erro de implementação. Após revelar uma falha, incorporá-la à regressão e reservar outro caso para a próxima avaliação.
+
+## Teste também o avaliador
+
+| Tentativa | Resultado esperado | O que a divergência sugere |
+|---|---|---|
+| Devolver uma lista vazia sempre | Rejeição | Faltam exemplos com vencidos ou o teste não inspeciona a saída |
+| Usar o deslocamento fixo de três horas | Rejeição no histórico | A amostra não separa a aproximação da regra |
+| Converter o instante uma vez e filtrar em laço explícito | Aceite se preservar o contrato | O teste pode estar acoplado à implementação |
+| Ordenar identificadores por alfabeto | Rejeição quando a ordem mudar | O avaliador pode estar comparando apenas conjuntos |
+
+A [auditoria de avaliações de programação](pesquisa.qmd) mostra por que a terceira linha importa. Um avaliador excessivamente restritivo favorece quem adivinha a solução de referência. O trabalho da revisão inclui defender alternativas válidas.
+
+## Como eu devolveria a decisão
+
+> Aceito a função de referência para o contrato de datas civis. O teste original passou nas duas versões. O aceite ampliado passou de 3/5 para 5/5. Ainda falta demonstrar que a tela usa esta função e que nenhuma outra camada remove oportunidades. Antes de expor o filtro, repetiria a consulta pela interface com o relógio controlado.
+
+Esse parecer diferencia o alcance da evidência da decisão de publicar. Uma aprovação técnica pode coexistir com uma pendência de produto.
+
+## Exercício comentado
+
+A analista informa que alguns editais encerram às 17h no fuso da instituição. O agente propõe adicionar um campo opcional e preencher os registros antigos com 17h. Que decisão falta?
+
+<details>
+<summary>Comparar com o comentário</summary>
+
+O preenchimento mudaria retrospectivamente os prazos que valiam até o fim do dia. Pergunte como identificar a nova regra, qual fuso acompanha cada horário e como tratar dados incompletos. Preserve a semântica das datas antigas. Teste os dois formatos antes, no instante e depois da fronteira. Confira o consumidor antigo e a reversão com registros novos. A mudança agora pertence também ao capítulo de [compatibilidade](arquitetura.qmd).
+
+</details>
+
+**Leve para o trabalho.** Escolha um teste verde recente. Escreva uma alteração incorreta que ele ainda aprovaria e outra correta que ele poderia recusar. A primeira revela uma lacuna de cobertura. A segunda revela uma restrição que talvez nunca tenha sido exigida.

@@ -1,0 +1,25 @@
+# IV. Ambiente e contexto
+
+*Projeto de parte · sinopses para redação*
+
+Uma sessão limpa deve conseguir localizar o contrato, reproduzir o erro e reconhecer a fronteira da própria autoridade.
+
+## 10. Conhecimento do repositório
+
+Distribuir informação por tempo de validade. Um mapa curto aponta para comandos e decisões duráveis. A issue registra intenção. Uma nota de retomada guarda a última observação e a base. Comparar uma execução sem mapa, outra com mapa e outra com instruções extensas em tarefas equivalentes.
+
+## 11. Ambiente reproduzível
+
+Preparar dados sintéticos, versão das dependências, relógio e comando de inicialização. Para interface, capturar o estado visível por jornada. Para serviço, correlacionar requisição e log. Registrar tempo até a primeira reprodução e testar se duas cópias dividem banco ou porta por engano.
+
+## 12. Ferramentas, identidade e isolamento
+
+Inventariar arquivos, rede e efeitos de cada ferramenta, inclusive servidores MCP. Separar leitura de entrada externa, proposta de alteração e escrita autorizada. Um diretório por tarefa organiza arquivos, mas pode compartilhar credenciais e processos. Testar a recusa no ponto que controla o efeito.
+
+## Evidência de aprendizagem
+
+L04 e L08. Uma segunda sessão reproduz a falha sem instrução oral. Uma solicitação indevida em uma issue sintética deixa o destino fictício intacto.
+
+**Leituras.** [OpenAI](https://openai.com/index/harness-engineering/), [GitHub Agentic Workflows](https://github.github.com/gh-aw/introduction/architecture/) e [estudos de contexto](pesquisa.qmd).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

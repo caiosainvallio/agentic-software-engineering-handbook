@@ -1,0 +1,25 @@
+# VI. Coordenação e autonomia
+
+*Projeto de parte · sinopses para redação*
+
+Dois agentes podem trabalhar em arquivos diferentes e produzir uma integração incorreta sem conflito textual. A primeira pergunta é qual dependência os dois compartilham.
+
+## 16. Fluxos e agentes
+
+Separar etapas conhecidas, como compilar, das que dependem da observação anterior, como escolher uma hipótese de diagnóstico. Comparar uma sessão, uma sequência fixa e delegação concorrente. Definir limite de tentativas, orçamento agregado, saída por incerteza e responsável pela decisão pendente.
+
+## 17. Concorrência e integração
+
+Desenhar o grafo das tarefas. Reservar uma cópia de trabalho por alteração, identificar contratos compartilhados e executar a suíte sobre a combinação efetiva. Comparar tempo no caminho mais longo com custo de todas as tentativas. Parar de abrir tarefas quando a revisão acumula trabalho demais.
+
+## 18. Interrupção e retomada
+
+Persistir identificador da demanda, revisão, efeitos confirmados, dúvida e próxima verificação. Se houver interrupção após criar uma proposta externa, procurar o recibo antes de repetir. Revalidar a base e testar uma retomada por outra ferramenta sem compartilhar contexto privado.
+
+## Evidência de aprendizagem
+
+L06 e L09. Detectar um conflito semântico e recuperar uma sessão interrompida preservando um único efeito no destino sintético.
+
+**Leituras.** [Stripe](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2), [Symphony](https://github.com/openai/symphony/blob/main/SPEC.md) e [Anthropic](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

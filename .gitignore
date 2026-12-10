@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+book/.quarto/
+book/_book/
+book/pratica.zip
+dist/

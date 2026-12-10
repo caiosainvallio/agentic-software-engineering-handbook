@@ -1,0 +1,25 @@
+# V. Implementação e verificação
+
+*Projeto de parte · sinopses para redação*
+
+Quem constrói pode interpretar o requisito errado duas vezes, no código e no teste. O caminho desta parte vai da primeira reprodução ao parecer de revisão.
+
+## 13. Implementação incremental
+
+Começar pelo teste de comportamento que falha na base. Corrigir uma fatia, executar a verificação mais próxima, refatorar e ampliar a suíte quando a alteração atravessar contratos. No legado, separar a mudança estrutural da mudança de comportamento para permitir diagnóstico e reversão.
+
+## 14. Aceite independente
+
+O [capítulo piloto integral](piloto.qmd) confronta duas implementações com o mesmo contrato. Discutir exemplos de desenvolvimento, cenários reservados, testes de propriedades, mutações deliberadas e critérios humanos para julgamentos de usabilidade.
+
+## 15. Revisão e diagnóstico
+
+Revisar o diff contra a base efetiva em dois percursos. Primeiro verificar requisito, efeitos e regressões. Depois discutir legibilidade, custo da próxima alteração e testes enfraquecidos. Para cada objeção material, fornecer reprodução, impacto e correção mínima. Testar também uma solução alternativa válida.
+
+## Evidência de aprendizagem
+
+L01, L05 e L07. Produzir um parecer que uma terceira pessoa consiga contestar executando um comando. Distinguir falha observada, risco hipotético e verificação ausente.
+
+**Leituras.** [Addy Osmani](leitura.qmd) e [auditoria do SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

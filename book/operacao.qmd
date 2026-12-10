@@ -1,0 +1,25 @@
+# VII. Entrega e operação
+
+*Projeto de parte · sinopses para redação*
+
+A revisão aprovou a alteração. Qual versão foi realmente exposta e quem consegue interrompê-la antes que mais usuários sejam afetados?
+
+## 19. Integridade da entrega
+
+Relacionar requisito, revisão testada, artefato e ambiente. Separar geração de código de autorização para publicar. Examinar dependências, origem das instruções, segredos e permissões da integração contínua. Invalidar o parecer se o conteúdo mudar depois da verificação.
+
+## 20. Exposição gradual e recuperação
+
+Escolher um grupo inicial e outro de comparação. Definir sinal técnico e de negócio, janela, volume mínimo, responsável e condição de interrupção. Comparar retorno do binário, desligamento da funcionalidade e reparo de dados. Com pouca observação, manter exposição limitada.
+
+## 21. Incidentes e aprendizagem
+
+Reconstruir a sequência entre a primeira decisão errada e o efeito percebido. Estancar o impacto, reconciliar registros e validar recuperação com um consumidor antigo. Transformar a lacuna em teste, decisão ou ferramenta. Retirar instruções que perderam a função.
+
+## Evidência de aprendizagem
+
+L08 e L10. Mostrar que outra pessoa identifica o artefato afetado, interrompe a exposição e verifica o estado posterior. Registrar efeitos que a reversão não desfez.
+
+**Leituras.** [Canarying Releases](https://sre.google/workbook/canarying-releases/) e [arquitetura de permissões](https://github.github.com/gh-aw/introduction/architecture/).
+
+[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)

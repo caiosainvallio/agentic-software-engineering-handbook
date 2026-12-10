@@ -1,0 +1,38 @@
+# Fontes e limites
+
+Revisão narrativa encerrada em 10/12/2026. Priorizamos estudos que descrevem a comparação, autores que documentam sua própria implementação e especificações inspecionáveis. Links de documentação acompanham a origem e podem mudar. Identificadores de versões dos artigos e revisões de código fixam as leituras que dependem do conteúdo exato. Os números empíricos pertencem às fontes indicadas. Os exercícios, exemplos e a sequência curricular são adaptações próprias.
+
+## Formação e fundamentos
+
+- [Stanford CS146S, The Modern Software Developer, descrição de 2026](https://themodernsoftware.dev/). Referência curricular para intenção, ferramentas, ciclos de trabalho e fábrica. A correspondência abaixo é temática. Não reproduzimos aulas nem presumimos equivalência com o curso.
+- [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html). Base para evolução ao longo do tempo, revisão, testes e mudanças extensas. As práticas do livro precisam ser ajustadas à escala local.
+- [The Site Reliability Workbook, Canarying Releases](https://sre.google/workbook/canarying-releases/). Fundamenta grupo de comparação, sinal e decisão de interromper exposição.
+
+| Tema do CS146S | Tratamento no livro | Extensão prática proposta |
+|---|---|---|
+| Programação assistida e requisitos | I, II e V | Transformar ambiguidades em casos refutáveis |
+| Contexto, MCP e skills | IV e apêndices | Medir custo de descoberta e limitar autoridade |
+| Ciclos iterativos | V e VI | Testar a composição e retomar após falha |
+| Fábrica de software | VI a VIII | Operar uma fila, recuperar uma versão e avaliar manutenção |
+
+## Experimentos e medições
+
+- [Cui et al., Management Science, DOI 10.1287/mnsc.2025.00535](https://doi.org/10.1287/mnsc.2025.00535). Três experimentos sobre assistência e produção.
+- [METR, estudo de 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) e [revisão metodológica de 2026](https://metr.org/blog/2026-02-24-uplift-update/). Tempo, percepção e seleção.
+- [Echoes of AI, v3](https://arxiv.org/abs/2507.00788v3). Manutenção por outra pessoa.
+- [Evaluating AGENTS.md, v3](https://arxiv.org/abs/2602.11988v3) e [ablação com dois agentes, ACL Anthology](https://aclanthology.org/2026.realm-1.5/). Contexto permanente.
+- [SkillsBench, v4](https://arxiv.org/abs/2602.12670v4). Procedimento selecionado e comparação pareada de configurações.
+- [Deng et al., SWE-Bench Pro, ICML 2026](https://proceedings.mlr.press/v306/deng26f.html) e [auditoria do Verified pela OpenAI](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/). Cobertura e validade do avaliador.
+- [DORA 2025](https://dora.dev/research/2025/dora-report/) e [errata](https://dora.dev/research/2025/errata/). Leitura organizacional. Confira a [síntese crítica](pesquisa.qmd) antes de transferir resultados.
+
+## Implementações, procedimentos e especificações
+
+- [OpenAI, Harness Engineering](https://openai.com/index/harness-engineering/) e [Anthropic, Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Ambientes observáveis e continuidade entre sessões.
+- [Stripe, Minions, parte 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) e [StrongDM, Software Factory](https://factory.strongdm.ai/). Dois relatos de engenharia com diferentes graus de autonomia.
+- [GitHub Spec Kit](https://github.github.com/spec-kit/quickstart), [Symphony](https://github.com/openai/symphony/blob/main/SPEC.md) e [GitHub Agentic Workflows, arquitetura de segurança](https://github.github.com/gh-aw/introduction/architecture/). Documentos de projeto. Não certificam a segurança de uma instalação local.
+- [Cinco bibliotecas de skills](leitura.qmd). As fichas apontam para arquivos em revisões específicas. A leitura foi seletiva e estática.
+- [Agent Engineering Handbook](https://github.com/caiosainvallio/agent-engineering-handbook). Referência editorial e metodológica para experimentos, contraprovas e transferência.
+
+## Como atualizar
+
+Ao incorporar uma fonte, anotar população ou ambiente, intervenção, comparação, resultado, limite e decisão afetada. Se mudar uma conclusão, preservar a versão anterior no histórico e acrescentar uma contraprova. Separar relatos de adoção de ensaios controlados. Conferir licença e atribuição antes de reutilizar qualquer material de terceiros.

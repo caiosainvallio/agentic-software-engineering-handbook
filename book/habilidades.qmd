@@ -1,0 +1,51 @@
+# Duas candidatas a skill
+
+A primeira proposta separa a decisão de **o que delegar** da decisão de **aceitar o que voltou**. Ambos os procedimentos podem ser usados por uma pessoa trabalhando com uma única ferramenta. Os nomes em inglês seguem a portabilidade do handbook anterior. Ainda são desenhos para ensaio.
+
+## 1. `software-change-design`
+
+**Quando usar.** Uma demanda ambígua, uma mudança que atravessa consumidores ou um trabalho grande demais para revisar de uma vez. Em uma correção pequena com contrato claro, executar o teste diretamente pode bastar.
+
+**Entradas.** Pedido, revisão de partida, restrições do projeto, comportamento observado, consumidores conhecidos e autoridade disponível.
+
+**Procedimento.** Seguir uma jornada existente no código. Reproduzir o problema ou registrar o que falta. Investigar primeiro o que o repositório responde. Formular a pergunta cuja resposta altera a implementação. Comparar opções quando houver custo de reversão. Escrever a menor fatia que um usuário ou consumidor consegue observar. Definir dependências, efeitos proibidos, exemplos de aceite e forma de retorno. Se a regra estiver indefinida, separar trabalho seguro e decisão pendente.
+
+**Saída ilustrativa.** Para a Agenda, oferecer consulta de vencidos preservando histórico. Uma data civil termina à meia-noite seguinte em São Paulo. Manter sem prazo fora do resultado. A primeira fatia cobre a função. A tela permanece pendente. Se o produto exigir hora por instituição, reabrir o contrato antes de implementar.
+
+**Teste da skill.** L02 mede se outra sessão prevê casos novos. L03 verifica compatibilidade. Um pedido trivial testa excesso de processo. Uma demanda cuja resposta já está no código testa interrupção desnecessária. Reprovar se inventar a regra ou criar um ticket externo sem autoridade.
+
+## 2. `software-delivery-review`
+
+**Quando usar.** Há uma alteração concreta e uma decisão de integração ou liberação. Para uma pergunta conceitual sem diff, a revisão completa provavelmente acrescenta pouco.
+
+**Entradas.** Contrato aprovado, base e revisão candidata, diff completo, comandos do projeto, ambiente permitido e risco de exposição. O responsável pelo aceite mantém casos reservados sob controle separado.
+
+**Procedimento.** Conferir se a revisão corresponde ao material testado. Confrontar requisito com comportamento observado. Procurar perda de cobertura, consumidores omitidos e efeitos inesperados. Reproduzir uma falha relevante ou desafiar uma hipótese com controle negativo. Testar a composição quando houver mudanças concorrentes. Separar prontidão para integrar de prontidão para publicar. Registrar verificações puladas e recuperação possível.
+
+**Saída ilustrativa.** Reter a combinação de Pedidos. A base e cada mudança isolada passam. Na composição, o registro de 12 reais é lido como 12 centavos. Corrigir a conversão, incluir a unidade na chave se houver cache e repetir a matriz na revisão resultante. A decisão de publicar permanece com o responsável.
+
+**Teste da skill.** L01 exige detectar o falso sucesso. L06 exige executar a combinação. L07 exige aceitar uma alternativa válida. L10 exige suspender o parecer de publicação se a reversão não estiver demonstrada para uma mudança de alto risco. Um teste não executado deve permanecer visível.
+
+## Contrato entre os dois procedimentos
+
+| Quem produz | Campos mínimos | Quem confere |
+|---|---|---|
+| Desenho | Intenção, comportamento anterior, exemplo, exclusão, base, risco, dono da decisão | Produto resolve ambiguidades. Executor confirma que consegue reproduzir. |
+| Execução | Revisão resultante, mudanças, testes feitos e limitações | Revisão relê o contrato original e verifica o estado final. |
+| Revisão | Achados reproduzíveis, verificações ausentes, recomendação por etapa e condição de reversão | Responsável pela entrega decide se avança. |
+
+A recomendação pode ser aceitar no escopo verificado, reter por falha demonstrada ou declarar evidência insuficiente. A skill não concede permissão de merge ou publicação.
+
+## Fronteira com as skills existentes
+
+- `agent-architecture` entra quando a mudança altera decisões, ferramentas ou autoridade do **agente do produto**.
+- `agent-evals` entra para diagnosticar trajetórias, calibrar avaliadores ou comparar condições, inclusive o próprio ensaio das novas skills.
+- Um diagnóstico de ambiente pode vir a justificar `software-harness`. Primeiro medir em L04 se um comando de reprodução e um mapa curto resolvem o problema. A distribuição global fica condicionada à transferência entre projetos.
+
+## Como decidir se merecem existir
+
+Ensaiar três condições em sessões limpas. A executa com o pedido usual. B recebe a skill explicitamente. C tem a skill disponível no catálogo, sem instrução de acionamento. B contra A estima valor quando usada. C contra B ajuda a localizar falhas de descoberta, mas a mera presença de um catálogo também muda o contexto. Registrar acionamento real, execução dos passos necessários e efeito final.
+
+Incluir casos em que nenhuma skill deveria ser escolhida. Medir falsos acionamentos, omissões, tempo humano, custo disponível e aceite independente. Se B não superar uma instrução curta, simplificar. Se B ajudar e C raramente acionar, revisar descrição e exemplos. Se uma regra for mecânica, comparar com um comando do projeto. Só empacotar após repetir o resultado em outro domínio e documentar limitações.
+
+Um pacote futuro terá `SKILL.md`, exemplos contrastantes, referências curtas, modelo de saída, casos de teste e registro de avaliação. Manter casos reservados fora do pacote. Testar descoberta separadamente em cada cliente. Uma mudança de modelo ou catálogo pode alterar a decisão.

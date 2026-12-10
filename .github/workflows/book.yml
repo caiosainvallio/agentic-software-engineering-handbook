@@ -1,0 +1,27 @@
+name: Livro e laboratórios
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  livro:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.14.3'
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.6.40'
+      - run: make build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: handbook-html
+          path: book/_book/
+          if-no-files-found: error
