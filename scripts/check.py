@@ -2,6 +2,7 @@
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -14,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOK = ROOT / "book"
 SITE = BOOK / "_book"
 PRACTICE = BOOK / "pratica.zip"
+CHALLENGE = BOOK / "desafio.zip"
 
 
 def require(ok, detail):
@@ -30,6 +32,31 @@ def run(root, args, code, expected):
 
 
 def exercises(root):
+    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 7 tests", "OK"])
+    for nome, codigo, representacao, ordem in [
+        ("laboratorio/projeto/filtro.py", 1, 60, 50),
+        ("laboratorio/solucao.py", 0, 100, 50),
+        ("labs/revisao/a.py", 0, 100, 50),
+        ("labs/revisao/c.py", 1, 100, 28),
+    ]:
+        run(root, ["laboratorio/propriedades.py", nome], codigo,
+            [f"representação {representacao}/100", f"ordem {ordem}/50",
+             "cancelamento 50/50", "preservação 50/50"])
+    run(root, ["labs/descoberta/oficina.py", "--perguntar", "historico"], 0, ["sexta"])
+    for arquivo, codigo, n, parecer in [
+        ("starter.json", 1, 1, "2/2 · falsas rejeições 1/1"),
+        ("solution.json", 0, 8, "0/2 · falsas rejeições 0/1"),
+    ]:
+        for lab, sinal in [("descoberta", f"{n}/8"), ("revisao", parecer)]:
+            run(root, [f"labs/{lab}/oficina.py", "--avaliar", f"labs/{lab}/{arquivo}"],
+                codigo, [sinal])
+    for nome in "abc":
+        run(root, ["labs/revisao/oficina.py", "--diff", nome], 0,
+            ["Conteúdo da proposta", "OK", "Ran 1 test" if nome == "c" else "Ran 2 tests"])
+    run(root, ["labs/implementacao/check.py", "labs/implementacao/starter.py"], 1,
+        ["2/7 consultas", "tela ['Z', 'A', 'S', 'C', 'F']"])
+    run(root, ["labs/implementacao/check.py", "agenda/tela.py"], 0, ["7/7 consultas"])
+    run(root, ["laboratorio/aceite.py", "agenda/dominio.py"], 0, ["5/5"])
     run(root, ["-m", "unittest", "discover", "-s", "laboratorio/projeto"], 0, ["OK"])
     run(root, ["laboratorio/aceite.py", "laboratorio/projeto/filtro.py"], 1,
         ["3/5", "FALHOU · último segundo local", "FALHOU · mesmo instante"])
@@ -79,10 +106,44 @@ def archive(out, base, files):
             z.writestr(entry, f.read_bytes(), compress_type=ZIP_DEFLATED)
 
 
+def challenge():
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        (dest / "agenda").mkdir()
+        (dest / "tests").mkdir()
+        for name in ("__init__.py", "__main__.py", "web.py", "dominio.py", "CONTRATO.md"):
+            shutil.copy(ROOT / "agenda" / name, dest / "agenda" / name)
+        lab = ROOT / "labs/implementacao"
+        shutil.copy(lab / "starter.py", dest / "agenda/tela.py")
+        shutil.copy(lab / "PEDIDO.md", dest / "README.md")
+        shutil.copy(lab / "test_inicial.py", dest / "tests/test_inicial.py")
+        archive(CHALLENGE, dest, [p for p in dest.rglob("*") if p.is_file()])
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp)
+        with ZipFile(CHALLENGE) as z:
+            z.extractall(dest)
+        run(dest, ["-m", "unittest", "discover", "-s", "tests"], 0, ["OK"])
+        cmd = ["labs/implementacao/check.py", "--projeto", str(dest)]
+        run(ROOT, cmd, 1, ["2/7 consultas"])
+        shutil.copy(ROOT / "tests/test_agenda.py", dest / "tests/test_agenda.py")
+        suite = ["-m", "unittest", "discover", "-s", "tests"]
+        run(dest, suite, 1, ["FAIL: test_regressao_da_tela", "failures=1"])
+        shutil.copy(ROOT / "agenda/tela.py", dest / "agenda/tela.py")
+        run(dest, suite, 0, ["OK"])
+        run(ROOT, cmd, 0, ["7/7 consultas"])
+        # Change only the download link in the returned application. A verifier
+        # that builds its own URL or imports the reference would miss this.
+        web = dest / "agenda/web.py"
+        source = web.read_text()
+        web.write_text(source.replace('urlencode({"visao": visao})',
+                                      'urlencode({"visao": "todos"})'))
+        run(ROOT, cmd, 1, ["arquivo diverge da tela", "2/7 consultas"])
+
+
 def sources():
     files = [*ROOT.glob("*.md"), ROOT / "Makefile", BOOK / "_quarto.yml",
              BOOK / "estilo.css", *BOOK.glob("*.qmd")]
-    for name in ("labs", "laboratorio", "skills", "scripts"):
+    for name in ("labs", "laboratorio", "skills", "scripts", "agenda", "tests"):
         files.extend(f for f in (ROOT / name).rglob("*")
                      if f.suffix in {".py", ".md", ".json", ".cjs"})
     nav = (BOOK / "_quarto.yml").read_text()
@@ -93,6 +154,8 @@ def sources():
         if f.suffix not in {".md", ".qmd"}:
             continue
         body = f.read_text()
+        if f.suffix == ".qmd":
+            chapters.extend(int(n) for n in re.findall(r"^# (\d+)\. ", body, re.M))
         if "sinopses para redação" in body:
             chapters.extend(int(n) for n in re.findall(r"^## (\d+)\. ", body, re.M))
         for href in re.findall(r"\]\(([^)]+)\)", body):
@@ -100,8 +163,9 @@ def sources():
             if url.scheme or not url.path:
                 continue
             target = (f.parent / unquote(url.path)).resolve()
-            require(target == PRACTICE or target in files, f"Broken link {f}: {href}")
+            require(target in (PRACTICE, CHALLENGE) or target in files, f"Broken link {f}: {href}")
     require(sorted(chapters) == list(range(1, 25)), "Check chapter numbering")
+    challenge()
     archive(PRACTICE, ROOT, files)
     with tempfile.TemporaryDirectory() as tmp:
         with ZipFile(PRACTICE) as z:
@@ -132,6 +196,8 @@ def html():
     for f in BOOK.glob("*.qmd"):
         require(SITE / f.with_suffix(".html").name in pages, f"Missing page: {f}")
     for path, page in pages.items():
+        require(not re.search(r'<script\b[^>]*\bsrc="https?://', path.read_text()),
+                f"Offline page loads remote script: {path}")
         for href in page.links:
             url = urlsplit(href)
             if url.scheme or url.netloc:
@@ -142,7 +208,8 @@ def html():
             require(target.is_file() and target.is_relative_to(SITE), f"{path}: {href}")
             if target in pages and url.fragment and not url.fragment.startswith("/"):
                 require(unquote(url.fragment) in pages[target].ids, f"{path}: {href}")
-    require((SITE / "pratica.zip").read_bytes() == PRACTICE.read_bytes(), "Stale practice ZIP")
+    for package in (PRACTICE, CHALLENGE):
+        require((SITE / package.name).read_bytes() == package.read_bytes(), f"Stale {package.name}")
     require((SITE / "search.json").is_file(), "Missing search index")
     out = ROOT / "dist/handbook-html.zip"
     archive(out, SITE, [p for p in SITE.rglob("*") if p.is_file() and not p.name.startswith(".")])

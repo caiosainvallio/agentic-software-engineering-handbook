@@ -4,15 +4,15 @@
 
 ## Sumário proposto
 
-Cada parte tem uma página de projeto com as três sinopses, uma decisão aplicada, leituras e critérios de conclusão. A edição final deverá separar os capítulos em páginas completas. O [capítulo 14](book/piloto.qmd) é a amostra de redação.
+Na edição 0.2, as partes II e V têm seis capítulos completos e uma [oficina integrada](book/oficina.qmd). As outras seis partes têm sinopses com decisões, leituras e critérios de conclusão.
 
 | Parte | Capítulos | Prática associada |
 |---|---|---|
 | [I. Trabalho e delegação](book/trabalho.qmd) | 1. Da sugestão à entrega · 2. Modelos de fábrica · 3. Economia da delegação | L01 e L11 |
-| [II. Produto e especificação](book/produto.qmd) | 4. Descoberta · 5. Contratos por exemplos · 6. Fatias e dependências | L02 |
+| [II. Produto e especificação](book/produto.qmd) | 4. Descoberta · 5. [Especificação por exemplos](book/contratos.qmd) · 6. [Fatias e dependências](book/fatias.qmd) | L02 |
 | [III. Arquitetura e evolução](book/arquitetura.qmd) | 7. Leitura de legado · 8. Fronteiras e decisões · 9. Compatibilidade e migrações | L03 e L06 |
 | [IV. Ambiente e contexto](book/ambiente.qmd) | 10. Conhecimento do repositório · 11. Ambiente reproduzível · 12. Ferramentas, identidade e isolamento | L04 e L08 |
-| [V. Implementação e verificação](book/verificacao.qmd) | 13. Implementação incremental · 14. Aceite independente · 15. Revisão e diagnóstico | L01, L05 e L07 |
+| [V. Implementação e verificação](book/verificacao.qmd) | 13. Implementação incremental · 14. [Aceite independente](book/piloto.qmd) · 15. [Revisão e diagnóstico](book/revisao.qmd) | L01, L05 e L07 |
 | [VI. Coordenação e autonomia](book/coordenacao.qmd) | 16. Fluxos e agentes · 17. Concorrência e integração · 18. Interrupção e retomada | L06 e L09 |
 | [VII. Entrega e operação](book/operacao.qmd) | 19. Integridade da entrega · 20. Exposição gradual e recuperação · 21. Incidentes e aprendizagem | L08 e L10 |
 | [VIII. Evidência e adoção](book/adocao.qmd) | 22. Avaliar o processo · 23. Medir valor e manutenção · 24. Projetar a fábrica local | L11 e L12 |
@@ -21,7 +21,7 @@ Apêndices vivos reunirão mapa temático, glossário, fichas de pesquisa e repo
 
 ## Dois projetos e uma prova de transferência
 
-**Agenda de editais.** Evoluir o filtro existente até uma aplicação pequena com consulta, histórico e exportação. O mesmo caso acompanha descoberta, teste, alteração compatível e observação. A primeira entrega é uma função. Interface, persistência e implantação simulada são etapas futuras. O domínio familiar permite comparar este livro com o anterior sem importar o runtime do assistente.
+**Agenda de editais.** A [aplicação local](agenda/README.md) inclui função, consulta por teclado, acesso aos registros do cadastro e exportação. O relógio é controlado. Persistência de revisões e implantação simulada são etapas futuras. O domínio familiar permite comparar este livro com o anterior sem importar o runtime do assistente.
 
 **Pedidos e faturamento.** Estudar manutenção em um sistema existente que tem consumidores em versões diferentes. O núcleo inicial reproduz um erro de unidade na integração. Evoluir para fila local, diário de execução e implantação gradual simulada. Uma alteração deve continuar verificável depois da interrupção de quem a iniciou.
 
@@ -38,10 +38,10 @@ A cada revisão, conferir fontes e versões, reproduzir comandos numa cópia lim
 | Edição proposta | Prioridade | Condição de saída |
 |---|---|---|
 | 0.1 · projeto | Síntese, mapa, piloto editorial e três práticas | Compilar o livro e reproduzir sucesso e falha dos exercícios disponíveis. Ver [registro](VERIFICACAO.md). |
-| 0.2 · primeira entrega completa | Redigir II e V, completar Agenda e L02, L05 e L07 | Um leitor novo sai de uma demanda ambígua e demonstra a correção por uma interface pública. |
+| 0.2 · primeira entrega completa | Partes II e V redigidas, Agenda, L02, L05 e L07 executáveis, L01 ampliado | Percurso técnico reproduzido. Falta observar um leitor novo realizando a entrega sem ajuda. |
 | 0.3 · manutenção | Redigir III e IV, ampliar Pedidos e concluir L03, L04 e L08 | Reproduzir em cópia limpa, migrar um consumidor antigo e bloquear um efeito indevido. |
 | 0.4 · operação | Redigir VI e VII, concluir L09 e L10 | Retomar em outro processo, integrar alterações concorrentes e reverter uma falha observável. |
 | 0.5 · campo | Consolidar I e VIII, executar L12 e experimentar as skills | Outro operador reproduz o percurso. Publicar ganhos, perdas e resultados inconclusivos por condição. |
 | 1.0 · revisão | Revisar as oito partes, acessibilidade, referências e distribuição | Compilação limpa, revisão externa registrada, exercícios independentes e limites explícitos. Distribuir somente skills com uso justificado. |
 
-Começar pela sequência 4 → 5 → 6 → 13 → 14 → 15 dá ao leitor uma entrega inteira cedo. Os números organizam a leitura, sem obrigar a escrever o livro em ordem. Não há compromisso de automatizar toda a fábrica ao final.
+A sequência 4 → 5 → 6 → 13 → 14 → 15 já permite acompanhar uma entrega inteira. Os números organizam a leitura, sem obrigar a escrever o livro em ordem. Não há compromisso de automatizar toda a fábrica ao final.

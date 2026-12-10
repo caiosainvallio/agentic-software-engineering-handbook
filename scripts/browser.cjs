@@ -29,7 +29,27 @@ async function main() {
           await page.locator('#preparo').fill('10')
           assert.match(await page.locator('#resultado').innerText(), /B usa 35/)
         }
-        if (process.env.SHOTS && ['index.html','campo.html'].includes(file))
+        if (file === 'contratos.html') {
+          assert.equal(await page.locator('#ativos').innerText(),'Z, S, F')
+          await page.locator('#virada').check()
+          assert.equal(await page.locator('#encerrados').innerText(),'Z, A')
+          await page.locator('#cancelar').check()
+          assert.equal(await page.locator('#ativos').innerText(),'F')
+          await page.locator('#virada').uncheck()
+          assert.equal(await page.locator('#ativos').innerText(),'Z, F')
+        }
+        if (file === 'revisao.html') {
+          const vote = async (values, pattern) => {
+            for (const [i,key] of ['ra','rb','rc'].entries())
+              await page.locator('#'+key).selectOption(values[i])
+            await page.locator('#julgar').click()
+            assert.match(await page.locator('#saldo').innerText(),pattern)
+          }
+          await vote(['','',''],/3 pendência/)
+          await vote(['sim','nao','sim'],/2\/2.*1\/1/)
+          await vote(['nao','sim','nao'],/0\/2.*0\/1/)
+        }
+        if (process.env.SHOTS && ['index.html','campo.html','contratos.html','revisao.html'].includes(file))
           await page.screenshot({path:path.join(process.env.SHOTS,width+'-'+file+'.png')})
       }
       assert.deepEqual(errors,[])

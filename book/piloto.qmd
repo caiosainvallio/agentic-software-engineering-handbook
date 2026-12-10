@@ -1,8 +1,8 @@
 # 14. Quem verifica a entrega?
 
-*Capítulo piloto · Parte V · Laboratório L01*
+*Parte V · Laboratório L01*
 
-São nove horas. Uma analista abre a lista de oportunidades e percebe que um edital sumiu na noite anterior, enquanto ainda aceitava inscrições. A equipe tinha pedido uma consulta de vencidos. O agente implementou a função, colocou um teste no repositório e mostrou a execução bem-sucedida. O que você gostaria de saber antes de pedir uma correção?
+Volte à primeira tentativa, anterior à versão da Agenda do capítulo 13. São nove horas. Uma analista abre a lista de oportunidades e percebe que um edital sumiu na noite anterior, enquanto ainda aceitava inscrições. A equipe tinha pedido uma consulta de vencidos. O agente implementou a função, colocou um teste no repositório e mostrou a execução bem-sucedida. O que você gostaria de saber antes de pedir uma correção?
 
 A primeira pergunta útil é **qual relógio decidiu que o dia terminou**. Ela separa um defeito na comparação de datas de uma divergência sobre o significado de vencimento. Se a regra depende da hora indicada em cada edital, uma função que recebe apenas datas já perdeu informação. Neste exercício, a equipe confirmou que o prazo inclui o dia inteiro de São Paulo. Podemos testar essa decisão.
 
@@ -53,6 +53,34 @@ A referência passa nos cinco cenários e preserva a entrada. O avaliador import
 
 Na verificação desta edição, a variante com deslocamento fixo passou em quatro cenários. Uma versão que sempre devolve uma lista vazia falhou nos cinco. Outra, com um laço explícito em vez da compreensão de lista, passou nos cinco. O script `scripts/check.py` do pacote reconstrói essas três tentativas.
 
+## Quando uma propriedade é verdadeira e a solução continua errada
+
+No L01 ampliado, o mesmo instante é apresentado com três deslocamentos. O roteiro também inverte a entrada, acrescenta um cancelado e verifica se a função preserva os registros. Chamamos de teste metamórfico a comparação entre resultados de entradas relacionadas. A regra de transformação fornece parte do resultado esperado mesmo quando é difícil calcular toda a resposta.
+
+```sh
+python3 laboratorio/propriedades.py laboratorio/projeto/filtro.py
+python3 laboratorio/propriedades.py labs/revisao/a.py
+python3 laboratorio/propriedades.py labs/revisao/c.py
+python3 laboratorio/propriedades.py laboratorio/solucao.py
+```
+
+O roteiro fixa duas datas e percorre 25 instantes em cada uma, de uma hora antes da meia-noite UTC até cinco horas depois, em intervalos de 15 minutos. Cada instante é comparado com duas representações alternativas. Os 100 pares são verificações construídas, correlacionadas entre si. Uma fração de acertos aqui descreve a malha escolhida. Ela não estima a probabilidade de acerto no tráfego real.
+
+| Implementação | Mesmo instante | Inverter ordem | Excluir cancelado extra | Preservar entrada | Exemplos fixos |
+|---|---:|---:|---:|---:|---:|
+| Inicial | 60/100 | 50/50 | 50/50 | 50/50 | 3/5 |
+| A, fuso fixo | 100/100 | 50/50 | 50/50 | 50/50 | 4/5 |
+| C, ordem alfabética | 100/100 | 28/50 | 50/50 | 50/50 | 2/5 |
+| Referência | 100/100 | 50/50 | 50/50 | 50/50 | 5/5 |
+
+A é coerente consigo mesma em qualquer representação de um instante. O calendário escolhido está errado em parte do histórico. Uma função que sempre devolvesse uma lista vazia também respeitaria as quatro relações desta malha. Só um exemplo com resposta conhecida impede que essa saída trivial pareça satisfatória. C revela outro detalhe. Inverter uma lista cuja saída tem um único elemento não distingue quem preserva a ordem de quem ordena. Precisamos de casos com pelo menos dois vencidos.
+
+Uma forma de dirigir a próxima rodada é introduzir mudanças erradas pequenas e perguntar quais sobrevivem. O [relato de testes de mutação do Google](https://testing.googleblog.com/2021/04/mutation-testing.html) discute o custo de selecionar alterações úteis. Aqui escolhemos manualmente as variantes para representar erros de calendário, ordem e resultado vazio. Se uma mutação sobreviver, verifique primeiro se ela muda algum comportamento contratado. Alterar um detalhe equivalente não obriga a acrescentar teste.
+
+**Exercício.** Introduza em uma cópia uma ordenação da própria lista de entrada e restaure a ordem apenas na saída. Qual controle acusa o efeito colateral? Compare a entrada depois da chamada com uma cópia profunda feita antes. Se a amostra já vier ordenada, essa mutação pode sobreviver. Experimente primeiro com Z antes de A.
+
+Para repetir em outra máquina, registre Python e origem da base de fusos. A documentação de [zoneinfo](https://docs.python.org/3/library/zoneinfo.html) explica a busca pelos dados IANA. Uma ausência da base impede o ensaio. Registre a dependência ausente separadamente de uma resposta errada.
+
 ## Até onde vai a independência?
 
 **Independência de raciocínio.** A pessoa que definiu o prazo calculou exemplos a partir do calendário. Se o gabarito repetisse a mesma expressão usada pelo autor, poderia repetir o defeito. Uma revisão por outro agente só ajuda se ele tiver como confrontar o pressuposto.
@@ -89,4 +117,4 @@ O preenchimento mudaria retrospectivamente os prazos que valiam até o fim do di
 
 </details>
 
-**Leve para o trabalho.** Escolha um teste verde recente. Escreva uma alteração incorreta que ele ainda aprovaria e outra correta que ele poderia recusar. A primeira revela uma lacuna de cobertura. A segunda revela uma restrição que talvez nunca tenha sido exigida.
+**Leve para o trabalho.** Escolha um teste verde recente. Escreva uma alteração incorreta que ele ainda aprovaria e outra correta que ele poderia recusar. A primeira revela uma lacuna de cobertura. A segunda revela uma restrição que talvez nunca tenha sido exigida. No [capítulo 15](revisao.qmd), use esse raciocínio para revisar três propostas.

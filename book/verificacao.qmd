@@ -1,25 +1,104 @@
-# V. Implementação e verificação
+# 13. Implementação incremental
 
-*Projeto de parte · sinopses para redação*
+Na versão deste exercício, a função de vencidos passa nos casos do contrato. A analista escolhe Vencidos e a tela mostra cinco linhas, inclusive um cancelado. Ao baixar o arquivo, encontra apenas uma. Se você pedir ao agente para “corrigir o filtro de datas”, talvez receba uma alteração impecável na função errada.
 
-Quem constrói pode interpretar o requisito errado duas vezes, no código e no teste. O caminho desta parte vai da primeira reprodução ao parecer de revisão.
+Vamos reconstruir a mudança em fatias. O objetivo é obter uma observação que localize o defeito antes de autorizar uma edição. Use o [pacote de prática](pratica.zip) na raiz que contém `agenda/`. Os exemplos rodam com Python 3.11+, base IANA e acesso local a portas em loopback.
 
-## 13. Implementação incremental
+## Primeiro, observe a versão defeituosa
 
-Começar pelo teste de comportamento que falha na base. Corrigir uma fatia, executar a verificação mais próxima, refatorar e ampliar a suíte quando a alteração atravessar contratos. No legado, separar a mudança estrutural da mudança de comportamento para permitir diagnóstico e reversão.
+```sh
+python3 -m agenda --tela labs/implementacao/starter.py
+```
 
-## 14. Aceite independente
+Abra [a Agenda local](http://127.0.0.1:8765/), selecione Vencidos e aplique. Leia a URL, a legenda e as linhas. Baixe o CSV pelo link apresentado. O relógio está fixo no último segundo do dia 12 em São Paulo. Pare o processo com Ctrl+C depois da coleta.
 
-O [capítulo piloto integral](piloto.qmd) confronta duas implementações com o mesmo contrato. Discutir exemplos de desenvolvimento, cenários reservados, testes de propriedades, mutações deliberadas e critérios humanos para julgamentos de usabilidade.
+| Fronteira | Observado na versão inicial | Interpretação |
+|---|---|---|
+| Pedido do navegador | `/?visao=vencidos` | A escolha chegou à URL. |
+| Título da consulta | Vencidos | A página conhece a seleção. |
+| Linhas da tabela | Z, A, S, C, F | O cadastro inteiro apareceu. |
+| CSV obtido pelo link | A | O arquivo corresponde a D1 naquele instante. |
 
-## 15. Revisão e diagnóstico
+O arquivo correto reduz a plausibilidade de um defeito compartilhado de calendário. Ainda poderia haver relógios diferentes, uma regra duplicada ou uma lista antiga na tela. A próxima ação barata é seguir a seleção no servidor. Em `agenda/web.py`, a rota de exportação chama a regra com a visão recebida. A página chama o adaptador fornecido ao processo. A primeira divergência comprovável está em `starter.py`, que troca a seleção por Todos.
 
-Revisar o diff contra a base efetiva em dois percursos. Primeiro verificar requisito, efeitos e regressões. Depois discutir legibilidade, custo da próxima alteração e testes enfraquecidos. Para cada objeção material, fornecer reprodução, impacto e correção mínima. Testar também uma solução alternativa válida.
+## Construa a regressão antes de corrigir
 
-## Evidência de aprendizagem
+O ciclo de [desenvolvimento guiado por testes](https://martinfowler.com/bliki/TestDrivenDevelopment.html) começa escolhendo um comportamento pequeno. A primeira falha precisa ter o motivo previsto. Um erro de importação ou uma porta ocupada não demonstra a regressão.
 
-L01, L05 e L07. Produzir um parecer que uma terceira pessoa consiga contestar executando um comando. Distinguir falha observada, risco hipotético e verificação ausente.
+Experimente esta verificação curta. Na raiz do pacote, salve o trecho como `minha_regressao.py`. Ele injeta o adaptador escolhido no mesmo caminho que produz a página. Use somente arquivos Python de confiança.
 
-**Leituras.** [Addy Osmani](leitura.qmd) e [auditoria do SWE-bench Verified](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/).
+```python
+from datetime import datetime
+from runpy import run_path
+import sys
+from agenda.web import resposta
 
-[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)
+adaptador = run_path(sys.argv[1])["visiveis"]
+agora = datetime.fromisoformat("2026-05-13T02:59:59+00:00")
+status, _, html = resposta("/?visao=vencidos", agora, adaptador)
+assert status == 200
+assert "<td>A</td>" in html
+assert "<td>C</td>" not in html, "cancelado apareceu em Vencidos"
+```
+
+Execute `python3 minha_regressao.py labs/implementacao/starter.py`. A última asserção falha. A presença de A é um controle positivo. Uma tela sempre vazia passaria na checagem que procura apenas a ausência de C. Há uma fragilidade neste primeiro teste. Uma mudança inofensiva de marcação, como acrescentar uma classe à célula, quebraria a busca literal. O verificador HTTP do laboratório extrai os valores das células e compara a sequência.
+
+## Faça a menor alteração que explica o resultado
+
+Copie o adaptador para `minha_tela.py`. Preserve o parâmetro recebido ao delegar a seleção.
+
+```python
+from agenda.dominio import selecionar
+
+def visiveis(itens, agora, visao):
+    return selecionar(itens, agora, visao)
+```
+
+Agora execute `python3 minha_regressao.py minha_tela.py`. A reprodução curta passa. Ainda seria possível escrever uma implementação que reconhece apenas aquela URL ou retorna A em todos os horários. Amplie o teste antes de concluir.
+
+```sh
+python3 labs/implementacao/check.py labs/implementacao/starter.py
+python3 labs/implementacao/check.py minha_tela.py
+python3 -m unittest discover -s tests -v
+```
+
+O primeiro comando termina em 1, com 2/7 consultas corretas. A solução de referência em `agenda/tela.py` alcança 7/7. O último comando testa a referência instalada no pacote. Para a sua cópia, o segundo comando é a evidência relevante. Distinguir o arquivo executado evita atribuir ao candidato um resultado obtido em outra versão.
+
+## Refatorar com uma hipótese explícita
+
+Uma vez verde, vale eliminar a função intermediária e chamar o domínio diretamente? Em uma aplicação pequena, talvez sim. Nesta oficina, a fronteira permite substituir apenas a ligação da tela e comparar dois comportamentos mantendo servidor, dados e relógio constantes. Esse uso justifica o adaptador de uma linha. Se a fronteira deixar de servir a uma variação real, removê-la pode simplificar a manutenção.
+
+Evite aproveitar a correção para introduzir cache. O resultado depende de dia local, cancelamentos, revisão dos registros e visão. Uma chave incompleta pode servir a consulta de ontem justamente na virada. Para discutir otimização, medir primeiro a lentidão e criar um caso que atravesse a troca de dia.
+
+## Componha verificações com custos diferentes
+
+A [pirâmide prática de testes](https://martinfowler.com/articles/practical-test-pyramid.html) é útil para perguntar onde obter o retorno mais barato. A proporção entre camadas depende de quais defeitos cada uma detecta.
+
+| Camada | O que variar | Falha que ainda pode escapar |
+|---|---|---|
+| Domínio | Calendário, ordem, cancelamento e ausência | Adaptador ignora a escolha |
+| Resposta da rota | Parâmetro, estado HTTP e linhas | Link real e envio do formulário |
+| HTTP em porta efêmera | Consulta, conteúdo, link e CSV | Operação por teclado |
+| Navegador | Foco, seleção, envio, download e retorno | Compreensão dos rótulos e uso com outras tecnologias assistivas |
+| Sessão com a analista | Tarefa real, interpretação e tempo | Mudança de carteira ou escala futura |
+
+No L05, a verificação HTTP usa sete consultas distribuídas por três instantes. Duas retornam Todos. Uma visão vazia precisa manter o link para um arquivo só com cabeçalho. O teste segue o link publicado. Construir a URL do arquivo diretamente no teste esconderia um erro no link.
+
+Faça também a jornada pelo teclado. Inicie `python3 -m agenda --agora 2026-05-10T15:00:00+00:00`. Use Tab para chegar ao grupo Mostrar, setas para escolher Vencidos e Tab e Enter para aplicar. Confira o estado vazio e recupere Todos. O teste opcional `node scripts/agenda.cjs` usa Playwright e Chrome. Exercita a referência em duas larguras, inclusive o download. O [critério de teclado do W3C](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html) ajuda a ampliar a revisão manual.
+
+## O que delegar em cada tentativa
+
+Na primeira tentativa, peça ao agente uma reprodução sem edição e uma hipótese concorrente. Na segunda, autorize a mudança na fronteira identificada e exija o mesmo teste antes e depois. Na terceira, examine a composição e remova duplicação apenas se houver benefício claro. Essas etapas podem ocorrer na mesma sessão. O ponto de separação é a nova evidência que justifica a ação seguinte.
+
+Se o agente insistir em alterar a regra de datas, confronte a hipótese com o arquivo correto e o mesmo relógio. Se o teste passar sem mudança, investigue qual processo atendeu à porta, se a cópia esperada foi carregada e se o teste realmente executou. Interrompa tentativas repetidas sem informação nova.
+
+<details>
+<summary>Exercício comentado · Tela e arquivo concordam em um erro</summary>
+
+Altere uma cópia para que tela e arquivo usem Todos. Um teste que verifica apenas igualdade entre ambos passa. O que impede a falsa aprovação?
+
+Conserve pelo menos uma expectativa externa para cada visão. No instante inicial, Vencidos deve conter exatamente A. O verificador HTTP compara os identificadores com resultados previamente definidos e depois compara o arquivo com as linhas. A primeira comparação detecta o erro compartilhado. A segunda detecta divergências de transporte. Uma expectativa separada de campos de negócio também é necessária se os dois canais puderem errar o mesmo rótulo.
+
+</details>
+
+**Entrega do L05.** Guarde a reprodução falha, a correção, o teste preservado e a limitação de cada camada. A [verificação independente](piloto.qmd) volta à função legada para examinar a qualidade do próprio critério de aceite.

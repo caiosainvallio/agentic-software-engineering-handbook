@@ -1,0 +1,23 @@
+{
+  "historico": "consultar",
+  "sem_data": "conferir",
+  "cancelado": "somente_todos",
+  "calendario": "America/Sao_Paulo",
+  "antes": [
+    "Z",
+    "S",
+    "F"
+  ],
+  "depois": [
+    "S",
+    "F"
+  ],
+  "todos": [
+    "Z",
+    "A",
+    "S",
+    "C",
+    "F"
+  ],
+  "prazo_com_hora": "consultar_produto"
+}

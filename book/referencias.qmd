@@ -33,6 +33,19 @@ Revisão narrativa encerrada em 10/12/2026. Priorizamos estudos que descrevem a 
 - [Cinco bibliotecas de skills](leitura.qmd). As fichas apontam para arquivos em revisões específicas. A leitura foi seletiva e estática.
 - [Agent Engineering Handbook](https://github.com/caiosainvallio/agent-engineering-handbook). Referência editorial e metodológica para experimentos, contraprovas e transferência.
 
+## Leituras aplicadas às partes II e V
+
+| Capítulo | Fonte e uso na oficina | Limite da adaptação |
+|---|---|---|
+| 4 | [GOV.UK, entrevistas em profundidade](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews). Reconstruir episódios, ouvir exceções e separar relato de suposição. | As falas do L02 foram escritas para ensino. |
+| 5 | [Matt Wynne, Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) e [Agile Alliance, Three Amigos](https://agilealliance.org/glossary/three-amigos/). Converter dúvidas em regras e exemplos sob perspectivas distintas. | D1 representa uma carteira fictícia e um calendário combinado. |
+| 6 | [Jeff Patton, mapa de histórias](https://jpattonassociates.com/the-new-backlog/) e [Agile Alliance, INVEST](https://agilealliance.org/glossary/invest/). Recortar uma jornada verificável e explicitar dependências. | As durações do exemplo são hipóteses. |
+| 13 | [Martin Fowler, TDD](https://martinfowler.com/bliki/TestDrivenDevelopment.html), [Ham Vocke, The Practical Test Pyramid](https://martinfowler.com/articles/practical-test-pyramid.html) e [W3C, teclado](https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html). Reproduzir o defeito no nível adequado e testar a interação. | Um navegador e uma jornada não demonstram conformidade de acessibilidade. |
+| 14 | [Google Testing Blog, Mutation Testing](https://testing.googleblog.com/2021/04/mutation-testing.html) e [Python, zoneinfo](https://docs.python.org/3/library/zoneinfo.html). Selecionar erros plausíveis e separar conversão de calendário de um deslocamento constante. | As mutações são escolhidas à mão. A malha cobre duas datas. |
+| 15 | [Google Engineering Practices, revisão](https://google.github.io/eng-practices/review/reviewer/looking-for.html) e [Software Engineering at Google, testes de unidade](https://abseil.io/resources/swe-book/html/ch12.html). Revisar requisito, clareza e cobertura perdida. | As três propostas são construídas para calibração. |
+
+As escolhas de produto, os scripts e os resultados locais desta edição podem ser confrontados com o contrato e o registro de verificação incluídos no [pacote](pratica.zip).
+
 ## Como atualizar
 
 Ao incorporar uma fonte, anotar população ou ambiente, intervenção, comparação, resultado, limite e decisão afetada. Se mudar uma conclusão, preservar a versão anterior no histórico e acrescentar uma contraprova. Separar relatos de adoção de ensaios controlados. Conferir licença e atribuição antes de reutilizar qualquer material de terceiros.

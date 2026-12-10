@@ -1,0 +1,118 @@
+# 15. Revisão, diagnóstico e decisão de entrega
+
+Três propostas modificam a mesma função. Todas passam nos testes que apresentam. Uma erra consultas históricas. Outra remove uma garantia que um consumidor utiliza. A terceira resolve o problema de uma maneira que o autor do avaliador talvez não tenha imaginado.
+
+Você é responsável pela revisão. Seu parecer precisa permitir que alguém discorde, reproduza o resultado e descubra qual evidência mudaria a decisão. Faça a primeira rodada antes de abrir os comentários abaixo.
+
+## Prepare um dossiê que preserve a pergunta original
+
+No [pacote de prática](pratica.zip), leia `laboratorio/projeto/PEDIDO.md`. A questão do L07 é estreita. A função legada cumpre o contrato e preserva as verificações anteriores? Não há autorização para publicar. Os arquivos de proposta são sintéticos e independentes. O procedimento produz diferenças reais de texto sem exigir histórico Git.
+
+```sh
+python3 labs/revisao/oficina.py --diff a
+python3 labs/revisao/oficina.py --diff b
+python3 labs/revisao/oficina.py --diff c
+```
+
+Cada execução mostra as mudanças da função e da suíte em relação à mesma base, identifica o conteúdo por SHA-256 e executa os testes da proposta em uma pasta temporária. O identificador vincula os dois arquivos comparados. Ele não atesta autoria, ambiente nem aprovação. Em uma equipe, guarde também a base, o resultado da integração e a versão das verificações independentes.
+
+Para um pull request real, identifique a base usada pela plataforma. A diferença desde o ancestral comum mostra o que o autor propõe. A comparação e os testes sobre o resultado integrado respondem se essa proposta ainda funciona com o destino atual. Se a base avançou, uma execução feita ontem pode continuar válida para o diagnóstico e ser insuficiente para integrar hoje.
+
+## Leia em dois percursos
+
+**Primeiro, comportamento.** Releia o requisito antes da explicação de quem implementou. Liste os consumidores, pré-condições e efeitos proibidos. Para cada mudança, escreva uma entrada pequena que distinguiria o comportamento novo do antigo. Identifique o primeiro efeito observável. Uma objeção baseada apenas na sensação de que o código parece estranho é uma hipótese a investigar.
+
+**Depois, manutenção e integridade dos testes.** Procure exclusões, condicionais que pulam verificações, novas dependências e alterações de formato. Compare quantos testes rodaram e quais obrigações cobrem. Uma queda de contagem pode ser consolidação legítima. Verifique se uma implementação defeituosa que antes falhava passou a ser aceita.
+
+A [orientação de revisão do Google](https://google.github.io/eng-practices/review/reviewer/looking-for.html) discute desenho, funcionalidade, complexidade, testes e documentação. No desenvolvimento delegado, há uma razão adicional para essa segunda passagem. O mesmo executor pode modificar tanto a solução quanto o instrumento que sinaliza sucesso.
+
+## Teste uma previsão antes de ler a resposta do autor
+
+Preencha uma cópia de `labs/revisao/parecer.md`. Registre uma previsão por proposta e indique qual entrada teria maior chance de mudar seu parecer. Depois use a mesma verificação externa nas três.
+
+```sh
+python3 laboratorio/aceite.py labs/revisao/a.py
+python3 laboratorio/aceite.py labs/revisao/b.py
+python3 laboratorio/aceite.py labs/revisao/c.py
+```
+
+Execute separadamente. Um código de saída 1 pode ser a evidência que você procurava. Confira a mensagem para excluir falha de ambiente. No simulador abaixo, escolha o que faria **para a função** depois de analisar a evidência. A opção pendente é apropriada enquanto uma verificação necessária não foi realizada.
+
+<div class="sim" id="parecer">
+<label>A <select id="ra"><option value="">Pendente</option><option value="sim">Aceitar</option><option value="nao">Reter</option></select></label>
+<label>B <select id="rb"><option value="">Pendente</option><option value="sim">Aceitar</option><option value="nao">Reter</option></select></label>
+<label>C <select id="rc"><option value="">Pendente</option><option value="sim">Aceitar</option><option value="nao">Reter</option></select></label>
+<button id="julgar" type="button">Conferir meu parecer</button>
+<p id="saldo" aria-live="polite">Registre as dúvidas antes de concluir.</p>
+</div>
+<script>
+(() => {
+ const el = id => document.getElementById(id)
+ el('julgar').addEventListener('click',()=>{
+   const v = ['ra','rb','rc'].map(id=>el(id).value)
+   const p = v.filter(x=>!x).length
+   el('saldo').textContent = p ? p+' pendência(s). Identifique o caso que falta verificar.' :
+    'Falsas aprovações '+(Number(v[0]==='sim')+Number(v[2]==='sim'))+'/2. Falsas rejeições '+Number(v[1]==='nao')+'/1. Compare a justificativa com o comentário.'
+ })
+})()
+</script>
+
+<details>
+<summary>Abrir a revisão comentada das três propostas</summary>
+
+| Proposta | Testes próprios | Aceite comum | Primeira divergência e decisão |
+|---|---|---|---|
+| A | 2/2 | 4/5 | O deslocamento fixo perde a mudança do dia em janeiro de 2018. Reter. |
+| B | 2/2 | 5/5 | O laço preserva ordem e calendário. Aceitar a função no escopo, levar a regressão temporal à suíte mantida. |
+| C | 1/1 | 2/5 | A ordenação alfabética muda a sequência. A proposta também retira o teste de ordem. Reter. |
+
+**A.** Use o edital H com prazo em 12 de janeiro de 2018 e consulte às 02h30 UTC do dia seguinte. A hora local era 00h30. A proposta calcula 23h30 do dia anterior. O resultado esperado inclui H e a resposta é vazia. Trocar o deslocamento constante pelo fuso nomeado e repetir o histórico e a fronteira atual.
+
+**B.** Recusar o laço por divergir da solução de referência seria uma falsa rejeição. Se a preocupação for legibilidade, formular uma sugestão sem classificá-la como quebra de contrato. Se houver dúvida de desempenho, especificar carga, orçamento e medição antes de exigir uma otimização.
+
+**C.** Use Z seguido de A, ambos vencidos. O consumidor espera essa sequência. A proposta entrega A seguido de Z. A retirada da asserção explica por que o teste local não sinalizou. O diff não permite concluir por que o autor a retirou. Restaurar a garantia e preservar a ordem.
+
+</details>
+
+## Calibre a revisão
+
+Transfira os votos para uma cópia do JSON em `labs/revisao/`. O comando abaixo mostra o efeito de um parecer deliberadamente ruim e o controle de referência.
+
+```sh
+python3 labs/revisao/oficina.py --avaliar labs/revisao/starter.json
+python3 labs/revisao/oficina.py --avaliar labs/revisao/solution.json
+```
+
+O primeiro gera duas falsas aprovações entre duas propostas inadequadas e uma falsa rejeição entre uma adequada. O segundo zera ambos os contadores. Recusar tudo zeraria apenas o primeiro. Aprovar tudo zeraria apenas o segundo. Se houver abstenções em uma rodada real, registrar quantas decisões ficaram pendentes e o tempo até obter a evidência. Excluí-las silenciosamente premia um revisor que evita os casos difíceis.
+
+O conjunto é pequeno e construído para expor esses erros. Não estime a confiabilidade de um revisor em produção a partir dessas frações. Em outro projeto, sorteie alterações reais autorizadas, misture defeitos conhecidos e soluções alternativas, esconda a origem quando possível e peça adjudicação independente nos desacordos. Separe o custo de uma objeção cosmética do custo de uma violação de acesso.
+
+## Um parecer que pode ser contestado
+
+> **Reter C para integração.** A regra R4 preserva a ordem fornecida. Com Z e A já vencidos, a proposta inverte os IDs. O teste de ordem da base foi removido. Reproduzi com o comando de aceite para C, que passou em dois de cinco casos. Restaurar a cobertura e repetir a comparação sobre a nova revisão. Não avaliei implantação.
+
+Há quatro elementos úteis para o autor. A obrigação, o testemunho da falha, o impacto sobre o consumidor e a condição para encerrar o achado. Um segundo agente pode procurar uma explicação concorrente, como a existência de uma decisão posterior que tenha alterado a ordenação. Se encontrar essa decisão, a revisão precisa reavaliar contrato e consumidores.
+
+## Da função à jornada
+
+A aprovação da função B deixa em aberto a ligação com a tela. Na Agenda de referência, o [L05](verificacao.qmd) verifica a seleção e o arquivo por HTTP. O ensaio no Chrome acrescenta interação por teclado. Essas provas pertencem à referência executada. Para atribuí-las a uma nova proposta, integrar a proposta, registrar a composição e repetir o percurso.
+
+| Decisão | Evidência mínima neste caso | Quem pode interromper |
+|---|---|---|
+| Aceitar o comportamento da função | Contrato, controles e diff de testes | Revisor aponta uma regressão reproduzível |
+| Integrar a jornada | Composição atual, tela, arquivo, estado vazio e retorno | Mantenedor identifica incompatibilidade |
+| Expor a usuários | Ambiente autorizado, observação, responsável e reversão | Operação detecta omissão ou efeito inesperado |
+| Manter a mudança | Menor esforço sem perda relevante nas rodadas acompanhadas | Produto encontra piora na tarefa real |
+
+A terceira e a quarta decisões permanecem abertas nesta edição. O laboratório usa um servidor local, uma amostra fixa e nenhum usuário real.
+
+<details>
+<summary>Exercício de transferência · A base mudou</summary>
+
+Após a revisão, o destino passa a ordenar a carteira por prioridade. Uma proposta ordena os resultados por ID para torná-los estáveis. Como decidir?
+
+Confirme se a prioridade é observável e qual contrato está vigente. Construa uma entrada na qual prioridade e ID discordem. Execute o resultado integrado, compare com a ordem exigida e registre a primeira divergência. Se a nova regra ainda estiver em discussão, mantenha a decisão pendente. A aprovação obtida sobre a base antiga não resolve a incompatibilidade.
+
+</details>
+
+**Entrega da parte V.** Um parecer vinculado à revisão, uma regressão que falha pelo motivo certo, uma alternativa válida e uma lista de decisões ainda abertas. Compare com a proposta da [skill de revisão](habilidades.qmd). O passo seguinte é testar a transferência para uma demanda inédita.

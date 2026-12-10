@@ -1,25 +1,87 @@
-# II. Produto e especificação
+# 4. Descoberta e linguagem de domínio
 
-*Projeto de parte · sinopses para redação*
+Uma analista abre a mesma lista três vezes ao dia. Na primeira, separa os editais que exigem ação. Na segunda, tenta lembrar quais já conferiu. Na terceira, procura um edital encerrado para explicar uma decisão da semana passada. Ao pedir ajuda, resume tudo em uma frase.
 
-“Tire os vencidos da minha lista” pode significar excluir registros, ocultar linhas ou oferecer uma consulta. A escolha antecede a implementação.
+> Tire os vencidos da minha lista.
 
-## 4. Descoberta e linguagem de domínio
+Antes de continuar, escreva a primeira alteração que você delegaria a um agente. Anote o que espera encontrar na tela na manhã seguinte e como a analista recuperaria um encerrado. Se a segunda resposta lhe parece óbvia, compare-a com a de outra pessoa.
 
-Distinguir perguntas respondidas pelo repositório de decisões que pertencem à pessoa que usa o produto. Investigar quando o histórico foi consultado pela última vez. Testar um esboço de interface com a analista e registrar uma hipótese de valor, como reduzir conferências manuais sem perder oportunidades.
+Neste capítulo vamos transformar esse pedido em uma decisão de produto. A história, as falas e o cadastro são sintéticos. O exercício permite errar uma entrevista sem afetar ninguém. Uma equipe real ainda precisaria observar o trabalho.
 
-## 5. Contratos por exemplos
+## Reconstruir o episódio antes de escolher a solução
 
-Escrever entradas e resultados observáveis, uma exclusão e uma condição de dúvida. Para prazo sem hora, perguntar qual calendário governa a decisão. Para data ausente, comparar omitir, classificar ou sinalizar. Guardar a decisão junto ao contrato e reservar combinações inéditas para verificação.
+Excluir registros resolve literalmente o pedido. Ocultar vencidos na consulta inicial também. Uma lista pessoal de itens já conferidos resolveria outro problema, o de repetir uma leitura. As três soluções têm custos e efeitos diferentes. Uma especificação muito detalhada da primeira opção pode acelerar uma decisão ruim.
 
-## 6. Fatias e dependências
+A orientação do [GOV.UK sobre entrevistas em profundidade](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews) ajuda a formular perguntas sobre episódios concretos. Comece pela última ocorrência. “Você gostaria de um botão de arquivo?” já oferece uma solução. “Qual foi a última vez que precisou de um edital encerrado?” permite descobrir se a consulta posterior importa.
 
-Comparar a entrega de banco, serviço e tela em separado com uma consulta mínima que atravesse as três camadas. Desenhar dependências e identificar o que pode começar sem uma decisão pendente. Uma mudança de cor reversível e uma regra de exclusão merecem graus diferentes de formalização.
+A entrevista abaixo mostra como uma resposta altera a decisão seguinte.
 
-## Evidência de aprendizagem
+| Pergunta | Resposta simulada | Consequência |
+|---|---|---|
+| O que tomou tempo ontem? | Voltei a conferir oportunidades encerradas. | Testar uma visão inicial menor. Ainda não sabemos se isso basta. |
+| Quando você voltou a um encerrado? | Na sexta precisei explicar por que perdemos o prazo. | Preservar acesso pela lista completa. Excluir o registro causaria perda. |
+| Qual item você procura mesmo sem prazo publicado? | Os que exigem uma ligação para confirmar a data. | Ausência de data vira pendência visível. |
+| E se o órgão cancelar um desses? | A ligação deixa de fazer sentido. Preciso manter o registro. | Cancelamento precede a regra de data. |
+| Qual relógio vale? | Nesta carteira usamos o dia inteiro de São Paulo. Um parceiro vai passar a enviar horas próprias. | Restringir a entrega ao calendário confirmado. Abrir uma decisão separada para o parceiro. |
 
-L02. Outra pessoa deve prever a classificação de três registros novos e explicar o que ficou fora da primeira entrega. Se precisar inventar uma regra, revisar o pedido.
+Note o grau de confiança. A pessoa descreveu uma necessidade de recuperar um registro. Isso ainda deixa em aberto se precisa recuperar a **versão daquele dia**. Mostrar o cadastro de hoje pode bastar para localizar o edital e ser insuficiente para uma auditoria. Perguntar pelo documento que ela precisou produzir é mais útil que escolher um banco de dados nesta etapa.
 
-**Leituras.** [Matt e Leandro](leitura.qmd) e [Spec Kit](https://github.github.com/spec-kit/quickstart).
+## O que o agente pode descobrir sozinho?
 
-[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)
+Dê ao executor uma tarefa de leitura delimitada. Peça que localize a entrada, siga uma consulta e identifique quem depende do resultado. No pacote desta edição, `agenda/web.py` expõe a tela e o arquivo. `agenda/dominio.py` descreve a classificação. O código informa o comportamento da versão examinada. Uma condição antiga pode ser exatamente o defeito relatado.
+
+Separe as origens no registro da investigação.
+
+| Afirmação | Origem | O que ainda precisa ser confirmado |
+|---|---|---|
+| O cadastro aceita prazo ausente. | Estrutura e amostra do projeto. | O que a ausência significa na rotina? |
+| A analista liga quando falta data. | Fala do roteiro. | Acontece com frequência suficiente para justificar uma indicação própria? |
+| Uma visão inicial menor reduz retrabalho. | Hipótese de produto. | Tempo e erros em rodadas comparáveis. |
+| Um parceiro usará hora própria. | Exceção anunciada. | Fonte, fuso e transição das regras. |
+
+Essa separação evita um erro frequente na delegação. Ao resumir uma conversa, o modelo pode transformar uma hipótese em requisito. Peça a fonte e o responsável pela decisão. Se duas fontes conflitarem e a escolha mudar quem desaparece da tela, interrompa essa escolha. A reprodução do comportamento anterior ainda pode avançar.
+
+## Dê nomes às diferenças importantes
+
+**No prazo** significa apenas que a data civil conhecida ainda não terminou. **Acompanhar** inclui também registros ativos sem data. **Vencido** exige uma data passada e ausência de cancelamento. **Cancelado** informa uma decisão independente do relógio. **Todos** conserva a ordem do cadastro disponível.
+
+Experimente chamar a tela de “Abertos”. Uma pessoa pode interpretar a palavra como garantia de inscrição ou elegibilidade. O sistema não tem os dados necessários. “Acompanhar” descreve uma ação possível mesmo quando falta informação. Essa escolha de linguagem afeta o teste de interface e a conversa de suporte.
+
+## Teste um desenho barato
+
+Faça dois esboços. No primeiro, a tela começa em Todos e oferece uma caixa para esconder vencidos. No segundo, começa em Acompanhar e oferece Vencidos e Todos. Em cada um, peça três tarefas a alguém que não participou do desenho.
+
+1. Localize o item que precisa de uma ligação.
+2. Recupere um cancelado sem mudar seu estado.
+3. Explique quais linhas um colega receberia ao baixar o arquivo.
+
+Observe a primeira ação, o pedido de ajuda e a interpretação do rótulo. Alterne a ordem dos esboços entre participantes. Se a pessoa encontrar o cancelado, mas acreditar que o reativou, há uma falha de compreensão. A contagem de cliques sozinha perderia esse sinal.
+
+## Faça a entrevista simulada
+
+Baixe [o pacote de prática](pratica.zip), extraia e entre na pasta que contém `agenda/`. Use Python 3.11+ com base IANA. Para fazer o L02 sem conhecer as respostas, entregue a introdução de `labs/descoberta/README.md` a outra pessoa e reserve os comentários.
+
+```sh
+python3 labs/descoberta/oficina.py --perguntar historico
+python3 labs/descoberta/oficina.py --perguntar ausencia
+python3 labs/descoberta/oficina.py --avaliar labs/descoberta/starter.json
+```
+
+O último comando termina em 1. Só uma das oito previsões iniciais coincide com o roteiro. Preencha uma cópia de `ficha.md` e outra do JSON. Para conferir o mecanismo, avalie `labs/descoberta/solution.json`. O resultado de 8/8 significa concordância com as escolhas deste caso. Uma entrevista decorada também obteria a mesma pontuação.
+
+## Como saber se a intervenção valeu?
+
+Defina uma rodada como classificar uma carteira até identificar as próximas ações e recuperar um encerrado solicitado. Conte o tempo de preparação, conferência e correção. Compare carteiras de dificuldade semelhante, alternando o desenho inicial. Registre rodadas abandonadas, itens ativos omitidos e ligações esquecidas. Uma média menor entre quem conseguiu terminar pode esconder piora de cobertura.
+
+Combine previamente com produto o ganho mínimo que justificaria manter a visão e quais omissões exigem interromper o ensaio. Aqui tratamos omitir uma oportunidade ativa como falha crítica. Esse limite é uma decisão didática e precisa de validação em outro domínio.
+
+<details>
+<summary>Exercício comentado · A sexta-feira muda o produto?</summary>
+
+A analista esclarece que precisa provar qual prazo aparecia na sexta, antes de uma retificação. Alterar o relógio da consulta resolve?
+
+O relógio muda a classificação de uma fotografia. Não recupera uma fotografia anterior. A resposta exige pelo menos a versão da fonte e o momento em que ficou disponível. Preserve a consulta simples para localização se ela ainda tiver valor. Separe a demanda de auditoria e explique o limite na interface. Um teste futuro deve distinguir duas revisões do mesmo identificador.
+
+</details>
+
+**Entrega do capítulo.** Uma ficha que outra pessoa consiga contestar, com episódio, decisão, alternativa descartada, incerteza, autoridade e medida. No [capítulo 5](contratos.qmd), vamos exigir que essa pessoa faça previsões sem consultar a conversa.

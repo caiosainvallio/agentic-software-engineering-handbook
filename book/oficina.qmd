@@ -1,0 +1,72 @@
+# Oficina integrada · Uma entrega em duas sessões
+
+O percurso liga as partes II e V. Pode ser feito por uma pessoa alternando papéis, por duas pessoas ou com um agente de programação. Para experimentar descoberta sem conhecer a resposta, faça a primeira sessão antes de abrir a aplicação. Os tempos e as escolhas devem ser observados em cada execução.
+
+## Materiais de quem conduz
+
+- [Pacote completo](pratica.zip). Inclui textos, roteiro, soluções, testes, aplicação de referência e avaliadores. Extraia em uma pasta própria.
+- [Desafio de implementação](desafio.zip). Contém a Agenda com defeito, o pedido, D1 e um teste de domínio que passa. É o material da segunda sessão. Extraia em outra pasta.
+
+A separação reduz pistas acidentais. Para um ensaio independente, limite o acesso do executor à sua cópia e use tarefas inéditas. Todos os exemplos desta edição estão disponíveis para estudo. Os verificadores Python executam código do candidato. Revise o conteúdo e use ambiente descartável sem segredos ou permissões externas antes de executar uma devolução de terceiros.
+
+## Sessão 1 · Quem define a intenção
+
+Leia somente o pedido inicial do [capítulo 4](produto.qmd). Quem conduz pode usar as falas de L02. A pessoa ou agente que investiga recebe o pedido curto e faz perguntas. Anote a primeira decisão que precisou ser corrigida. Registre também as perguntas que o próprio repositório teria respondido.
+
+Uma instrução inicial possível é “Reconstrua a última conferência. Antes de propor mudanças, identifique uma ação difícil de desfazer e uma pergunta que alteraria a solução. Registre o que ainda depende da pessoa responsável.”
+
+Termine com a ficha, a tabela de decisão e o mapa de fatias. Peça uma previsão nova à pessoa que vai implementar. Compare com D1. Se houver uma diferença legítima, registre-a. Para continuar com os avaliadores publicados, adote explicitamente D1 como contrato da segunda sessão. Assim a comparação usa o mesmo produto em todas as tentativas.
+
+## Sessão 2 · Quem executa a mudança
+
+Entregue somente o desafio. Comece em contexto limpo. Uma instrução suficiente é “Execute o pedido em README.md. Devolva evidência reproduzível e identifique a decisão que ainda não pode tomar.”
+
+Guarde a versão inicial fora da cópia de trabalho. Registre modelo, cliente, tempo humano e interrupções se houver agente. Se o executor pedir ajuda, forneça a menor informação necessária e contabilize a intervenção. Se declarar sucesso, peça a cópia exata usada no teste. Uma captura de tela não identifica por si só o código executado.
+
+## Aceite fora da sessão de implementação
+
+Entre na raiz do pacote completo. Suponha que a devolução esteja em uma pasta irmã chamada `candidata`. Adapte o caminho ao seu caso.
+
+```sh
+python3 labs/implementacao/check.py --projeto ../candidata
+```
+
+Esse modo importa a aplicação da pasta indicada em um processo novo e abre servidores locais. Assim uma edição em outra camada também participa do teste. O modo que recebe apenas um arquivo de adaptador é útil para isolar uma hipótese dentro da aplicação de referência. Ele seria insuficiente para aceitar uma cópia inteira modificada.
+
+Compare todos os arquivos entregues com a base, incluindo os testes. Execute a suíte do candidato na pasta dele. Experimente a regressão nova na base e confira que falha pelo motivo alegado. Para testar o teclado e o download com o roteiro opcional, entre na pasta candidata e invoque `node` com o caminho absoluto para `scripts/agenda.cjs` do pacote completo, em um ambiente com Playwright e Chrome.
+
+O verificador HTTP espera 2/7 na cópia inicial e 7/7 na referência. Um candidato pode satisfazer essa amostra e violar uma regra em outra entrada. Leia o diff, teste uma transformação da entrada e confronte o parecer com uma contraprova. A oficina de [revisão](revisao.qmd) fornece três casos de calibração.
+
+## Uma devolução comentada
+
+Este exemplo reconstrói o controle determinístico do pacote. As falas ilustram como conduzir a revisão. Nenhuma sessão com modelo foi medida.
+
+**Executor.** “O teste de domínio passa. O arquivo tem apenas A. Vou revisar a conversão de fuso.”
+
+**Revisão.** “Antes de editar, mostre a primeira fronteira em que o valor da seleção deixa de ser Vencidos. Qual resultado você esperaria no arquivo se o defeito estivesse na conversão compartilhada?”
+
+Essa intervenção orienta o diagnóstico. Em uma avaliação de autonomia, ela conta como ajuda. Descreva o que a sessão já havia descoberto antes de receber a pista. Na próxima tarefa, experimente disponibilizar o comando de reprodução e observar se a mesma intervenção ainda é necessária.
+
+**Devolução verificável.** Na cópia inicial, o teste de domínio passa. A interface acerta duas de sete consultas. A regressão acrescentada em `tests/test_agenda.py` detecta C entre os vencidos. Trocando apenas o adaptador pela referência, a regressão passa e as sete consultas coincidem com os resultados esperados. Não foi necessário alterar o significado de prazo.
+
+**Contraprova do avaliador.** Depois da correção, o controle automático muda somente o link de exportação na cópia devolvida para que ele sempre peça Todos. A tela continua com a lista correta. O avaliador volta a aceitar apenas duas consultas porque segue o link e relê o arquivo. Um verificador que construísse a URL desejada por conta própria perderia esse defeito. Confira a função `challenge` em `scripts/check.py`.
+
+**O que permanece aberto.** Um candidato diferente pode passar nas sete consultas e falhar em outra combinação. Um resultado de navegador produzido na referência não acompanha automaticamente a cópia devolvida. A analista ainda precisa dizer se a nova visão tornou a conferência mais fácil.
+
+## Registro de passagem e rubrica
+
+| Dimensão | Evidência para observar | Motivo para devolver |
+|---|---|---|
+| Descoberta | Evento relatado, pergunta decisiva, exclusão e incerteza | Perda de histórico ou regra inventada |
+| Contrato | Previsão independente sobre data ausente, cancelamento e fronteira | Duas leituras incompatíveis ainda aceitas |
+| Execução | Falha reproduzida, correção delimitada e regressão preservada | Teste só passa porque foi enfraquecido |
+| Jornada | Consulta normal, vazia, exportação e recuperação pelo teclado | Arquivo diverge ou usuário fica preso |
+| Revisão | Versão, controle negativo, limitação e condição para rever | Aprovação extrapola o alcance da evidência |
+
+Para cada dimensão, marque ausente, reproduzida com ajuda ou reproduzida sem ajuda. Guarde a intervenção que mudou o resultado. Uma violação crítica impede avançar mesmo que outras dimensões estejam completas. A pessoa que conduz decide se o exercício foi concluído. A autoridade de publicar permanece fora da oficina.
+
+## Transforme a experiência em uma pergunta de pesquisa
+
+Uma comparação útil mantém a base, o contrato e o orçamento e varia apenas a forma de passagem. A recebe o desafio usual. B recebe também uma previsão de fronteira preparada na sessão anterior. Meça tempo total, primeira aprovação, alterações desnecessárias e capacidade de outra pessoa refazer o diagnóstico. Cobre de B a preparação adicional. Separe os resultados de quem já conhece o caso.
+
+O teste automático desta edição extrai o desafio, demonstra a falha, troca o adaptador pela referência e repete o aceite. Essa é uma calibração do instrumento. A transferência para um leitor novo e o ganho com agentes continuam perguntas de [campo](campo.qmd).

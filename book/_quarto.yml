@@ -1,11 +1,11 @@
 project:
   type: book
   output-dir: _book
-  resources: [pratica.zip]
+  resources: [pratica.zip, desafio.zip]
 lang: pt-BR
 book:
   title: "Engenharia de software com agentes"
-  subtitle: "Agentic Software Engineering Handbook · Projeto editorial 0.1"
+  subtitle: "Agentic Software Engineering Handbook · Edição 0.2"
   search: true
   page-navigation: true
   sidebar:
@@ -14,12 +14,16 @@ book:
   chapters:
     - index.qmd
     - temas.qmd
+    - part: "II. Produto e especificação"
+      chapters: [produto.qmd, contratos.qmd, fatias.qmd]
+    - part: "V. Implementação e verificação"
+      chapters: [verificacao.qmd, piloto.qmd, revisao.qmd]
+    - part: "Prática e avaliação"
+      chapters: [oficina.qmd, laboratorios.qmd, habilidades.qmd, campo.qmd]
     - part: "Pesquisa e modelos de trabalho"
       chapters: [pesquisa.qmd, fabricas.qmd]
-    - part: "Proposta das oito partes"
-      chapters: [trabalho.qmd, produto.qmd, arquitetura.qmd, ambiente.qmd, verificacao.qmd, coordenacao.qmd, operacao.qmd, adocao.qmd]
-    - part: "Capítulo piloto e prática"
-      chapters: [piloto.qmd, laboratorios.qmd, habilidades.qmd, campo.qmd]
+    - part: "Demais partes em planejamento"
+      chapters: [trabalho.qmd, arquitetura.qmd, ambiente.qmd, coordenacao.qmd, operacao.qmd, adocao.qmd]
   appendices: [leitura.qmd, referencias.qmd]
 format:
   html:

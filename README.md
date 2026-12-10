@@ -1,37 +1,33 @@
 # Agentic Software Engineering Handbook
 
-**Engenharia de software com agentes · Edição de projeto 0.1 · 10 de dezembro de 2026**
+**Engenharia de software com agentes · Edição 0.2 · 10 de dezembro de 2026**
 
-Como transformar uma demanda em uma mudança que outra pessoa consegue verificar, integrar, operar e modificar depois? Este livro em português brasileiro estuda o processo de desenvolver software com agentes. O produto pode ser inteiramente determinístico.
+Uma analista quer tirar os editais vencidos da lista. Como transformar a frase em uma tarefa delegável? Como verificar que a mudança resolveu o problema e preservou o acesso aos registros? As partes II e V acompanham a mesma entrega desde a primeira pergunta até a revisão do código.
 
-**[Baixar o livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.1.0/handbook-html.zip)** · [Guia de leitura](book/index.qmd) · [Plano editorial](ESTRUTURA.md) · [Verificações](VERIFICACAO.md)
+**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.2.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.2.0/pratica.zip) · [Desafio sem solução](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.2.0/desafio.zip) · [Verificações](VERIFICACAO.md)
 
-A edição inicial contém a pesquisa comentada, a proposta de **8 partes e 24 capítulos**, um capítulo piloto, **12 laboratórios propostos, dos quais 3 executáveis**, e o desenho de **2 futuras skills**. As sinopses orientam a redação dos próximos capítulos. As skills ainda não estão instaláveis.
+## Capítulos desenvolvidos
 
-| Para começar | Onde ir |
+| Parte II · Produto e especificação | Parte V · Implementação e verificação |
 |---|---|
-| Entender a mudança no trabalho do engenheiro | [Capítulo piloto](book/piloto.qmd) e [evidência empírica](book/pesquisa.qmd) |
-| Estudar os modelos de fábrica | [Comparação das abordagens](book/fabricas.qmd) e [cinco repositórios](book/leitura.qmd) |
-| Praticar sem credenciais | [Guia dos laboratórios](labs/README.md) e [primeiro caso](laboratorio/README.md) |
-| Planejar o uso no trabalho | [Propostas de skills](skills/README.md) e [ensaio de campo](book/campo.qmd) |
-| Auditar as escolhas editoriais | [Fontes e limites](book/referencias.qmd) e [critérios de evolução](ESTRUTURA.md) |
+| [4. Descoberta e linguagem de domínio](book/produto.qmd) | [13. Implementação incremental](book/verificacao.qmd) |
+| [5. Especificação por exemplos](book/contratos.qmd) | [14. Quem verifica a entrega?](book/piloto.qmd) |
+| [6. Fatias, dependências e delegação](book/fatias.qmd) | [15. Revisão, diagnóstico e decisão de entrega](book/revisao.qmd) |
 
-## Relação com os outros projetos
+A [oficina integrada](book/oficina.qmd) inclui uma entrevista simulada, um contrato, uma aplicação local, uma correção pela interface e três propostas de código para revisar. O [programa editorial](ESTRUTURA.md) prevê oito partes e 24 capítulos. Seis capítulos estão redigidos e os outros 18 têm sinopses. Dos [12 laboratórios](labs/README.md), seis são executáveis. As [duas skills](skills/README.md) permanecem propostas.
 
-O `vallio-work-agents` fornece o ambiente de trabalho e a separação de contextos. O [Agent Engineering Handbook](https://github.com/caiosainvallio/agent-engineering-handbook) ensina a construir e avaliar agentes como produto. Aqui estudamos a equipe que entrega a mudança. Quando o produto também contém agentes, as duas avaliações se encontram.
+## Experimentar a Agenda
 
-Seguimos a organização do primeiro livro em Quarto, com navegação temática, exercícios locais, contraprovas, material para download e registro de verificação. Esta é uma síntese independente, sem vínculo editorial com os cursos, empresas ou autores estudados.
+Extraia o pacote completo ou use o repositório. Na raiz, com Python 3.11+, base IANA e acesso a portas de loopback, execute `python3 -m agenda`. Abra [a consulta local](http://127.0.0.1:8765/). Para encerrar o processo, use Ctrl+C. Veja a [aplicação](agenda/README.md) e o [contrato](agenda/CONTRATO.md). Para uma tentativa sem gabarito, entregue apenas o desafio a quem vai implementar. Os verificadores executam código local de confiança.
 
 ## Ler e reproduzir
 
-No pacote HTML, extraia o arquivo inteiro e abra `index.html`. Para busca e navegação completas, sirva a pasta extraída com `python3 -m http.server 8000 --bind 127.0.0.1` e abra [localhost](http://127.0.0.1:8000/).
+Extraia o ZIP do livro inteiro e abra `index.html`. Para usar a busca, sirva a pasta extraída com `python3 -m http.server 8000 --bind 127.0.0.1` e abra [localhost](http://127.0.0.1:8000/).
 
-No repositório, use Python 3.11+, base de fusos IANA e Make. A renderização requer também Quarto CLI (testado com 1.6.40).
+Com Make, `make check` monta e testa os pacotes de prática. `make build` também renderiza com Quarto CLI (testado com 1.6.40), confere o HTML e gera `dist/handbook-html.zip`. `make preview` compila e abre um servidor local na porta 8000. Os ensaios opcionais de navegador estão no [registro](VERIFICACAO.md). A integração contínua compila o livro no GitHub. Não há publicação pública automática.
 
-```sh
-make check
-make build
-make preview
-```
+## Pesquisa e relação com os outros projetos
 
-O HTML fica em `book/_book/`. A integração contínua compila e empacota o livro. O site público permanece desativado. O material usa dados sintéticos. Consulte o [caderno inicial](caderno-inicial.md) para a exploração que antecedeu a proposta e o [programa original](programa.md) para a trilha curta de seis encontros.
+O `vallio-work-agents` fornece o ambiente de trabalho e a separação de contextos. O [Agent Engineering Handbook](https://github.com/caiosainvallio/agent-engineering-handbook) trata dos agentes como produto. Aqui estudamos a equipe que entrega a mudança. A síntese é independente, sem vínculo editorial com as instituições estudadas.
+
+Consulte a [pesquisa](book/pesquisa.qmd), os [modelos de fábrica](book/fabricas.qmd), a [leitura dos cinco repositórios](book/leitura.qmd), as [referências](book/referencias.qmd) e o [caderno inicial](caderno-inicial.md).

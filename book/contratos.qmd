@@ -1,0 +1,106 @@
+# 5. Especificação por exemplos
+
+Um edital está ativo e não tem data. Se a consulta de vencidos não o devolve, ele está aberto? Quem implementa um filtro pode tratar essa pergunta como uma negação booleana. Quem acompanha a carteira sabe que falta uma ligação. A diferença determina quem aparece na tela amanhã.
+
+Vamos escrever um contrato que duas pessoas consigam aplicar de forma independente. No projeto, a versão analisada chama-se D1 e fica em `agenda/CONTRATO.md`. Os exemplos a seguir explicam como chegamos a ela.
+
+## Separar história, regra, exemplo e dúvida
+
+O [Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) organiza uma conversa em torno dessas quatro peças. Na prática de [Three Amigos](https://agilealliance.org/glossary/three-amigos/), produto, desenvolvimento e teste trazem perspectivas diferentes. Uma pessoa pode percorrê-las em momentos separados. Três agentes lendo o mesmo resumo também podem compartilhar o mesmo erro.
+
+**História.** A analista quer começar a conferência pelos itens que ainda exigem atenção e recuperar o restante sob demanda.
+
+**Regra.** Um ativo sem data permanece visível para conferência. **Exemplo.** S não tem prazo e exige ligação. **Contraexemplo.** Se S for cancelado, deixa de exigir ligação mesmo continuando sem data. **Dúvida.** Se a fonte marcar suspensão temporária, isso equivale a cancelamento? D1 não admite esse estado. A ingestão precisaria reconhecer a diferença antes de aplicar a regra.
+
+Uma dúvida sem resposta pode restringir o escopo de forma honesta. Guardá-la em um comentário perdido e continuar classificando novos estados como cancelados cria uma decisão silenciosa.
+
+## Construir uma tabela de decisão
+
+Defina primeiro o universo. Cada item tem identificador único, cancelamento booleano e data civil válida ou ausência explícita. A ordem é observável. O instante da consulta inclui fuso. Uma string inválida recebida de outra integração não é automaticamente uma ausência de data. A Agenda usa uma amostra controlada e não implementa essa ingestão.
+
+| Cancelado | Prazo em relação ao dia local | Situação | Acompanhar | Vencidos | Todos |
+|---|---|---|---|---|---|
+| Sim | Qualquer, inclusive ausente | Cancelado | Não | Não | Sim |
+| Não | Ausente | Conferir prazo | Sim | Não | Sim |
+| Não | Anterior | Vencido | Não | Sim | Sim |
+| Não | Igual | No prazo | Sim | Não | Sim |
+| Não | Posterior | No prazo | Sim | Não | Sim |
+
+A primeira linha domina a segunda. Inverter a ordem dos testes no código pode recolocar um cancelado sem prazo na fila de ligações. Esse caso merece uma regressão mesmo que o cadastro de demonstração contenha apenas um cancelado com data.
+
+Sejam *A* os identificadores em Acompanhar, *V* os vencidos, *C* os cancelados e *T* o cadastro. Para o mesmo instante e a mesma fotografia, *A*, *V* e *C* são disjuntos e sua união é *T*. Essa propriedade detecta perda e duplicação entre grupos. Há duas limitações. Conjuntos ignoram a ordem e uma troca indevida de grupo pode preservar a partição. Precisamos testar também a sequência e a classificação de exemplos conhecidos.
+
+## Mude uma entrada por vez
+
+O simulador usa as cinco linhas da Agenda. Antes de mexer no relógio, preveja qual identificador troca de grupo. Depois cancele S. Compare a diferença entre uma decisão administrativa e a mera passagem do tempo. O simulador é um desenho didático restrito aos dois instantes indicados. O código Python faz a conversão de fuso completa.
+
+<div class="sim" id="decisao">
+<label><input type="checkbox" id="virada"> Avançar um segundo até a meia-noite local</label>
+<label><input type="checkbox" id="cancelar"> Cancelar S, que continua sem data</label>
+<p id="instante"></p>
+<table><caption>Resultado previsto para cada visão</caption><thead><tr><th>Visão</th><th>Identificadores na ordem original</th></tr></thead>
+<tbody><tr><th>Acompanhar</th><td id="ativos"></td></tr><tr><th>Vencidos</th><td id="encerrados"></td></tr><tr><th>Todos</th><td>Z, A, S, C, F</td></tr></tbody></table>
+<p id="motivo" aria-live="polite"></p>
+</div>
+<script>
+(() => {
+ const el = id => document.getElementById(id)
+ function calcular(){
+   const v = el('virada').checked, c = el('cancelar').checked
+   el('instante').textContent = v ? '13/05/2026, 00h00 em São Paulo' : '12/05/2026, 23h59min59s em São Paulo'
+   el('ativos').textContent = [v ? '' : 'Z',c ? '' : 'S','F'].filter(Boolean).join(', ')
+   el('encerrados').textContent = v ? 'Z, A' : 'A'
+   el('motivo').textContent = (v ? 'Z venceu. ' : 'Z ainda está no prazo. ') + (c ? 'S aparece só em Todos.' : 'S exige conferência.')
+ }
+ el('decisao').addEventListener('change',calcular)
+ calcular()
+})()
+</script>
+
+Acompanhar não promete elegibilidade. Todos apresenta o cadastro atual. Na aplicação, o cancelamento de S existe como caso de teste. O controle acima altera apenas a simulação.
+
+## Escreva exemplos que separem implementações
+
+Duas soluções podem concordar em uma tarde inteira e discordar durante minutos importantes. Em vez de pedir ao agente “mais dez testes”, pergunte qual implementação errada sobreviveria aos exemplos atuais.
+
+| Hipótese incorreta | Menor caso útil | Observação que decide |
+|---|---|---|
+| Prazo igual a hoje já venceu | Um ativo com prazo hoje | Continua em Acompanhar |
+| Basta ler o calendário UTC | Um segundo antes da meia-noite local em maio | Z ainda está visível |
+| São Paulo sempre usa UTC−03 | Janeiro de 2018 durante horário de verão | O dia local já mudou às 02h30 UTC do exemplo |
+| É permitido ordenar por ID | Z antes de A, ambos vencidos | A saída é Z, A |
+| Exportar sempre Todos é suficiente | Baixar Vencidos antes da virada | Arquivo contém apenas A |
+
+A tabela se traduz em uma especificação executável quando cada linha ganha entrada controlada, ação e comparação. Evite exigir uma estrutura interna quando duas soluções realizam o mesmo comportamento. Fixe o nome da função quando houver consumidores que dependam dele. Deixe livre a escolha entre um laço e uma compreensão de lista.
+
+## Negociar o contrato com o executor
+
+Um pedido de implementação adequado para D1 poderia ser o seguinte.
+
+> Preserve a função pública e a ordem da entrada. Aplique R1 a R6 do contrato. Comece reproduzindo uma violação pela interface mais próxima. Mostre o caso que falha antes da correção, o resultado depois e o que continua sem evidência. Se a fonte passar a trazer hora própria, registre a dúvida antes de estender a regra.
+
+O executor recebe as regras, exemplos representativos e autoridade delimitada. A pessoa responsável pelo aceite pode reservar outras combinações. Ocultar a exigência de ordem e depois reprovar quem ordenou seria avaliar adivinhação. Os exemplos publicados neste livro são materiais de ensino. Para um ensaio novo, prepare outros casos.
+
+## Rastrear sem duplicar a especificação
+
+D1 é a origem da decisão. Use seus identificadores para ligar cada obrigação à observação apropriada. Uma mudança na regra implica localizar quais exemplos deixam de ser válidos.
+
+| Regra | Onde observar | O que escapa |
+|---|---|---|
+| R1 e R2 | Partição, cancelado sem data e retorno a Todos | Persistência real e versões anteriores |
+| R3 e R4 | Fronteira, fuso histórico, mesma hora em dois fusos, ordem e preservação | Outras carteiras com calendário próprio |
+| R5 | Consulta HTTP, estado vazio, seleção e teclado no navegador | Experiência com leitor de tela e tarefas reais |
+| R6 | Reabrir o CSV pelo link da tela e comparar campos | Planilhas externas e arquivos com entradas não controladas |
+
+Execute `python3 -m unittest discover -s tests -v` na raiz do [pacote](pratica.zip). Localize a prova de que um cancelado sem data não entra em Acompanhar. Depois observe o teste de partição e imagine uma implementação que troque todos os ativos de grupo. Ela passa na partição isolada. Essa contraprova explica a coexistência de exemplos e propriedades.
+
+<details>
+<summary>Exercício comentado · O que acontece entre a consulta e a exportação?</summary>
+
+A tela foi aberta antes da meia-noite e o arquivo baixado depois. A regra “exportar esta visão” basta para escolher o resultado?
+
+Há duas leituras defensáveis. A pessoa pode esperar uma fotografia das linhas vistas ou a consulta mais recente com o mesmo filtro. Na Agenda, o relógio e os dados ficam fixos por processo. As duas leituras coincidem. Para operar com dados variáveis, esclarecer a expectativa. Uma fotografia exige identificar a versão e revalidar a autorização de leitura. Uma consulta atual pede horário visível e aviso de eventual mudança. Escrever um teste que atravesse a virada antes de escolher o mecanismo de armazenamento.
+
+</details>
+
+**Entrega do capítulo.** Uma tabela de decisão revisada, duas implementações erradas que seus exemplos distinguem e uma dúvida que permanece fora do escopo. No [capítulo 6](fatias.qmd), vamos distribuir esse contrato em entregas que possam ser revistas isoladamente.

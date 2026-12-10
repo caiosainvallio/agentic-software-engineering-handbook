@@ -1,0 +1,92 @@
+# 6. Fatias, dependências e delegação
+
+A equipe consegue construir a função, a tela e o exportador em paralelo. Isso significa que deveria fazê-lo? Depende do que ainda está incerto. Se a analista rejeitar a distinção entre Acompanhar e Vencidos, três implementações simultâneas podem multiplicar uma escolha errada.
+
+Neste capítulo vamos organizar uma entrega de modo que a primeira revisão já consiga revelar uma decisão ruim. A unidade de planejamento será uma mudança que alguém consegue experimentar.
+
+## Ler a jornada na horizontal
+
+O [mapeamento de histórias de Jeff Patton](https://jpattonassociates.com/the-new-backlog/) ajuda a preservar a sequência de atividades enquanto recortamos versões menores. Para a Agenda, a pessoa abre a lista, decide o que merece atenção, recupera uma exceção e compartilha o resultado. O mapa abaixo coloca as atividades nas colunas. Leia cada linha como algo que se pode demonstrar.
+
+| Versão | Abrir | Decidir | Recuperar | Compartilhar |
+|---|---|---|---|---|
+| Esboço | Cinco cartões | Separar à mão | Reunir os cartões | Explicar a lista a outra pessoa |
+| Primeira fatia | Dados fixos na tela | Acompanhar e indicação de prazo ausente | Voltar a Todos | Ainda fora desta entrega |
+| Segunda fatia | Mesmo cadastro | Consultar Vencidos e estado vazio | Trocar de visão pelo teclado | Ainda fora desta entrega |
+| Terceira fatia | Mesma seleção | Conferir a contagem | Preservar a seleção no link | Baixar CSV e comparar linhas |
+
+Separar “fazer o banco”, “fazer a API” e “fazer a tela” pode ser útil para distribuir especialidades. Se cada tarefa só for verificada na sua camada, a primeira observação da jornada chega tarde. A primeira fatia da tabela aceita dados fixos justamente para testar linguagem e recuperação sem esperar uma integração externa.
+
+## Definir a fronteira de uma tarefa
+
+Use [INVEST](https://agilealliance.org/glossary/invest/) como perguntas. Uma entrega é pequena o bastante para revisar? É possível negociá-la? Alguém consegue demonstrar seu valor? Existe uma dependência que impede testá-la sozinha? Quando houver uma escolha técnica desconhecida, faça uma investigação curta com pergunta e condição de parada.
+
+Uma boa tarefa para o agente contém a evidência de partida, a fronteira de alteração e a condição de devolução. Veja a segunda fatia como exemplo preenchido.
+
+> **Pedido.** A analista precisa localizar encerrados sem perder acesso ao cadastro completo. Na cópia do L05, escolher Vencidos mantém todas as linhas na tela. O arquivo já devolve a seleção correta.
+>
+> **Limite.** Corrija a ligação entre a escolha da tela e a consulta. Preserve a função legada, o arquivo e R1 a R6. Pode editar a cópia e os testes locais. A publicação está fora da tarefa.
+>
+> **Demonstração.** No relógio inicial, selecionar Vencidos deve mostrar apenas A. Num dia sem vencidos, mostrar o estado vazio e permitir retorno a Todos. Reabrir o arquivo a partir do link exibido e comparar com a tela.
+>
+> **Parada.** Se for necessário mudar o significado de um estado ou o formato consumido pelo colega, traga o menor exemplo que motiva a mudança e suspenda essa decisão.
+
+Esse pedido corresponde a uma correção em uma versão que já possui a terceira fatia. Ao criar a funcionalidade do zero, remover a obrigação de preservar um arquivo ainda inexistente. A base de partida altera o que é uma tarefa válida.
+
+## Dependências que o Git não vê
+
+Considere quatro trabalhos hipotéticos. As durações servem para raciocinar sobre planejamento. Não foram medidas com agentes.
+
+| Trabalho | Duração | Depende de | Saída |
+|---|---:|---|---|
+| A · Fixar significado e exemplos | 20 min | Nenhum | D1 revisado |
+| B · Conectar a consulta à tela | 35 min | A | Jornada navegável |
+| C · Projetar e testar o CSV | 25 min | A | Arquivo com unidade, ordem e campos acordados |
+| D · Conferir a composição | 15 min | B e C | Evidência sobre a versão combinada |
+
+Em sequência, são 95 minutos. Com duas sessões prontas depois de A, o limite ideal é 20 + máximo entre 35 e 25 + 15, ou 70 minutos. O trabalho total continua em 95 minutos antes da coordenação. Se preparar a segunda cópia e resolver divergências acrescentar 30 minutos ao caminho mais longo, a entrega termina em 100 minutos. A aparente independência custou mais que a economia.
+
+Uma dependência pode ser semântica. A tela e o arquivo precisam concordar sobre a ordem e o instante da consulta, mesmo quando editam arquivos distintos. Declare uma única fonte de classificação e uma verificação sobre a composição. O [L06](laboratorios.qmd) reproduz outro exemplo com unidades monetárias.
+
+## Quanto contexto entregar?
+
+Uma sessão nova precisa da revisão de partida, da decisão vigente, da reprodução mais curta e do limite de autoridade. A transcrição inteira pode conter alternativas descartadas que parecem requisitos atuais. Na Agenda, a ficha de produto explica por que preservar Todos. A função de domínio explica como o sistema faz isso. O teste pela interface explica o que ainda falha.
+
+Para praticar uma passagem, registre o estado antes de corrigir L05.
+
+```text
+Base          versão do pacote e cópia de starter.py
+Decisão       D1, R5 e R6, sem mudança de calendário
+Observação    Vencidos exibe cinco linhas e o CSV contém uma
+Comando       python3 labs/implementacao/check.py labs/implementacao/starter.py
+Próximo passo seguir a seleção desde a URL até a chamada do domínio
+Limite        somente cópia local e dados fictícios
+```
+
+Peça a outra sessão que reproduza antes de editar. Se houver divergência, conferir versão e relógio. Em trabalho real, substituir a descrição da base pelo identificador da revisão e registrar alterações locais. A pessoa que retoma precisa saber também se algum efeito externo já aconteceu.
+
+## Escolher entre decisão, teste e instrução
+
+Um erro observado na integração pode pedir respostas diferentes.
+
+- Se duas interpretações de “vencido” ainda forem legítimas, a pessoa de produto precisa decidir. Guardar um exemplo aprovado em D1.
+- Se o contrato já for inequívoco e a tela ignorar o filtro, escrever uma regressão na fronteira da tela.
+- Se cada sessão gastar tempo descobrindo como abrir o exemplo, tornar o comando fácil de localizar.
+- Se uma sequência de investigação continuar aparecendo em vários produtos, experimentar a [skill de desenho da mudança](habilidades.qmd) contra uma instrução curta.
+
+Essa escolha evita que todo aprendizado vire mais texto permanente para o agente ler.
+
+## Revisar a primeira fatia com alguém
+
+Peça a uma pessoa que encontre S, explique por que ele exige ação e recupere C. Ela pode concluir a tarefa e ainda acreditar que “Todos” inclui itens apagados de versões anteriores. Peça que descreva o que esperaria encontrar após uma retificação. Registre a primeira interpretação divergente e ajuste o desenho antes de ampliar a autonomia.
+
+<details>
+<summary>Exercício comentado · Coordenação sob mudança de requisito</summary>
+
+Enquanto B e C avançam, produto pede que a exportação preserve a fotografia vista anteriormente. Quais tarefas continuam válidas?
+
+O desenho de rótulos e a conversão de datas podem continuar se forem independentes da versão consultada. O contrato entre tela e arquivo precisa ser reaberto. Registre a nova decisão, atribua a um responsável a identidade da fotografia e acrescente uma alteração entre leitura e download ao aceite combinado. Não basta reiniciar D sobre as mesmas entradas fixas. Se a data de entrega for rígida, negociar adiar a exportação e entregar apenas a consulta verificável.
+
+</details>
+
+**Entrega da parte II.** Ficha de descoberta, contrato por exemplos, mapa das fatias e uma passagem reproduzível. O [capítulo 13](verificacao.qmd) inicia a implementação. Para estudar antes o custo de mudar contratos existentes, leia a [proposta da parte III](arquitetura.qmd).

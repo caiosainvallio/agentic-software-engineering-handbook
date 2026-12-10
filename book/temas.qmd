@@ -1,6 +1,6 @@
 # Mapa temático
 
-Abra uma parte para escolher a decisão que precisa tomar. Os capítulos estão em planejamento, com uma [amostra integral](piloto.qmd). Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
+Abra uma parte para escolher a decisão que precisa tomar. As partes II e V estão desenvolvidas e se encontram na [oficina integrada](oficina.qmd). As outras seis partes apresentam sinopses. Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
 
 <details>
 <summary>I. Trabalho e delegação</summary>
@@ -22,9 +22,9 @@ L01 e L11. Explicar como uma entrega aparentemente rápida pode custar mais por 
 
 “Tire os vencidos da minha lista” pode significar excluir registros, ocultar linhas ou oferecer uma consulta. A escolha antecede a implementação.
 
-4. Descoberta e linguagem de domínio
-5. Contratos por exemplos
-6. Fatias e dependências
+4. [Descoberta e linguagem de domínio](produto.qmd)
+5. [Especificação por exemplos](contratos.qmd)
+6. [Fatias, dependências e delegação](fatias.qmd)
 
 L02. Outra pessoa deve prever a classificação de três registros novos e explicar o que ficou fora da primeira entrega. Se precisar inventar uma regra, revisar o pedido.
 
@@ -67,9 +67,9 @@ L04 e L08. Uma segunda sessão reproduz a falha sem instrução oral. Uma solici
 
 Quem constrói pode interpretar o requisito errado duas vezes, no código e no teste. O caminho desta parte vai da primeira reprodução ao parecer de revisão.
 
-13. Implementação incremental
-14. Aceite independente
-15. Revisão e diagnóstico
+13. [Implementação incremental](verificacao.qmd)
+14. [Aceite independente](piloto.qmd)
+15. [Revisão e diagnóstico](revisao.qmd)
 
 L01, L05 e L07. Produzir um parecer que uma terceira pessoa consiga contestar executando um comando. Distinguir falha observada, risco hipotético e verificação ausente.
 
@@ -124,7 +124,7 @@ L11 e L12. Apresentar uma decisão de adoção com perdas, custos, incerteza e a
 
 ## Três trilhas
 
-**Primeira entrega.** Produto → implementação → piloto → revisão. Comece com a Agenda e escreva um teste que falhe pelo motivo previsto.
+**Primeira entrega.** Descoberta → contrato → fatias → implementação → aceite → revisão. Comece com a Agenda e escreva um teste que falhe pelo motivo previsto.
 
 **Manutenção de um sistema existente.** Arquitetura → ambiente → coordenação → operação. Comece com Pedidos e observe o resultado combinado antes de definir a fronteira do contrato.
 

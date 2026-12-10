@@ -1,5 +1,7 @@
 # Laboratório 1 · Quando os testes passam e a entrega falha
 
+**Extensão da edição 0.2.** Depois dos cinco exemplos, execute `python3 laboratorio/propriedades.py laboratorio/projeto/filtro.py` e repita com `laboratorio/solucao.py` e `labs/revisao/a.py`. O primeiro falha na equivalência de instantes. Os outros dois passam nas quatro relações, embora A erre um caso histórico. Leia a [análise dos denominadores](../book/piloto.qmd). O exercício integrado continua na [Agenda](../agenda/README.md).
+
 [Início](../README.md) · [Fundamentos](../fundamentos.md) · [Piloto comparativo](../programa.md)
 
 Uma equipe quer consultar editais vencidos. O [pedido](projeto/PEDIDO.md) define o prazo pelo calendário de São Paulo. Alguém entregou uma [função](projeto/filtro.py) e um [teste](projeto/test_filtro.py). Você decide se aceita a mudança.
