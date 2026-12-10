@@ -1,0 +1,99 @@
+# 8. Fronteiras e decisões de arquitetura
+
+Dois agentes recebem tarefas diferentes. Um pode otimizar a emissão de eventos. O outro pode melhorar a leitura do relatório. Eles não precisam editar o mesmo arquivo para introduzir uma falha conjunta. Basta que cada um tenha uma resposta diferente para a pergunta “o que significa 12?”.
+
+Uma fronteira útil permite que um lado mude sem exigir que o outro conheça os detalhes da mudança. Vamos escolher onde interpretar a unidade, experimentar a decisão e escrever o motivo que uma sessão futura precisará conhecer.
+
+## Descubra qual decisão varia
+
+O argumento clássico de [David Parnas sobre decomposição em módulos](https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html) sugere organizar o sistema em torno de decisões que vale esconder. A sequência de execução fornece um bom mapa para investigar uma falha. A divisão do trabalho exige perguntar também quais decisões tendem a mudar juntas.
+
+Em Pedidos, o formato do produtor pode variar. O relatório precisa de uma quantidade inteira e assinada em centavos. Esconder a escolha de unidade atrás de `centavos(item)` protege o consumidor. Retornar o valor bruto e exigir que cada consumidor consulte também um marcador de versão espalharia a política.
+
+Experimente desenhar o contrato em uma ficha pequena.
+
+| Elemento | Escolha de P1 |
+|---|---|
+| Entrada | Inteiro com sinal e unidade opcional. Ausência significa centavos por convenção histórica. |
+| Saída | Inteiro em centavos, inclusive zero e estornos. |
+| Invariantes | Preservar entrada e valor econômico. Rejeitar unidade inválida antes de emitir o relatório. |
+| Efeito permitido | Nenhuma gravação dentro da conversão. O produtor detém a escrita do acervo. |
+| Evolução | Uma moeda nova ou fração de real exige outra decisão sobre escala, arredondamento e consumidores. |
+
+Há uma sutileza de implementação. Em Python, booleanos são uma subclasse de inteiros. A referência usa `type(valor) is int` porque o contrato da amostra aceita somente inteiros simples. Se uma importação fornecer `true`, tratá-lo como um centavo seria uma decisão de negócio acidental.
+
+## Compare três lugares para converter
+
+**Na entrada.** Todos os leitores recebem uma representação única. Essa opção é atraente quando há muitos leitores e o ingresso controla a qualidade. Para permitir auditoria, preserve o evento recebido e a versão da conversão. Se a política estiver errada, haverá dados derivados a reconstruir.
+
+**Na leitura compartilhada.** Cada relatório recalcula a conversão. A correção pode ser aplicada a um arquivo histórico sem alterar o acervo. O custo aparece a cada leitura. Um consumidor que consulte diretamente a tabela precisa aderir à política ou migrar para uma interface comum.
+
+**Em cada consumidor.** Um protótipo isolado pode ser entregue depressa. Quando o segundo consumidor copia a regra, duas decisões passam a requerer sincronização. Antes de extrair um serviço remoto, experimente uma função compartilhada e teste seus consumidores. Um processo separado acrescentaria disponibilidade, versão do protocolo e falhas de comunicação à mesma decisão.
+
+Escolhemos a leitura compartilhada para a oficina. Abra `pedidos/ADR-001.md` no [pacote](pratica.zip). O registro segue a ideia de [Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) de preservar contexto, decisão e consequências. Uma revisão posterior pode substituir a decisão mantendo a explicação anterior acessível.
+
+## Faça uma previsão sobre acoplamento
+
+O leitor da primeira versão entende duas representações. A mudança A começa a usar a segunda. A mudança B simplifica a leitura supondo que toda entrada é antiga. Escolha quais versões integrar. Observe o corpo de P2 e o total que sairá da carteira. O simulador representa a mesma matriz exercitada em Python.
+
+<div class="sim" id="matriz">
+<label><input type="checkbox" id="produtor"> A · Emitir formato misto</label>
+<label><input type="checkbox" id="leitor"> B · Usar o leitor simplificado</label>
+<p id="corpo"></p>
+<p id="saldo-pedidos" aria-live="polite"></p>
+</div>
+<script>
+(() => {
+ const el = id => document.getElementById(id)
+ function mostrar(){
+   const misto=el('produtor').checked, parcial=el('leitor').checked
+   const valores=[12,1200,375,-200]
+   const saida=valores.map(v=>misto && parcial && v%100===0 ? v/100 : v)
+   el('corpo').textContent=misto?'P2 contém 12 com unidade real.':'P2 contém 1200 sem unidade explícita.'
+   el('saldo-pedidos').textContent='Saída em centavos na ordem original — '+saida.join(', ')+'. Saldo '+saida.reduce((a,b)=>a+b,0)+'. '+(misto&&parcial?'Reter a combinação. P2 e E4 divergem.':'As quatro linhas coincidem com o esperado.')
+ }
+ el('matriz').addEventListener('change',mostrar)
+ mostrar()
+})()
+</script>
+
+Na raiz do pacote completo, rode `python3 labs/integracao/matriz.py`. O programa cria duas bases e usa os dois leitores em processos novos. A combinação defeituosa é uma falha esperada do produto. O comando termina com sucesso somente quando a reproduz e consegue reler a mesma base com a ponte correta. Ele também mostra o contraexemplo em que o saldo zero oculta duas divergências.
+
+A matriz foi desenhada para o formato das linhas. O leitor simplificado também aceita unidades inválidas. Assim, passar na célula com o produtor antigo não demonstra conformidade completa. O [L06](laboratorios.qmd) conserva uma verificação separada para essa obrigação.
+
+## Teste a hipótese de desempenho
+
+Uma leitura cara costuma gerar a proposta de um cache. Pergunte primeiro quanto tempo a conversão consome no caminho real. Se forem 2% do tempo, eliminá-la por completo reduziria uma execução de 100 segundos para 98, supondo os demais custos constantes. Esse limite hipotético evita investir em uma melhoria que não alcança a meta.
+
+Se ainda houver motivo para testar cache, use o mesmo numeral com unidades diferentes nas duas ordens. Um cache identificado apenas por valor pode servir a conversão anterior. Em execuções isoladas, a primeira consulta sempre acerta. A sequência é parte da entrada. Decida ainda se o processo vive tempo suficiente para haver reaproveitamento. Na CLI da oficina, cada exportação termina o processo.
+
+## Transfira a decisão para a Agenda
+
+A situação de um edital pode ser calculada na leitura ou gravada por uma tarefa agendada. A escolha depende das consequências de uma retificação, da frequência de consultas e da tolerância a atraso. Em D1, o cálculo na leitura usa uma fotografia e um dia civil. Em D2, duas oportunidades da mesma data podem vencer em horas distintas. Uma atualização apenas à meia-noite ficaria incorreta durante parte do dia.
+
+Formule um cenário de qualidade antes de escolher.
+
+| Campo | Exemplo a negociar |
+|---|---|
+| Estímulo e ambiente | Uma retificação chega enquanto a equipe consulta o painel em horário de pico. |
+| Resposta esperada | A próxima leitura elegível usa a nova revisão. Tela e exportação indicam qual revisão foi usada. |
+| Medida | Tempo entre aceite da retificação e primeira leitura correta, além da fração de leituras desatualizadas. |
+| Ensaio contrário | Interromper a atualização de uma projeção e observar se uma leitura antiga parece atual. |
+| Decisão que pode mudar | Se a leitura direta exceder a latência acordada, testar uma projeção com versão, reconstrução e responsável. |
+
+Esse cenário é uma proposta para o produto futuro. O relógio fixo e a amostra local não medem a latência de uma implantação. A ideia complementa o trabalho de [45ck sobre atributos de qualidade](leitura.qmd).
+
+## O que o agente deve devolver
+
+Peça duas alternativas viáveis, a consequência que mais pesa contra a recomendada e uma observação que faria a escolha mudar. Exija o nome do consumidor afetado e uma contraprova executável. Uma lista de padrões arquiteturais sem ligação com uma decisão futura não ajuda a manutenção.
+
+<details>
+<summary>Exercício comentado · O segundo consumidor lê SQLite diretamente</summary>
+
+A equipe aprovou a função compartilhada, mas uma planilha consulta a tabela de eventos. Quem foi protegido pela fronteira?
+
+Somente quem usa a função. Localize o responsável pela planilha e compare os resultados em uma cópia mista. Ofereça uma visão ou exportação compatível, negocie a migração e observe o uso da rota antiga. Enquanto o consumidor direto continuar ativo, a mudança de formato permanece uma decisão compartilhada. Registrar a exceção no ADR evita que a próxima sessão presuma uma proteção inexistente.
+
+</details>
+
+**Entrega do capítulo.** Uma decisão curta, uma matriz de combinações e a observação que faria você rever a fronteira. O [capítulo 9](migracao.qmd) mostra o que acontece quando uma nova escrita reduz as opções de retorno.

@@ -1,0 +1,102 @@
+# 9. Compatibilidade, migração e retorno
+
+A instituição de Manaus passa a encerrar um edital às 17h locais. A equipe acrescenta dois campos e confirma que a versão anterior da aplicação ainda consegue ler todas as linhas. Às 17h01, uma pessoa usando a versão antiga continua vendo a oportunidade como disponível.
+
+O banco aceitou a mudança. A consulta também. A falha está na interpretação. Neste capítulo vamos reproduzi-la, localizar o momento em que o retorno deixa de ser simples e ensaiar uma recuperação que preserve os registros novos.
+
+## Comece por duas regras que possam coexistir
+
+A [Agenda original](contratos.qmd) usa D1. Uma data civil vale pelo dia inteiro em São Paulo. Cancelamento prevalece e um ativo sem data exige conferência. D2 é uma decisão fictícia separada, aplicada apenas no L03. Quando uma instituição informa hora própria, o encerramento ocorre **no instante indicado**. Às 17h exatas o prazo já terminou.
+
+Não há justificativa para preencher registros antigos com 17h. Isso deslocaria retroativamente o fim de prazos que eram válidos durante a noite. Também seria frágil converter uma data em 23h59min59s. Um instante com frações de segundo ainda pertence ao mesmo dia. Conservar a data civil preserva a obrigação original.
+
+O registro H guarda data 12/05/2026, fim `2026-05-12T17:00:00-04:00` e fuso `America/Manaus`. A data é redundante na linha nova. Ela demonstra como um leitor antigo pode aceitar uma projeção incompleta. O leitor novo verifica a coerência das três informações.
+
+## Desenhe a matriz antes de liberar escrita
+
+| Dados disponíveis | Leitor exclusivamente civil | Ponte que entende D1 e D2 |
+|---|---|---|
+| D1, cinco linhas | Compatível | Deve reproduzir D1 |
+| Esquema expandido, extensões vazias | Compatível para a projeção nomeada do exercício | Deve reproduzir D1 |
+| Seis linhas, incluindo H | Lê H e erra parte do dia | Usa o instante para H e preserva as outras cinco |
+| Extensão parcial ou inconsistente | Pode ocultar o erro | Deve recusar a interpretação |
+
+A segunda linha depende do consumidor. Um programa que desempacota o resultado de `SELECT *` em três variáveis pode quebrar apenas com a expansão. Um escritor que insere por posição também pode falhar. No ensaio, o leitor antigo seleciona explicitamente as três colunas. Não generalize esse resultado para clientes que não foram exercitados.
+
+## Experimente a janela de retorno
+
+Alterne a presença da gravação e o instante de leitura. Observe quando os dois leitores dão a mesma resposta e quando seria possível retirar a ponte com segurança.
+
+<div class="sim" id="janela">
+<label><input id="gravado" type="checkbox" checked> H já foi gravado</label>
+<label for="hora-h">Instante da consulta</label>
+<select id="hora-h"><option value="antes">Um microssegundo antes de 21h UTC</option><option value="limite" selected>21h UTC de 12/05</option><option value="depois">03h UTC de 13/05</option></select>
+<p id="comparacao-h"></p><p id="retorno-h" aria-live="polite"></p>
+</div>
+<script>
+(() => {
+ const el=id=>document.getElementById(id)
+ function atualizar(){
+   const existe=el('gravado').checked,t=el('hora-h').value
+   el('comparacao-h').textContent=!existe?'Há cinco registros D1. H ainda não existe.':'H pelo leitor civil — '+(t==='depois'?'vencido':'no prazo')+'. H pela ponte — '+(t==='antes'?'no prazo':'vencido')+'.'
+   el('retorno-h').textContent=existe?'Preservar a ponte. A concordância em um único instante não torna a data suficiente.':'Retorno possível nesta amostra depois de interromper novas escritas D2 e conferir o acervo.'
+ }
+ el('janela').addEventListener('change',atualizar)
+ atualizar()
+})()
+</script>
+
+Antes do limite, ambos dizem que H está no prazo. Depois da meia-noite de São Paulo, ambos dizem que venceu. Testar somente fora da janela de divergência produz uma demonstração enganosa de compatibilidade. Mesmo depois do encerramento, uma consulta retrospectiva pode precisar da hora original.
+
+## Executar a mudança em fases
+
+O padrão de [mudança paralela](https://martinfowler.com/bliki/ParallelChange.html) divide a transição em expansão, migração e retirada. No laboratório, detalhamos os pontos de decisão dentro dessas fases.
+
+1. **Inventariar.** Nomear leitores, escritores, exportações e versões que podem reaparecer em restauração. Congelar casos D1 e confirmar o responsável pela nova semântica.
+2. **Expandir.** Acrescentar campos anuláveis. Repetir a operação sobre uma cópia já expandida. Conferir conteúdo antigo, escrita por colunas nomeadas e custos de bloqueio no ambiente relevante.
+3. **Distribuir a ponte.** Manter a escrita antiga. Comparar respostas de D1 nas duas leituras. Instrumentar diferenças por classe de registro. Um consumidor desconhecido mantém a liberação pendente.
+4. **Permitir escrita nova em escopo limitado.** Registrar a primeira revisão incompatível, o instante e a versão do leitor. Impedir que consumidores exclusivamente civis atendam a carteira mista.
+5. **Observar e retirar.** Só remover o caminho antigo depois de verificar consumidores, filas, reprocessamentos e restaurações. A capacidade de interpretar datas civis pode continuar necessária indefinidamente, mesmo quando nenhum binário antigo estiver ativo.
+
+Parar a escrita D2 impede que o problema cresça. A operação não apaga H nem torna sua data suficiente. Se a interface nova falhar, recupere uma interface compatível mantendo a ponte. Se não houver versão segura, suspenda a consulta afetada e reconcilie o acervo antes de reabrir.
+
+## L03 · Execute e reabra as cópias
+
+Na raiz do [pacote completo](pratica.zip), leia `labs/migracao/D2.md`. Faça uma tentativa em cópia de `starter.py`. O primeiro comando abaixo termina em 1. O segundo exige um diretório novo para preservar os arquivos.
+
+```sh
+python3 labs/migracao/check.py labs/migracao/starter.py
+python3 labs/migracao/check.py labs/migracao/solution.py --guardar minha-migracao
+```
+
+O ensaio cria uma base a partir de `agenda.dominio.catalogo`. Em `banco.py`, uma transação de expansão acrescenta as colunas ausentes. Aplicamos a expansão duas vezes e comparamos a projeção anterior. Em seguida gravamos H. As cópias consistentes usam a [API de backup do SQLite](https://sqlite.org/backup.html). Reabra os dois arquivos por uma conexão nova.
+
+```python
+import sqlite3
+for versao in ("antes", "depois"):
+    uri = f"file:minha-migracao/{versao}.sqlite?mode=ro"
+    db = sqlite3.connect(uri, uri=True)
+    print(versao, db.execute("select id from editais order by rowid").fetchall())
+    db.close()
+```
+
+Antes há cinco identificadores. Depois há seis. Restaurar somente a cópia anterior perde H. O ensaio de recuperação reabre a cópia posterior com a ponte e exige “Vencido” no limite. Ele não troca tráfego de produção nem exercita escritores concorrentes. Em um serviço real, entre a inspeção do acervo e a troca de leitor, outra transação pode introduzir uma extensão. Interrompa ou coordene a escrita durante esse intervalo.
+
+A tentativa inicial passa em 6/18 verificações. A referência passa nas 18. As contagens incluem preservação, recusa, fronteira e retorno. Não representam uma taxa de disponibilidade. Um único erro no limite já impede liberar a mudança.
+
+## Hora repetida e hora inexistente
+
+Em regiões que mudam o relógio, uma hora local pode apontar para dois instantes ou para nenhum. No ensaio de Nova York, 01h30 de 1º de novembro de 2026 admite deslocamentos −04 e −05. Às 06h UTC, o primeiro encerramento já ocorreu e o segundo ainda está no futuro. Em 8 de março, 02h30 local não existe nessa zona.
+
+A referência exige deslocamento explícito, converte para a zona nomeada e verifica data, relógio e deslocamento. Depois compara os instantes em UTC. Isso evita depender dos detalhes de comparação de horários com a mesma zona e valores distintos de `fold`, descritos na [documentação de datetime](https://docs.python.org/3/library/datetime.html). Registre a base de fusos do ambiente quando o histórico importar. Para auditoria de longo prazo, discuta se a decisão deve preservar também a versão das regras e a fonte da informação.
+
+<details>
+<summary>Exercício comentado · Todos os registros novos já foram cancelados</summary>
+
+A tela os mostra apenas em Todos. É seguro remover os campos?
+
+A decisão de cancelamento pode esconder a hora na jornada cotidiana. A consulta do histórico, uma retificação ou a reativação ainda podem depender dela. A política conservadora de D2 bloqueia o retorno enquanto qualquer extensão existir, inclusive parcial ou cancelada. Uma retirada diferente exigiria decisão explícita de retenção, exportação verificável e teste de recuperação.
+
+</details>
+
+**Entrega do capítulo.** Matriz, primeira escrita incompatível, prova de leitura após recuperação e condição para retirar a ponte. O [capítulo 10](ambiente.qmd) pergunta como disponibilizar essas decisões a uma sessão que começa sem a conversa.

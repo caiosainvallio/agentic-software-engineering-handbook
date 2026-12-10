@@ -89,4 +89,4 @@ O desenho de rótulos e a conversão de datas podem continuar se forem independe
 
 </details>
 
-**Entrega da parte II.** Ficha de descoberta, contrato por exemplos, mapa das fatias e uma passagem reproduzível. O [capítulo 13](verificacao.qmd) inicia a implementação. Para estudar antes o custo de mudar contratos existentes, leia a [proposta da parte III](arquitetura.qmd).
+**Entrega da parte II.** Ficha de descoberta, contrato por exemplos, mapa das fatias e uma passagem reproduzível. O [capítulo 13](verificacao.qmd) inicia a implementação. Para estudar antes o custo de mudar contratos existentes, leia a [parte III](arquitetura.qmd).

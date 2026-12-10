@@ -1,25 +1,106 @@
-# III. Arquitetura e evolução
+# 7. Ler um sistema que já existe
 
-*Projeto de parte · sinopses para redação*
+O fechamento de uma carteira deveria produzir 1.387 centavos. O arquivo entregue à conciliação soma 397. Nenhum comando falhou. Os testes da equipe estão verdes. Um colega sugere multiplicar o total por cem. Antes de delegar a correção, escreva o que precisaria ser verdade para essa sugestão funcionar.
 
-Uma alteração local pode quebrar um consumidor que o agente nunca abriu. O caso de faturamento começa com dois inteiros que representam unidades diferentes.
+Essa é a diferença entre começar um produto e entrar em um sistema existente. O código já contém decisões, consumidores dependem de algumas delas e parte dessas dependências pode estar fora do repositório. A primeira entrega do engenheiro é uma explicação que alguém consiga refutar. Ao fim do capítulo você terá uma reprodução, um mapa de consumidores e um teste que protege a mudança.
 
-## 7. Leitura de legado
+## Escolha o papel antes de abrir a solução
 
-Seguir uma requisição real da entrada ao armazenamento e à exportação. Conferir chamadas dinâmicas e consumidores externos com contratos e amostras autorizadas. Escrever um teste de caracterização e marcar quais comportamentos ainda carecem de confirmação do produto.
+Para investigar sem conhecer a causa, entregue o [incidente de Pedidos](pedidos.zip) a uma sessão limpa e interrompa a leitura aqui. A cópia contém um defeito deliberado. O [pacote completo](pratica.zip) traz uma referência corrigida e verificadores. Extraia em pastas distintas. Os comandos deste capítulo partem da raiz do incidente, com Python 3.11+ e nomes de arquivo novos.
 
-## 8. Fronteiras e decisões
+O caso usa quatro eventos sintéticos em reais e centavos. O código da referência está em `pedidos/`. As duas cópias têm a mesma estrutura de execução. Se a primeira reprodução produzir 1.387, confira qual delas está executando.
 
-Comparar cálculo na leitura e atualização agendada para a situação de um edital. Registrar custo de retificação, latência, dono do estado e condição para rever a decisão. Projetar uma interface pequena que preserve a unidade de medida e encapsule conversões.
+## Investigar da saída para a origem
 
-## 9. Compatibilidade e migrações
+```sh
+python3 -m unittest discover -s tests -v
+python3 -m pedidos criar antiga.sqlite --formato antigo
+python3 -m pedidos criar mista.sqlite --formato misto
+python3 -m pedidos exportar antiga.sqlite --execucao A --rastro A.json
+python3 -m pedidos exportar mista.sqlite --execucao B --rastro B.json
+python3 -m pedidos inspecionar mista.sqlite
+```
 
-Ensaiar expansão, migração dos leitores e retirada posterior do contrato antigo. No faturamento, incluir unidade explícita, testar leitor antigo com produtor novo e vice-versa, observar divergências e preservar a leitura anterior durante a transição. Verificar se dados escritos pela versão nova podem ser lidos após reversão.
+O primeiro teste exercita a convenção antiga. As duas cargas representam o mesmo conjunto de operações econômicas. Essa equivalência fornece um controle particularmente útil. Se o consumidor interpreta a unidade corretamente, os arquivos devem ser iguais linha por linha. O produtor tem liberdade para mudar a representação dentro do contrato.
 
-## Evidência de aprendizagem
+| Evento | Corpo recebido na carga mista | Esperado em centavos | Observado na cópia com defeito |
+|---|---|---:|---:|
+| P1 | 12, unidade ausente | 12 | 12 |
+| P2 | 12, unidade real | 1.200 | 12 |
+| P3 | 375, unidade ausente | 375 | 375 |
+| E4 | −2, unidade real | −200 | −2 |
+| Saldo | Quatro eventos | 1.387 | 397 |
 
-L03 e L06. Mostrar uma matriz de compatibilidade com ao menos uma combinação problemática, um caminho de migração e um motivo para adiar a retirada do formato antigo.
+Multiplicar o total por cem produziria 39.700. Mesmo multiplicar cada linha por cem corromperia P1 e P3. Compare P1 e P2. O mesmo numeral exige duas respostas. Qualquer função que receba apenas o numeral já perdeu uma informação indispensável.
 
-**Leituras.** [45ck](leitura.qmd) e [Software Engineering at Google](https://abseil.io/resources/swe-book/html/toc.html).
+Faça uma segunda previsão. Uma venda de 1.200 centavos seguida de estorno integral vira 12 e −12 no leitor defeituoso. O saldo permanece zero. Um monitor que confere apenas o total aceitaria os dois lançamentos incorretos. A unidade de verificação precisa acompanhar a unidade do dano.
 
-[Guia dos laboratórios](laboratorios.qmd) · [Mapa temático](temas.qmd)
+## Desenhe um percurso que possa ser conferido
+
+<div class="percurso" aria-label="Percurso de um pedido">
+<div><strong>1 · Produtor</strong><br>codificar<br>Escolhe a representação.</div>
+<div><strong>2 · Acervo</strong><br>eventos.corpo<br>Guarda o JSON recebido.</div>
+<div><strong>3 · Leitor</strong><br>centavos<br>Interpreta a unidade.</div>
+<div><strong>4 · Saída</strong><br>relatorio<br>Emite CSV e rastro.</div>
+</div>
+
+Comece em `pedidos/__main__.py`. O comando criar chama `fluxo.criar`, que usa `codificar` e grava uma linha por evento em SQLite. Exportar chama `fluxo.relatorio`. A função lê as linhas em ordem, chama `leitura.centavos` e emite o resultado. O identificador de execução liga o relatório à evidência de cada linha. O resumo SHA-256 permite conferir a identidade dos bytes exportados.
+
+O rastro e o CSV são produzidos pela mesma função. Se os dois concordarem, você ainda precisa verificar a interpretação da unidade. Leia a entrada por outro caminho.
+
+```sh
+python3 -c "import sqlite3; db=sqlite3.connect('file:mista.sqlite?mode=ro',uri=True); print(db.execute('select pedido,corpo from eventos order by seq').fetchall())"
+```
+
+A consulta mostra que a unidade chegou ao armazenamento. O arquivo B.json mostra P2 ainda com a unidade na entrada e com 12 na saída em centavos. A primeira divergência localizada está na conversão. Até aqui, a hipótese de falha exclusiva na formatação do CSV perdeu força. Se o acervo já tivesse perdido a unidade, corrigir apenas o leitor seria insuficiente.
+
+## Mapeie quem depende do comportamento
+
+| Consumidor | Como localizar | Garantia a preservar | Incerteza |
+|---|---|---|---|
+| CLI | Entrada de comandos e chamadas de função | Campos, ordem, saída de erro | Outro script interpreta mensagens humanas? |
+| Conciliação | Contrato P1 e arquivo de exemplo | Inteiro assinado em centavos por evento | Aplicação externa real não está na oficina |
+| Investigação | Leitura do acervo e rastro | Representação recebida, identificação da execução | Quem tem acesso aos dados reais? |
+| Consultas diretas | Inventário de relatórios e permissões de leitura | Semântica de cada versão | Busca textual local não enumera consumidores externos |
+
+Marque cada ligação como observada, declarada ou ainda hipotética. Em um projeto real, procure também carregadores dinâmicos, jobs agendados, consumidores de arquivos e consultas que acessam tabelas sem passar pela aplicação. Uma busca por referências ao nome da função perde todos os consumidores que conhecem somente o formato do arquivo.
+
+Ao pedir esse levantamento a um agente, limite a primeira rodada a uma jornada. Exija o símbolo de entrada, a transformação, o estado persistido, o consumidor e uma observação que contrarie a explicação preferida. Um inventário de todos os diretórios raramente resolve a dúvida sobre P2.
+
+## Caracterizar antes de corrigir
+
+Um teste de caracterização registra o comportamento encontrado. Serve para descobrir o que uma alteração deslocou. Aceitar o comportamento como obrigação exige outra decisão. Aqui queremos conservar P1, P3, ordem, sinal e corpo armazenado. O resultado atual de P2 é justamente o que precisa mudar.
+
+Na cópia do incidente, acrescente um arquivo `tests/test_unidade.py`.
+
+```python
+import unittest
+from pedidos.leitura import centavos
+
+class Unidade(unittest.TestCase):
+    def test_mesmo_numeral(self):
+        self.assertEqual(centavos({"valor": 12}), 12)
+        self.assertEqual(centavos({"valor": 12, "unidade": "real"}), 1200)
+        self.assertEqual(centavos({"valor": -2, "unidade": "real"}), -200)
+```
+
+Execute a suíte novamente. A primeira comparação passa e a segunda falha. A execução dessa função de teste termina ali. Separe o estorno em outro método se precisar observar os dois erros na mesma rodada. Essa distinção importa quando alguém afirma ter exercitado todas as linhas de um teste que abortou cedo.
+
+O teste pequeno localiza a regra. Para proteger a jornada, mantenha também a comparação das duas bases. Procure um caso adjacente em que o leitor deva recusar a entrada. No contrato P1, unidade ausente tem interpretação histórica, enquanto unidade explicitamente desconhecida impede emitir o arquivo. Assumir centavos para todo valor inesperado mascararia uma próxima mudança.
+
+## Qual alteração delegar agora?
+
+> Preserve o produtor, o acervo e a interface. Corrija a interpretação no leitor, mostre uma falha anterior e confira o relatório completo nas duas representações. Se encontrar um terceiro formato legítimo, traga uma amostra sintética e a origem da decisão antes de incorporá-lo.
+
+O recorte deixa liberdade para implementar a conversão e delimita o que exigiria outra decisão. O contrato de erro também precisa ser testado. Uma implementação que envie duas linhas e falhe na terceira cria um arquivo parcial. A referência monta a saída em memória antes de emiti-la. Isso evita emissão parcial por erro de validação, mas uma falha de transporte ainda pode interromper a entrega.
+
+<details>
+<summary>Exercício comentado · O relatório de ontem já foi importado</summary>
+
+A correção passa e os relatórios futuros saem certos. Você pode encerrar o incidente?
+
+Ainda falta delimitar quais execuções processaram a representação mista, identificar consumidores que importaram os valores e conferir os efeitos já produzidos. Preserve os arquivos anteriores para conciliação. Uma reemissão sem identificar o lote pode duplicar lançamentos. A correção do leitor e a reparação dos dados têm autoridades e critérios de conclusão distintos. No exemplo local não há consumidor externo real para reconciliar.
+
+</details>
+
+**Entrega do capítulo.** Mapa do percurso, primeira divergência, comportamento a preservar e um consumidor ainda não verificado. Continue no [desenho da fronteira](fronteiras.qmd). Para estudar o custo de manutenção em escala maior, veja o capítulo sobre [mudanças extensas do Software Engineering at Google](https://abseil.io/resources/swe-book/html/ch22.html).

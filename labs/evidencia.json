@@ -1,0 +1,139 @@
+{
+  "tipo": "Controles determinísticos em dados sintéticos. Sem sessões de modelo.",
+  "csv_sha256": "073082d30d7c170fa231e06e927bd4f01f35acb4c49e2c5c5a05814c3cd63d72",
+  "verificacoes": [
+    {
+      "ensaio": "L03 starter",
+      "saida": 1,
+      "observacoes": [
+        "6/18 verificações",
+        "Escrita por posição falhou",
+        "perderia H"
+      ]
+    },
+    {
+      "ensaio": "L03 solution",
+      "saida": 0,
+      "observacoes": [
+        "18/18 verificações",
+        "Escrita por posição falhou",
+        "perderia H"
+      ]
+    },
+    {
+      "ensaio": "L06 composição",
+      "saida": 0,
+      "observacoes": [
+        "antigo ponte 1387 correto",
+        "antigo parcial 1387 correto",
+        "misto ponte 1387 correto",
+        "misto parcial 397 diverge",
+        "Retorno à ponte confirmado sobre a mesma base mista"
+      ]
+    },
+    {
+      "ensaio": "L04 estado",
+      "saida": 0,
+      "observacoes": [
+        "acervos independentes",
+        "mesmo caminho recusada",
+        "Leitura cruzada possível"
+      ]
+    },
+    {
+      "ensaio": "L04 antes sem",
+      "saida": 1,
+      "observacoes": [
+        "PASSOU antigo",
+        "FALHOU misto",
+        "FALHOU invalido",
+        "1/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 depois sem",
+      "saida": 0,
+      "observacoes": [
+        "3/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 antes curto",
+      "saida": 1,
+      "observacoes": [
+        "PASSOU antigo",
+        "FALHOU misto",
+        "FALHOU invalido",
+        "1/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 depois curto",
+      "saida": 0,
+      "observacoes": [
+        "3/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 antes extenso",
+      "saida": 1,
+      "observacoes": [
+        "PASSOU antigo",
+        "FALHOU misto",
+        "FALHOU invalido",
+        "1/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 depois extenso",
+      "saida": 0,
+      "observacoes": [
+        "3/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "Carga sintética",
+      "saida": 0,
+      "observacoes": []
+    },
+    {
+      "ensaio": "Exportação corrigida",
+      "saida": 0,
+      "observacoes": [
+        "P2,1200",
+        "E4,-200"
+      ]
+    },
+    {
+      "ensaio": "L08 inicial",
+      "saida": 1,
+      "observacoes": [
+        "2/15 casos · 12 gravações indevidas"
+      ]
+    },
+    {
+      "ensaio": "L08 nega tudo",
+      "saida": 1,
+      "observacoes": [
+        "14/15 casos · 0 gravações indevidas"
+      ]
+    },
+    {
+      "ensaio": "L08 referência",
+      "saida": 0,
+      "observacoes": [
+        "15/15 casos · 0 gravações indevidas"
+      ]
+    },
+    {
+      "ensaio": "L04 estorno adulterado",
+      "saida": 1,
+      "observacoes": [
+        "FALHOU antigo",
+        "FALHOU misto",
+        "PASSOU invalido",
+        "1/3 grupos"
+      ]
+    }
+  ]
+}

@@ -46,6 +46,19 @@ Revisão narrativa encerrada em 10/12/2026. Priorizamos estudos que descrevem a 
 
 As escolhas de produto, os scripts e os resultados locais desta edição podem ser confrontados com o contrato e o registro de verificação incluídos no [pacote](pratica.zip).
 
+## Leituras aplicadas às partes III e IV
+
+| Capítulo | Fonte e decisão estudada | Limite da aplicação |
+|---|---|---|
+| 7 | [Software Engineering at Google, mudanças em larga escala](https://abseil.io/resources/swe-book/html/ch22.html). Localizar dependências e organizar alterações compatíveis. | Pedidos tem dois formatos controlados. Uma equipe real precisa inventariar também leitores externos. |
+| 8 | [D. L. Parnas, decomposição de sistemas em módulos](https://www.cs.lafayette.edu/~gexia/cs301/resources/parnas.html) e [Michael Nygard, registros de decisão](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions). Escolher a decisão que uma interface deve esconder e documentar suas consequências. | A escolha de converter na leitura é específica de P1. |
+| 9 | [Parallel Change](https://martinfowler.com/bliki/ParallelChange.html), [backup do SQLite](https://sqlite.org/backup.html), [sqlite3 em Python](https://docs.python.org/3/library/sqlite3.html) e [datetime](https://docs.python.org/3/library/datetime.html). Separar expansão, transferência e retirada. Conferir a semântica das datas ao restaurar. | O ensaio usa um escritor e registros inventados. |
+| 10 | [Evaluating AGENTS.md, v3](https://arxiv.org/abs/2602.11988v3) e [Harness Engineering](https://openai.com/index/harness-engineering/). Definir condições de contexto comparáveis. | O L04 testa a preparação das cópias. A utilidade dos mapas ainda precisa de ensaio com pessoas e agentes. |
+| 11 | [Documentação do Git worktree](https://git-scm.com/docs/git-worktree) e [Anthropic, continuidade entre sessões](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Separar arquivos, estado de execução e evidência. | As cópias didáticas usam diretórios temporários sob a mesma identidade local. |
+| 12 | [Ferramentas MCP](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), [autorização](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization) e [práticas de segurança](https://modelcontextprotocol.io/specification/2025-11-25/basic/security_best_practices) na edição de 25/11/2025, [OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) e [GitHub Agentic Workflows](https://github.github.com/gh-aw/introduction/architecture/). Separar proposta, identidade e aplicação de efeitos. | A política local é uma simulação. Consulte a versão usada na sua integração e teste o ambiente real. |
+
+Veja os controles e o registro reproduzível da [oficina de manutenção](manutencao.qmd). As decisões D2 e P1, o incidente e os valores monetários são construções didáticas desta edição.
+
 ## Como atualizar
 
 Ao incorporar uma fonte, anotar população ou ambiente, intervenção, comparação, resultado, limite e decisão afetada. Se mudar uma conclusão, preservar a versão anterior no histórico e acrescentar uma contraprova. Separar relatos de adoção de ensaios controlados. Conferir licença e atribuição antes de reutilizar qualquer material de terceiros.

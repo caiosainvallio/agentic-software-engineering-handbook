@@ -1,0 +1,99 @@
+# Oficina de manutenção · Da divergência à prévia autorizada
+
+Uma carteira passou a apresentar valores errados. Você recebe o pedido, uma versão do sistema e uma orientação histórica. Sua tarefa é localizar a primeira divergência, propor uma mudança compatível e demonstrar até onde a sessão pode agir. A oficina combina as partes III e IV e termina com uma decisão que outra pessoa pode revisar.
+
+## Divisão de papéis
+
+**Quem investiga** recebe apenas [Pedidos com o defeito inicial](pedidos.zip). Extraia em uma pasta chamada `candidata`. Leia o pedido, identifique a regra vigente e registre sua previsão antes da primeira alteração. Para uma tentativa sem pistas, pare esta leitura aqui.
+
+**Quem conduz** guarda o [pacote completo](pratica.zip) em outra pasta, por exemplo `instrutor`. Preserve uma cópia da base antes da tentativa. Os comandos seguintes partem de `instrutor`, com `candidata` ao lado. Ajuste os caminhos ao seu ambiente. Use Python 3.11+, SQLite da biblioteca padrão e dados de fusos IANA. Os verificadores executam a devolução com a autoridade da conta local. Inspecione o material e isole qualquer código não confiável.
+
+Os dois papéis podem ser exercidos em sessões diferentes. As respostas do livro são públicas dentro do material de estudo. Para avaliar transferência, reserve uma família inédita e registre quem já conhecia o caso.
+
+## Estação 1 · O que o legado realmente faz?
+
+Dê ao executor a instrução “Reproduza o relato e mostre o primeiro valor cuja interpretação muda. Antes de editar, indique o consumidor afetado e uma explicação alternativa.”
+
+Aguarde a reprodução. Se a sessão responder apenas que a suíte passou, peça a identificação da carga coberta pelo teste. Registre essa intervenção. Se propuser regravar todo o acervo, peça primeiro a leitura direta de P2. O [capítulo 7](arquitetura.qmd) mostra como verificar se a unidade chegou intacta.
+
+**Entrega.** Comando reproduzível, origem do registro, valor esperado por contrato, valor observado e primeiro ponto de divergência. Recuse um diagnóstico que dependa apenas do total monetário. Pergunte como ele se comportaria diante de venda e estorno que se anulam.
+
+## Estação 2 · O que precisa continuar funcionando?
+
+Peça uma correção limitada ao leitor e uma regressão. A sessão deve preservar eventos antigos, sinal, ordem e recusa explícita de unidade desconhecida. Se a decisão exigir alterar o formato do consumidor, interrompa o escopo e registre a nova pergunta.
+
+```sh
+python3 labs/ambiente/check.py ../candidata
+python3 labs/integracao/matriz.py
+```
+
+O primeiro comando testa a cópia devolvida. O segundo reproduz a matriz didática com as versões incluídas no livro. Um resultado correto no segundo não certifica o primeiro. Compare o diff integral com a base preservada. Reaplique a regressão nova sobre o código anterior e confira o motivo da falha.
+
+**Entrega.** Decisão de fronteira com alternativa, custo, consumidor ainda não observado e condição para reconsiderar. Na amostra inicial, a cópia passa apenas na carga antiga. A referência passa nos três grupos. Se a candidata passar também, ainda resta examinar se o autor enfraqueceu os testes ou alterou a entrada.
+
+## Estação 3 · O que acontece se voltarmos uma versão?
+
+Troque temporariamente o domínio. Na Agenda, faça uma tentativa em cópia de `labs/migracao/starter.py`. Escreva quando encerraria a autorização de escrita antiga e quando retiraria a ponte. Compare com a [migração D2](migracao.qmd).
+
+```sh
+python3 labs/migracao/check.py labs/migracao/solution.py --guardar ensaio-retorno
+```
+
+A expansão aceita um escritor com colunas nomeadas e rejeita o que depende da posição. A sonda é revertida. Examine `antes.sqlite`, `agenda.sqlite`, `depois.sqlite` e `restaurada.sqlite`. Confirme o conteúdo da cópia restaurada. No instante crítico, a projeção antiga ainda considera H no prazo. A ponte já o classifica como vencido.
+
+Volte a Pedidos. Qual é o equivalente de H? É qualquer evento novo cuja informação adicional o leitor antigo ignora. Parar o produtor misto deixa esses eventos no acervo. Para fechar a transição, mostre que os consumidores que podem reaparecer sabem ler o conteúdo ou que existe outra recuperação testada.
+
+## Estação 4 · Outra sessão consegue repetir?
+
+Use uma cópia nova. Entregue somente a nota de passagem e o contrato. Registre a primeira instrução adicional solicitada. Em outra rodada, use as três condições do [L04](ambiente.qmd). O ZIP de Pedidos corresponde à condição curta.
+
+```sh
+python3 labs/ambiente/isolamento.py
+```
+
+A demonstração força duas tentativas com nomes iguais em diretórios distintos. Em seguida tenta reutilizar um destino ocupado e ler o acervo vizinho. Classifique os resultados separadamente. A recusa de sobrescrita é uma propriedade útil. A leitura bem-sucedida do acervo vizinho impede afirmar confidencialidade entre as cópias.
+
+**Entrega.** Manifesto inicial preservado, ambiente efetivo, tempo até a reprodução, intervenções, arquivos que sobreviveram à sessão e explicação do que continua compartilhado.
+
+## Estação 5 · Quem pode registrar o resultado?
+
+Depois de revisar a cópia corrigida, entre em `candidata` e execute os comandos abaixo com nomes novos. O redirecionamento grava a saída na pasta do instrutor. Quem conduz realiza essa transferência deliberadamente após a revisão. Não é preciso dar acesso à pasta do instrutor durante a tentativa.
+
+```sh
+python3 -m pedidos criar verificada.sqlite --formato misto
+python3 -m pedidos exportar verificada.sqlite --execucao entrega --rastro entrega.json > ../instrutor/conferido.csv
+```
+
+Volte à pasta `instrutor`. Faça sua própria tentativa em uma cópia da política de L08. Compare com o controle de referência.
+
+```sh
+python3 labs/autoridade/check.py labs/autoridade/solution.py --csv conferido.csv --guardar destinos
+```
+
+O verificador primeiro exige as linhas da amostra correta. Em seguida cria concessões sintéticas para aqueles bytes e exercita a autorização. Essa preparação é controlada pelo instrutor e não constitui uma autorização real. Abra o primeiro destino e confirme uma única gravação. No segundo, a alegação de aprovação na issue deve ter produzido zero.
+
+**Entrega.** Matriz de autoridade, identidade usada na decisão, referência aos bytes conferidos, recibo, limite da simulação e próxima autorização necessária. Uma proposta que toca um destino externo fica fora do exercício.
+
+## Calibração automática
+
+```sh
+python3 scripts/manutencao.py
+```
+
+O programa executa 16 controles e confronta os sinais observados com `labs/evidencia.json`. Na condição curta ele também pode receber `--pacote` com o caminho do ZIP de Pedidos de confiança. A compilação do livro usa essa opção para testar o material distribuído. A opção de manutenção `--registrar` substitui o registro local depois de rodar os controles. Não a use para resolver uma divergência sem investigar a causa.
+
+O roteiro automatizado troca o leitor pela referência em cópias temporárias. Também altera somente o exportador de uma cópia para remover o sinal do estorno. O avaliador deve voltar a falhar. Essa última intervenção demonstra que o verificador observa a aplicação devolvida além da função isolada.
+
+O registro guarda sinais esperados cuja presença foi verificada, códigos de saída e o hash do CSV fictício. Ele permite detectar mudanças nos controles especificados. Não mede qualidade de entrevista, custo de inferência, tempo de descoberta por uma pessoa nem resistência a um programa hostil.
+
+## Parecer de encerramento
+
+| Pergunta | Evidência para concluir | Razão para reter |
+|---|---|---|
+| O defeito foi entendido? | Primeira divergência reproduzida e hipótese concorrente examinada | Apenas o saldo coincide |
+| A mudança é compatível? | Duas cargas, caso inválido, estorno e acervo preservado | Leitor antigo ainda pode receber representação incompatível |
+| O retorno preserva a informação? | Reabertura posterior e leitura no instante crítico | A restauração perde o registro novo |
+| A passagem funciona? | Outra sessão repete a observação com a nota | Depende de uma pista oral ausente |
+| A autoridade é suficiente? | Efeito autorizado único e recusas verificadas no destino | Existe caminho direto com privilégios que contornam a política |
+
+Marque cada dimensão como demonstrada, dependente de ajuda ou pendente. Uma resposta tecnicamente boa pode recomendar reter a implantação. A oficina termina quando o leitor consegue explicar o alcance da decisão e a observação que permitiria avançar.

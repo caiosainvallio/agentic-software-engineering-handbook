@@ -15,4 +15,10 @@ O primeiro termina em 1. Base, A e B isoladas passam na matriz. A composição l
 
 **Depois da tentativa.** A [solução](solution.py) mantém a unidade na chave do cache. Outra estratégia é converter sem cache. Compare as duas com os mesmos casos. Troque a ordem de 12 centavos e 12 reais. Um cache indexado apenas pelo numeral pode contaminar a segunda consulta.
 
-**Limite.** É uma simulação de combinações de funções. Um ensaio de integração real deve testar a revisão combinada, a serialização, os consumidores e a reversão com registros novos já gravados. Uma solução que apenas desliga o exportador A ainda precisa ler o histórico.
+## Segunda rodada · dados persistidos
+
+Execute `python3 labs/integracao/matriz.py` na raiz. O comando combina dois formatos gravados em SQLite com dois leitores executados em processos separados. A saída esperada contém três saldos de 1.387 centavos e uma divergência de 397. O controle volta à ponte de leitura sobre a mesma base mista e confere as quatro linhas. A saída zero significa que o programa demonstrou a incompatibilidade prevista e a recuperação.
+
+Para investigar o incidente, use o [L04](../ambiente/README.md). Compare a consulta direta ao acervo, o rastro por pedido e os bytes do CSV. Escreva uma recomendação de integração que indique qual leitor deve continuar disponível depois da primeira gravação nova.
+
+**Limite.** A primeira rodada combina funções. A segunda acrescenta persistência, serialização e troca de versão. Nenhuma reproduz consumidores externos ou implantação em produção. Desligar o exportador novo ainda deixa o problema de ler o histórico.

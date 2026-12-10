@@ -1,6 +1,6 @@
 # Mapa temático
 
-Abra uma parte para escolher a decisão que precisa tomar. As partes II e V estão desenvolvidas e se encontram na [oficina integrada](oficina.qmd). As outras seis partes apresentam sinopses. Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
+Abra uma parte para escolher a decisão que precisa tomar. As partes II a V têm capítulos completos. A [primeira entrega](oficina.qmd) combina II e V. A [oficina de manutenção](manutencao.qmd) combina III e IV. As quatro partes restantes apresentam sinopses. Os números dos laboratórios identificam exercícios, independentemente da ordem de leitura.
 
 <details>
 <summary>I. Trabalho e delegação</summary>
@@ -37,9 +37,9 @@ L02. Outra pessoa deve prever a classificação de três registros novos e expli
 
 Uma alteração local pode quebrar um consumidor que o agente nunca abriu. O caso de faturamento começa com dois inteiros que representam unidades diferentes.
 
-7. Leitura de legado
-8. Fronteiras e decisões
-9. Compatibilidade e migrações
+7. [Leitura de legado](arquitetura.qmd)
+8. [Fronteiras e decisões](fronteiras.qmd)
+9. [Compatibilidade e migrações](migracao.qmd)
 
 L03 e L06. Mostrar uma matriz de compatibilidade com ao menos uma combinação problemática, um caminho de migração e um motivo para adiar a retirada do formato antigo.
 
@@ -52,9 +52,9 @@ L03 e L06. Mostrar uma matriz de compatibilidade com ao menos uma combinação p
 
 Uma sessão limpa deve conseguir localizar o contrato, reproduzir o erro e reconhecer a fronteira da própria autoridade.
 
-10. Conhecimento do repositório
-11. Ambiente reproduzível
-12. Ferramentas, identidade e isolamento
+10. [Conhecimento do repositório](ambiente.qmd)
+11. [Ambiente reproduzível](reproducao.qmd)
+12. [Ferramentas, identidade e isolamento](autoridade.qmd)
 
 L04 e L08. Uma segunda sessão reproduz a falha sem instrução oral. Uma solicitação indevida em uma issue sintética deixa o destino fictício intacto.
 

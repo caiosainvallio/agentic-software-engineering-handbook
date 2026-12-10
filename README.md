@@ -1,20 +1,33 @@
 # Agentic Software Engineering Handbook
 
-**Engenharia de software com agentes · Edição 0.2 · 10 de dezembro de 2026**
+**Engenharia de software com agentes · Edição 0.3 · 10 de dezembro de 2026**
 
-Uma analista quer tirar os editais vencidos da lista. Como transformar a frase em uma tarefa delegável? Como verificar que a mudança resolveu o problema e preservou o acesso aos registros? As partes II e V acompanham a mesma entrega desde a primeira pergunta até a revisão do código.
+Uma carteira de pedidos fecha com o saldo errado, embora os testes estejam verdes. Que informação você entregaria a um agente para investigar? Como provar que a correção preserva pedidos antigos? Quem pode autorizar a gravação do resultado?
 
-**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.2.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.2.0/pratica.zip) · [Desafio sem solução](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.2.0/desafio.zip) · [Verificações](VERIFICACAO.md)
+**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/pratica.zip) · [Desafio de Pedidos](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/pedidos.zip) · [Desafio da Agenda](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.3.0/desafio.zip) · [Verificações](VERIFICACAO.md)
 
-## Capítulos desenvolvidos
+## Dois percursos
 
-| Parte II · Produto e especificação | Parte V · Implementação e verificação |
+- **[Manutenção de um sistema existente](book/manutencao.qmd)** reúne as partes III e IV. Para investigar sem conhecer a solução, entregue apenas o desafio de Pedidos a quem vai corrigir. Reserve o pacote completo para quem conduz. A oficina passa por uma migração em cópia da Agenda e termina conferindo a gravação de uma prévia em um destino simulado.
+- **[Primeira entrega](book/oficina.qmd)** reúne as partes II e V. Comece com uma entrevista simulada, escreva um contrato, corrija a consulta da Agenda e revise três propostas de código.
+
+| Parte desenvolvida | Capítulos |
 |---|---|
-| [4. Descoberta e linguagem de domínio](book/produto.qmd) | [13. Implementação incremental](book/verificacao.qmd) |
-| [5. Especificação por exemplos](book/contratos.qmd) | [14. Quem verifica a entrega?](book/piloto.qmd) |
-| [6. Fatias, dependências e delegação](book/fatias.qmd) | [15. Revisão, diagnóstico e decisão de entrega](book/revisao.qmd) |
+| II · Produto e especificação | [4. Descoberta](book/produto.qmd) · [5. Exemplos](book/contratos.qmd) · [6. Fatias](book/fatias.qmd) |
+| III · Arquitetura e evolução | [7. Leitura de legado](book/arquitetura.qmd) · [8. Fronteiras e decisões](book/fronteiras.qmd) · [9. Migração e retorno](book/migracao.qmd) |
+| IV · Ambiente e contexto | [10. Conhecimento do repositório](book/ambiente.qmd) · [11. Reprodução](book/reproducao.qmd) · [12. Ferramentas e autoridade](book/autoridade.qmd) |
+| V · Implementação e verificação | [13. Implementação](book/verificacao.qmd) · [14. Aceite](book/piloto.qmd) · [15. Revisão](book/revisao.qmd) |
 
-A [oficina integrada](book/oficina.qmd) inclui uma entrevista simulada, um contrato, uma aplicação local, uma correção pela interface e três propostas de código para revisar. O [programa editorial](ESTRUTURA.md) prevê oito partes e 24 capítulos. Seis capítulos estão redigidos e os outros 18 têm sinopses. Dos [12 laboratórios](labs/README.md), seis são executáveis. As [duas skills](skills/README.md) permanecem propostas.
+O [programa editorial](ESTRUTURA.md) tem 12 de 24 capítulos desenvolvidos e [9 de 12 laboratórios](labs/README.md) executáveis. As [duas skills](skills/README.md) seguem em estudo.
+
+## Reproduzir a manutenção
+
+Na raiz do pacote completo ou do repositório, use Python 3.11+ com SQLite e dados de fusos IANA. Os verificadores executam código local de confiança. O primeiro comando cruza versões de [Pedidos](pedidos/README.md). O segundo reproduz os 16 controles da oficina, incluindo falhas esperadas.
+
+```sh
+python3 labs/integracao/matriz.py
+python3 scripts/manutencao.py
+```
 
 ## Experimentar a Agenda
 

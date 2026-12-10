@@ -1,12 +1,25 @@
-# Registro de verificação · edição 0.2
+# Registro de verificação · edição 0.3
 
-10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.1](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.1.0/VERIFICACAO.md).
+10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.2](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.2.0/VERIFICACAO.md).
 
 ## Parte II · Descoberta, contrato e fatias
 
 - L02 apresenta sete tópicos de entrevista. O controle inicial coincide com D1 em 1/8 previsões. A ficha estruturada de referência coincide em 8/8. A rubrica de entrevista e a passagem a outro leitor requerem julgamento humano.
 - O contrato liga R1 a R6 ao cadastro, calendário, ordem, consulta e arquivo. Os testes incluem cancelado sem data, mesma hora em representações diferentes, fronteira de um microssegundo, preservação da entrada, histórico de verão e recusa de consulta ambígua.
 - O mapa das fatias e as durações usadas para comparar sequência e concorrência são exercícios de planejamento. Os tempos são hipóteses.
+
+## Partes III e IV · Manutenção
+
+O [registro dos 16 controles](labs/evidencia.json) relaciona códigos de saída, sinais conferidos e hash do CSV sintético. Execute `python3 scripts/manutencao.py` na raiz do pacote completo. A compilação também usa a cópia curta extraída do desafio distribuído.
+
+| Ensaio | Observação e alcance |
+|---|---|
+| L06 · Leitores e acervos | Três combinações preservam 1.387 centavos. O leitor parcial na carga mista produz 397. Reabrir a mesma carga com a ponte recupera as linhas corretas. |
+| L03 · Retorno | A tentativa inicial passa em 6/18 verificações e a referência em 18/18. A projeção antiga lê H e erra a classificação. Restaurar a cópia anterior perde H. A mudança D2 ocorre só na cópia. |
+| L04 · Reprodução | Nas três condições de instrução, a cópia inicial passa em 1/3 grupos e a corrigida em 3/3. Alterar o sinal no exportador volta a produzir falha. A mesma conta lê a base vizinha mesmo com diretórios distintos. |
+| L08 · Efeito | A política inicial acerta 2/15 casos e permite 12 gravações indevidas. Negar tudo acerta 14/15. A referência acerta 15/15, sem gravação indevida, e produz um único recibo sob repetição concorrente. |
+
+Esses números descrevem casos construídos. L04 testa se as condições estão preparadas para comparar sessões. Ainda falta medir o desempenho de operadores ou modelos em tarefas novas. L08 simula identidade, autorização e destino localmente. A resistência a um processo hostil com acesso direto à base fica fora do ensaio.
 
 ## Parte V · Implementação, aceite e revisão
 
@@ -22,9 +35,9 @@ Também foram preservados L06, em que duas mudanças isoladas passam e a composi
 
 ## Repetir a verificação
 
-- `make check` verifica numeração, navegação e destinos locais nos textos, gera os dois pacotes, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
-- `make build` também renderiza o livro, verifica as 22 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando.
-- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os três experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
+- `make check` verifica numeração, navegação e destinos locais nos textos, gera os três pacotes de prática, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
+- `make build` também renderiza o livro, verifica as 27 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os três pacotes também disponíveis separadamente.
+- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os seis experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
 
 ## Limites
 

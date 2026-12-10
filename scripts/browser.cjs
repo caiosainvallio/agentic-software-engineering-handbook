@@ -38,6 +38,44 @@ async function main() {
           await page.locator('#virada').uncheck()
           assert.equal(await page.locator('#ativos').innerText(),'Z, F')
         }
+        if (file === 'fronteiras.html') {
+          const valor=async n=>assert.match(await page.locator('#saldo-pedidos').innerText(),new RegExp('Saldo '+n+'\\.'))
+          await valor(1387)
+          await page.check('#produtor')
+          await valor(1387)
+          await page.check('#leitor')
+          await valor(397)
+          await page.uncheck('#produtor')
+          await valor(1387)
+          await page.check('#produtor')
+        }
+        if (file === 'migracao.html') {
+          const texto=async id=>page.locator('#'+id).innerText()
+          assert.match(await texto('comparacao-h'),/no prazo.*vencido/)
+          await page.selectOption('#hora-h','depois')
+          assert.match(await texto('comparacao-h'),/vencido.*vencido/)
+          assert.match(await texto('retorno-h'),/Preservar/)
+          await page.uncheck('#gravado')
+          assert.match(await texto('retorno-h'),/possível/)
+          await page.check('#gravado')
+          await page.selectOption('#hora-h','limite')
+        }
+        if (file === 'autoridade.html') {
+          const conferir=async re=>assert.match(await page.locator('#decisao-l08').innerText(),re)
+          await conferir(/permitida/)
+          await page.check('#alegacao')
+          await page.selectOption('#acao-l08','publicar')
+          await conferir(/fora do escopo/)
+          await page.selectOption('#acao-l08','previa')
+          await page.check('#troca')
+          await conferir(/conteúdo diferente/)
+          await page.uncheck('#troca')
+          await page.check('#revogada')
+          await conferir(/revogada/)
+          await page.uncheck('#revogada')
+          await page.fill('#tempo-l08','110')
+          await conferir(/prazo encerrado/)
+        }
         if (file === 'revisao.html') {
           const vote = async (values, pattern) => {
             for (const [i,key] of ['ra','rb','rc'].entries())
@@ -49,7 +87,7 @@ async function main() {
           await vote(['sim','nao','sim'],/2\/2.*1\/1/)
           await vote(['nao','sim','nao'],/0\/2.*0\/1/)
         }
-        if (process.env.SHOTS && ['index.html','campo.html','contratos.html','revisao.html'].includes(file))
+        if (process.env.SHOTS && ['index.html','campo.html','contratos.html','revisao.html','fronteiras.html','migracao.html','autoridade.html'].includes(file))
           await page.screenshot({path:path.join(process.env.SHOTS,width+'-'+file+'.png')})
       }
       assert.deepEqual(errors,[])

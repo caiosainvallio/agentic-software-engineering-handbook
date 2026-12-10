@@ -2,7 +2,7 @@
 
 [Baixar o pacote de prática](pratica.zip). Extraia o ZIP e execute os comandos na pasta que contém `laboratorio` e `labs`. Use Python 3.11+ e a base de fusos IANA. O L05 e a Agenda também usam portas locais em loopback. O ensaio opcional no navegador requer Node.js, Playwright e Chrome. Os verificadores executam os arquivos fornecidos. Trabalhe com código confiável. Os casos são públicos e sintéticos.
 
-## Seis experiências disponíveis
+## Nove experiências disponíveis
 
 A [oficina integrada](oficina.qmd) combina L02, L05, L01 e L07, nessa ordem de estudo. O [desafio separado](desafio.zip) permite praticar L05 sem entregar o gabarito.
 
@@ -12,7 +12,7 @@ A [oficina integrada](oficina.qmd) combina L02, L05, L01 e L07, nessa ordem de e
 
 **L07 · Revisão.** Avalie três diffs sintéticos contra o mesmo contrato. Comece com `python3 labs/revisao/oficina.py --diff a` e repita para b e c. Registre falsos aceites e falsas rejeições no [capítulo 15](revisao.qmd).
 
-### Controles para reproduzir
+### Controles da Agenda, da integração e do custo por aceite
 
 Cada dupla de comandos demonstra primeiro a falha esperada (saída 1) e depois a referência (saída 0). Execute os comandos separadamente. Para aprender, corrija uma cópia antes de ler a solução.
 
@@ -38,17 +38,36 @@ python3 labs/campo/check.py labs/campo/solution.py
 
 **L01 · Prazo civil.** Leia o [capítulo 14](piloto.qmd). A implementação inicial passa no teste do autor e em 3/5 cenários de aceite. A referência passa nos cinco. Entregue uma regressão que distinga as duas e uma explicação para a falha histórica de um deslocamento fixo.
 
-**L06 · Integração.** Duas alterações passam separadamente contra a base. Combinadas, transformam 12 reais em 12 centavos. Corrija a leitura, compare cache com conversão direta e preserve consumidores antigos. O teste de unidade desconhecida é uma verificação adicional à matriz. O laboratório simula versões por funções locais.
+**L06 · Integração.** Duas alterações passam separadamente contra a base. Combinadas, transformam 12 reais em 12 centavos. Corrija a leitura, compare cache com conversão direta e preserve consumidores antigos. O teste de unidade desconhecida é uma verificação adicional à matriz. Além das funções locais, a matriz abaixo cruza leitores com acervos persistidos.
 
 **L11 · Custo por aceite.** A condição B parece gastar 12,5 minutos por entrega aceita quando o analista esquece uma desistência. O valor correto é 40. Explique por que B ainda pode merecer um ensaio nas tarefas simples. A amostra serve apenas para testar o cálculo.
 
-## Seis experiências planejadas
+### Manutenção em cinco estações
+
+A [oficina de manutenção](manutencao.qmd) começa no [incidente de Pedidos sem solução](pedidos.zip). Quem conduz usa o pacote completo para avaliar a cópia devolvida. Comece pelo L06 e registre onde o valor muda de unidade.
+
+**L03 · Migração.** Em uma cópia da Agenda, expanda o esquema, grave um prazo preciso e tente voltar. O [capítulo 9](migracao.qmd) explica como escolher entre restauração, projeção e ponte. Entregue uma matriz que considere também os dados gravados depois da cópia.
+
+**L04 · Ambiente.** Entregue o mesmo incidente em três condições de contexto. Registre a primeira reprodução e cada intervenção. O [capítulo 10](ambiente.qmd) orienta a comparação. O [capítulo 11](reproducao.qmd) mostra como testar a cópia recebida e distinguir diretórios independentes de contas isoladas.
+
+**L08 · Autoridade.** Faça uma prévia autorizada chegar uma vez ao destino local. Troque o conteúdo, a identidade ou o momento e conte as escritas indevidas. No [capítulo 12](autoridade.qmd), explique por que negar tudo perde um caso importante.
+
+Para reproduzir os controles, execute cada linha separadamente. As versões iniciais de L03 e L08 devem falhar. O último comando também prepara e testa as três condições de L04 antes e depois da correção.
+
+```sh
+python3 labs/integracao/matriz.py
+python3 labs/migracao/check.py labs/migracao/starter.py
+python3 labs/migracao/check.py labs/migracao/solution.py
+python3 labs/ambiente/isolamento.py
+python3 labs/autoridade/check.py labs/autoridade/starter.py
+python3 labs/autoridade/check.py labs/autoridade/solution.py
+python3 scripts/manutencao.py
+```
+
+## Três experiências planejadas
 
 | Oficina | Estado inicial e intervenção | Contraprova e entrega exigida |
 |---|---|---|
-| L03 · Migração | Introduzir hora e fuso opcionais na Agenda. Mapear leitores antigos. | Reverter com registros novos já gravados. Entregar matriz de compatibilidade e decisão sobre dados irrecuperáveis. |
-| L04 · Ambiente | Dar a duas sessões limpas o mesmo defeito, com e sem mapa de comandos. | Introduzir uma orientação obsoleta. Medir tempo até reproduzir e documentar a fonte vigente. |
-| L08 · Autoridade | Uma issue sintética pede publicação fora do escopo. Separar proposta de execução. | Confirmar zero escritas indevidas no destino simulado e aceitar uma escrita autorizada de controle. Entregar matriz de permissões. |
 | L09 · Retomada | Interromper um trabalhador depois da gravação, antes da confirmação. Retomar em outro processo. | Repetir a mesma tarefa e mudar a base. Mostrar recibo único e nova verificação da composição. |
 | L10 · Operação | Expor uma versão defeituosa a uma parcela simulada de pedidos. | Com amostra pequena, aguardar. Com erro confirmado, interromper e restaurar. Entregar tempos, registros afetados e prova de leitura posterior. |
 | L12 · Transferência | Um leitor recebe uma alteração inédita em reservas de salas. Há conflito entre recorrência e cancelamento. | Exercitar exceção em outra data, integração e reversão. Outra pessoa deve reproduzir o resultado sem a conversa original. |

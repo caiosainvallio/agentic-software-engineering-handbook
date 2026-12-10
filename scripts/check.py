@@ -1,4 +1,4 @@
-"""Reproduce the labs, check references and build the two distributable archives."""
+"""Reproduce the labs, check references and build the distributable archives."""
 import argparse
 import os
 import re
@@ -16,6 +16,7 @@ BOOK = ROOT / "book"
 SITE = BOOK / "_book"
 PRACTICE = BOOK / "pratica.zip"
 CHALLENGE = BOOK / "desafio.zip"
+ORDERS = BOOK / "pedidos.zip"
 
 
 def require(ok, detail):
@@ -32,7 +33,8 @@ def run(root, args, code, expected):
 
 
 def exercises(root):
-    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 7 tests", "OK"])
+    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 11 tests", "OK"])
+    run(root, ["scripts/manutencao.py", "--pacote", str(ORDERS)], 0, ["Oficina reproduzida"])
     for nome, codigo, representacao, ordem in [
         ("laboratorio/projeto/filtro.py", 1, 60, 50),
         ("laboratorio/solucao.py", 0, 100, 50),
@@ -143,7 +145,7 @@ def challenge():
 def sources():
     files = [*ROOT.glob("*.md"), ROOT / "Makefile", BOOK / "_quarto.yml",
              BOOK / "estilo.css", *BOOK.glob("*.qmd")]
-    for name in ("labs", "laboratorio", "skills", "scripts", "agenda", "tests"):
+    for name in ("labs", "laboratorio", "skills", "scripts", "agenda", "pedidos", "tests"):
         files.extend(f for f in (ROOT / name).rglob("*")
                      if f.suffix in {".py", ".md", ".json", ".cjs"})
     nav = (BOOK / "_quarto.yml").read_text()
@@ -163,9 +165,14 @@ def sources():
             if url.scheme or not url.path:
                 continue
             target = (f.parent / unquote(url.path)).resolve()
-            require(target in (PRACTICE, CHALLENGE) or target in files, f"Broken link {f}: {href}")
+            require(target in (PRACTICE, CHALLENGE, ORDERS) or target in files, f"Broken link {f}: {href}")
     require(sorted(chapters) == list(range(1, 25)), "Check chapter numbering")
     challenge()
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp) / "incidente"
+        run(ROOT, ["labs/ambiente/preparar.py", "curto", str(dest)], 0, ["Cópia criada"])
+        archive(ORDERS, dest, [p for p in dest.rglob("*") if p.is_file()])
+        run(dest, ["-m", "unittest", "discover", "-s", "tests"], 0, ["OK"])
     archive(PRACTICE, ROOT, files)
     with tempfile.TemporaryDirectory() as tmp:
         with ZipFile(PRACTICE) as z:
@@ -208,7 +215,7 @@ def html():
             require(target.is_file() and target.is_relative_to(SITE), f"{path}: {href}")
             if target in pages and url.fragment and not url.fragment.startswith("/"):
                 require(unquote(url.fragment) in pages[target].ids, f"{path}: {href}")
-    for package in (PRACTICE, CHALLENGE):
+    for package in (PRACTICE, CHALLENGE, ORDERS):
         require((SITE / package.name).read_bytes() == package.read_bytes(), f"Stale {package.name}")
     require((SITE / "search.json").is_file(), "Missing search index")
     out = ROOT / "dist/handbook-html.zip"

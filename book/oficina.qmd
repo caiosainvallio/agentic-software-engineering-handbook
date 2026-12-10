@@ -70,3 +70,5 @@ Para cada dimensão, marque ausente, reproduzida com ajuda ou reproduzida sem aj
 Uma comparação útil mantém a base, o contrato e o orçamento e varia apenas a forma de passagem. A recebe o desafio usual. B recebe também uma previsão de fronteira preparada na sessão anterior. Meça tempo total, primeira aprovação, alterações desnecessárias e capacidade de outra pessoa refazer o diagnóstico. Cobre de B a preparação adicional. Separe os resultados de quem já conhece o caso.
 
 O teste automático desta edição extrai o desafio, demonstra a falha, troca o adaptador pela referência e repete o aceite. Essa é uma calibração do instrumento. A transferência para um leitor novo e o ganho com agentes continuam perguntas de [campo](campo.qmd).
+
+**Próximo percurso.** Na [oficina de manutenção](manutencao.qmd), a regra já tem consumidores. Investigue quais deles precisam mudar antes de autorizar uma nova escrita.

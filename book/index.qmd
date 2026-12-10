@@ -1,33 +1,41 @@
 # Guia de leitura {.unnumbered}
 
 ::: {.abertura}
-[EDIÇÃO 0.2  ·  DEZEMBRO DE 2026]{.selo}
+[EDIÇÃO 0.3  ·  DEZEMBRO DE 2026]{.selo}
 
-[Da primeira pergunta à revisão da entrega]{.chamada}
+[Como mudar um sistema que outras pessoas já usam?]{.chamada}
 
-Uma analista pede para tirar os editais vencidos da lista. Acompanhe a decisão de produto, reproduza uma falha pela tela e revise três soluções que passaram nos próprios testes.
+Um relatório fecha com o valor errado. Uma migração permite ler todos os registros e ainda assim perde o sentido de um prazo. Investigue os dois casos, prepare uma segunda sessão e verifique quem pode registrar a entrega.
 
-[Começar pelo pedido](produto.qmd) · [Fazer a oficina](oficina.qmd) · [Baixar a prática](pratica.zip)
+[Começar a investigação](arquitetura.qmd) · [Oficina de manutenção](manutencao.qmd) · [Baixar a prática](pratica.zip)
 :::
 
-## Duas partes completas
+## Escolha um percurso
 
-| Parte II · Produto e especificação | Parte V · Implementação e verificação |
+**Primeira entrega.** A [oficina da Agenda](oficina.qmd) começa com um pedido ambíguo e termina na revisão. Para tentar a correção sem gabarito, use o [desafio da Agenda](desafio.zip).
+
+**Manutenção de legado.** Comece pelo [incidente de Pedidos sem solução](pedidos.zip) se quiser investigar antes de conhecer a causa. A [oficina de manutenção](manutencao.qmd) combina diagnóstico, migração, contexto, reprodução e autoridade.
+
+**Condução dos exercícios.** O [pacote completo](pratica.zip) contém as duas aplicações, soluções, verificadores e fichas. Extraia o ZIP e execute os comandos na raiz. Use Python 3.11+, SQLite, dados de fusos IANA e acesso a portas de loopback para a Agenda. Os verificadores executam código de confiança.
+
+## Quatro partes desenvolvidas
+
+| Parte | Capítulos |
 |---|---|
-| [4. Descoberta e linguagem de domínio](produto.qmd) | [13. Implementação incremental](verificacao.qmd) |
-| [5. Especificação por exemplos](contratos.qmd) | [14. Quem verifica a entrega?](piloto.qmd) |
-| [6. Fatias, dependências e delegação](fatias.qmd) | [15. Revisão, diagnóstico e decisão](revisao.qmd) |
+| II · Produto e especificação | [4. Descoberta](produto.qmd) · [5. Exemplos](contratos.qmd) · [6. Fatias](fatias.qmd) |
+| III · Arquitetura e evolução | [7. Legado](arquitetura.qmd) · [8. Fronteiras](fronteiras.qmd) · [9. Migrações](migracao.qmd) |
+| IV · Ambiente e contexto | [10. Conhecimento](ambiente.qmd) · [11. Reprodução](reproducao.qmd) · [12. Autoridade](autoridade.qmd) |
+| V · Implementação e verificação | [13. Implementação](verificacao.qmd) · [14. Aceite](piloto.qmd) · [15. Revisão](revisao.qmd) |
 
-O programa prevê oito partes e 24 capítulos. Seis capítulos estão desenvolvidos. Os outros dezoito têm sinopses. A [oficina integrada](oficina.qmd) conecta os seis por uma aplicação local com dados fictícios. Há [seis laboratórios executáveis](laboratorios.qmd) e [duas propostas de skills](habilidades.qmd).
+O programa prevê oito partes e 24 capítulos. Doze capítulos estão desenvolvidos. Os demais têm sinopses no [mapa temático](temas.qmd). Há [nove laboratórios executáveis](laboratorios.qmd) e [duas propostas de skills](habilidades.qmd).
 
-## Escolha como estudar
+## Seis experimentos no navegador
 
-**Quero fazer a entrega.** Baixe [o desafio sem solução](desafio.zip). Extraia o arquivo, leia o pedido e tente uma correção antes de consultar o livro. Quem conduz a revisão usa o [pacote completo](pratica.zip).
+- [Avance o relógio ou cancele um edital](contratos.qmd).
+- [Combine versões do produtor e do leitor](fronteiras.qmd).
+- [Descubra quando o retorno perde informação](migracao.qmd).
+- [Mude o conteúdo, a validade e a ação solicitada](autoridade.qmd).
+- [Calibre um parecer de revisão](revisao.qmd).
+- [Varie o custo de uma tarefa abandonada](campo.qmd).
 
-**Quero conhecer a referência.** Extraia o pacote completo e rode `python3 -m agenda` na raiz. Abra [a Agenda](http://127.0.0.1:8765/). O servidor usa loopback e o relógio fica fixo. Use Python 3.11+ e base de fusos IANA. Termine com Ctrl+C.
-
-**Quero explorar uma hipótese.** [Mude o relógio e o cancelamento](contratos.qmd), [calibre seu parecer](revisao.qmd) ou [varie o custo do abandono](campo.qmd). Os resultados dos simuladores são didáticos.
-
-**Quero desenhar o processo da equipe.** Comece pelos [modelos de fábrica](fabricas.qmd), pela [evidência empírica](pesquisa.qmd) e pelo [mapa temático](temas.qmd). A [bibliografia comentada](referencias.qmd) distingue estudos, relatos e especificações.
-
-Esta síntese independente estuda o desenvolvimento de software com agentes. O [handbook de engenharia de agentes](https://github.com/caiosainvallio/agent-engineering-handbook) trata da situação complementar em que o próprio produto toma decisões com um modelo.
+Para desenhar o processo de uma equipe, consulte os [modelos de fábrica](fabricas.qmd), a [pesquisa empírica](pesquisa.qmd) e as [referências comentadas](referencias.qmd). Esta síntese independente estuda o desenvolvimento de software com agentes. O [handbook de engenharia de agentes](https://github.com/caiosainvallio/agent-engineering-handbook) trata da situação complementar em que o próprio produto toma decisões com um modelo.

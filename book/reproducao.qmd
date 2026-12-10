@@ -1,0 +1,84 @@
+# 11. Construir um ambiente reproduzível
+
+Uma pessoa recebe a frase “rodei os testes e não consegui reproduzir”. Na investigação seguinte, descobre que o executor usou o formato antigo, abriu uma base de ontem e examinou o leitor da pasta vizinha. As três operações funcionaram. Nenhuma respondeu à pergunta do incidente.
+
+Neste capítulo vamos projetar o ambiente como parte do método experimental. Ao final, outra sessão deve conseguir preparar a entrada, observar a falha, intervir em uma única fronteira, verificar a mudança e abandonar a cópia sem afetar outra tarefa.
+
+## Descreva o ciclo de trabalho do agente
+
+Uma execução delegada precisa de ações possíveis e sinais que permitam escolher a próxima ação. No incidente de Pedidos, a consulta à base distingue duas hipóteses. Se a unidade já sumiu, investigue o produtor. Se chegou ao leitor, examine a conversão. Se a saída interna estiver correta e o arquivo divergir, siga a serialização. Cada observação reduz a busca.
+
+Esse é um uso concreto de *harness engineering*. O cliente do agente, o processo de teste, o estado preparado e os sinais observáveis formam o ambiente. Trocar o modelo sem corrigir uma amostra que nunca ativa o defeito deixa o problema de observação intacto.
+
+| Etapa | Mecanismo da oficina | Como descobrir uma falha do próprio ambiente |
+|---|---|---|
+| Preparar | Cópia identificada, diretório exclusivo e carga conhecida | Tentar criar a mesma base duas vezes |
+| Observar | Consulta independente do corpo e CSV do consumidor | Confirmar que P2 tem unidade explícita na carga mista |
+| Intervir | Troca do leitor mantendo a entrada | Comparar o conteúdo persistido antes e depois |
+| Verificar | Processo novo, expectativas externas e caso inválido | Entregar a versão defeituosa ao mesmo avaliador |
+| Encerrar | Guardar evidência mínima e descartar estado temporário | Repetir em outra pasta sem aproveitar caches ou arquivos anteriores |
+
+## Prepare uma cópia cuja identidade seja verificável
+
+Use o [incidente separado](pedidos.zip). Em uma pasta nova, entre na raiz extraída. Os comandos rodam localmente, sem instalar bibliotecas. Confira o executável, o módulo efetivo e o mecanismo de armazenamento.
+
+```sh
+python3 -c "import sys, sqlite3, pedidos; print(sys.executable, sys.version, sqlite3.sqlite_version, pedidos.__file__)"
+python3 -m pedidos criar carteira.sqlite --formato misto
+python3 -m pedidos exportar carteira.sqlite --execucao teste-01 --rastro teste-01.json > teste-01.csv
+```
+
+Use nomes novos também para o CSV. O shell pode truncar o destino da saída antes de o programa validar a solicitação. A criação exclusiva da base e do rastro não protege um arquivo redirecionado pelo shell. Em um serviço, grave em destino temporário, confira o resultado e publique apenas depois de decidir como tratar colisões.
+
+O manifesto `base.json` identifica as fontes recebidas. Guarde uma cópia antes de permitir edição. Um hash recalculado pelo próprio autor sobre qualquer arquivo só relaciona bytes. Para demonstrar qual versão foi autorizada, compare com uma origem confiável e registre quem a aprovou. Registre também versão do cliente, modelo, opções relevantes e ferramentas disponíveis se houver inferência.
+
+## Relacione observações sem carregar a conversa inteira
+
+Abra `teste-01.json`. Cada linha identifica execução, pedido, corpo recebido e saída em centavos. O documento inclui o resumo do CSV gerado. A consulta independente do banco confirma se a entrada registrada corresponde ao evento persistido. A expectativa do operador vem do contrato.
+
+```sh
+python3 -c "import hashlib,json,pathlib; p=pathlib.Path; r=json.loads(p('teste-01.json').read_text()); print(r['linhas'][1]); print(hashlib.sha256(p('teste-01.csv').read_bytes()).hexdigest()==r['csv_sha256'])"
+```
+
+O resultado da comparação de bytes deve ser verdadeiro inclusive na aplicação defeituosa. Isso demonstra que a saída observada corresponde ao conteúdo registrado. Para saber se o valor em centavos está correto, ainda precisamos conferir a conversão. Uma divergência de hash exigiria investigar se o arquivo foi truncado, transformado ou trocado entre execuções.
+
+Os registros completos são aceitáveis aqui porque os dados foram inventados. Para outro projeto, determine o menor conjunto de campos que localiza a divergência. Prefira identificadores da tentativa, versões, categorias de erro e contagens. Não exporte conteúdo privado para um registro comum entre empresas. Mesmo um hash pode identificar um valor previsível por comparação.
+
+## Teste a cópia devolvida de fora
+
+Na raiz do pacote completo, aponte para a pasta que recebeu do executor.
+
+```sh
+python3 labs/ambiente/check.py ../candidata
+```
+
+O avaliador inicia o Python com `-I` e insere explicitamente a raiz candidata no caminho de importação. Isso reduz interferência de variáveis de importação e evita que o livro forneça a implementação correta por engano. Ele cria bases temporárias, lê a entrada diretamente, compara linhas e ordem com o gabarito, confere rastro e arquivo e exige recusa de uma unidade inválida sem relatório parcial. O interpretador continua com a autoridade do usuário local. Execute somente material confiável.
+
+Há três grupos. A cópia inicial passa apenas no antigo. A referência passa nos três com `python3 labs/ambiente/check.py .`. Antes de aprovar uma devolução real, examine a diferença completa e execute também o teste acrescentado pelo autor na base anterior. Três grupos aceitos não cobrem todas as entradas de P1.
+
+Um erro de inicialização merece diagnóstico separado. Se nem a referência iniciar, confira versão, pasta e acesso à base. Se tanto a versão defeituosa quanto a referência passarem, suspeite de importação incorreta, amostra incapaz de distinguir as duas ou verificação pulada. Se apenas a candidata falhar, localize a primeira divergência e registre a revisão.
+
+## Duas cópias podem interferir?
+
+Na raiz completa, execute `python3 labs/ambiente/isolamento.py`. O programa cria duas árvores de fontes iguais e processa cargas diferentes em paralelo. Ambas usam os mesmos nomes relativos de base e rastro. A primeira conserva o formato antigo e a segunda, o misto. O resultado mostra que a separação de diretórios resolveu a colisão para esses caminhos.
+
+O programa então pede à segunda cópia que crie a base no caminho já ocupado pela primeira. A criação é recusada e o conteúdo permanece igual. Em seguida, a segunda lê a base da primeira com sucesso. O mesmo usuário tem acesso aos dois destinos. Se o requisito fosse confidencialidade entre empresas, essa última observação reprovaria o desenho.
+
+Um [worktree do Git](https://git-scm.com/docs/git-worktree) separa árvores de trabalho e compartilha parte do repositório. Bancos, caches globais, portas, filas, credenciais e serviços remotos precisam de decisões próprias. Na Agenda, os testes HTTP escolhem portas efêmeras e consultam a porta efetivamente atribuída. Fixar a mesma porta para duas sessões poderia produzir falha de inicialização ou levar um teste ao processo errado.
+
+## Retomar depois de uma execução incompleta
+
+Imagine que a base e o rastro existam, mas o CSV esteja vazio. O programa pode ter gravado a evidência antes de falhar no envio da saída. Confira os bytes recebidos. Em uma nova tentativa, preserve o material parcial, use outro identificador e outro arquivo. Se o efeito foi apenas uma consulta local, uma nova leitura é suficiente. Se a saída tiver sido encaminhada a outro serviço, descubra primeiro se houve consumo.
+
+O [relato da Anthropic sobre sessões longas](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents) discute preparação inicial, progresso incremental e passagem de estado. Um teste útil para qualquer dessas práticas é entregar somente a nota e os artefatos a um segundo operador. Marque toda pista oral que ele precisar pedir. Essa lista indica onde o ambiente ainda depende da memória da primeira pessoa.
+
+<details>
+<summary>Exercício comentado · O teste passou na máquina errada</summary>
+
+A referência e a candidata possuem o mesmo nome de módulo. Um comando executado na raiz do livro importa a referência enquanto lê apenas um arquivo de configuração da candidata. Como testar o avaliador?
+
+Entregue a cópia inicial conhecida por falhar e exija a divergência em P2. Registre o caminho do módulo efetivamente carregado. Repita em processo novo com a raiz candidata explícita. Depois altere apenas a camada de exportação em uma cópia descartável e confirme que o avaliador volta a falhar. Esse último controle distingue testar a aplicação inteira de importar somente o leitor. A [oficina da Agenda](oficina.qmd) demonstra o mesmo princípio alterando um link.
+
+</details>
+
+**Entrega do capítulo.** Uma reprodução em pasta nova, uma comparação de bases e uma evidência da fronteira que o diretório não protege. O [capítulo 12](autoridade.qmd) leva a decisão ao destino que pode produzir o efeito.
