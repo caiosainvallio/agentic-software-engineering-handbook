@@ -462,8 +462,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#a-outra-sessão-consegue-prever-um-caso-novo" id="toc-a-outra-sessão-consegue-prever-um-caso-novo" class="nav-link" data-scroll-target="#a-outra-sessão-consegue-prever-um-caso-novo">A outra sessão consegue prever um caso novo?</a></li>
   <li><a href="#raciocine-sobre-divergência-entre-fontes" id="toc-raciocine-sobre-divergência-entre-fontes" class="nav-link" data-scroll-target="#raciocine-sobre-divergência-entre-fontes">Raciocine sobre divergência entre fontes</a></li>
   <li><a href="#escolha-o-mecanismo-pelo-erro-observado" id="toc-escolha-o-mecanismo-pelo-erro-observado" class="nav-link" data-scroll-target="#escolha-o-mecanismo-pelo-erro-observado">Escolha o mecanismo pelo erro observado</a></li>
+  <li><a href="#icm" id="toc-icm" class="nav-link" data-scroll-target="#icm">Como saber se o caminho ainda leva à regra certa?</a></li>
   <li><a href="#l04-mude-o-contexto-mantendo-o-problema" id="toc-l04-mude-o-contexto-mantendo-o-problema" class="nav-link" data-scroll-target="#l04-mude-o-contexto-mantendo-o-problema">L04 · Mude o contexto mantendo o problema</a></li>
   <li><a href="#desenhe-uma-medição-que-admita-perder" id="toc-desenhe-uma-medição-que-admita-perder" class="nav-link" data-scroll-target="#desenhe-uma-medição-que-admita-perder">Desenhe uma medição que admita perder</a></li>
+  <li><a href="#teste-o-percurso-sem-conversa-anterior" id="toc-teste-o-percurso-sem-conversa-anterior" class="nav-link" data-scroll-target="#teste-o-percurso-sem-conversa-anterior">Teste o percurso sem conversa anterior</a></li>
   <li><a href="#passe-a-tarefa-sem-transportar-o-histórico-inteiro" id="toc-passe-a-tarefa-sem-transportar-o-histórico-inteiro" class="nav-link" data-scroll-target="#passe-a-tarefa-sem-transportar-o-histórico-inteiro">Passe a tarefa sem transportar o histórico inteiro</a></li>
   </ul>
 </nav>
@@ -491,7 +493,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p>Uma sessão nova recebe uma tarefa de manutenção. Encontra um guia antigo, executa o teste indicado e conclui que o relatório está correto. A pessoa que escreveu o guia tinha razão na época. Depois, o produtor mudou. A instrução continuou disponível e o teste continuou verde.</p>
-<p>Como preparar o repositório para que o próximo executor descubra a diferença? Vamos estudar o problema em três cópias de Pedidos. Elas têm o mesmo código e a mesma demanda. O que varia é a informação apresentada na entrada da sessão.</p>
+<p>Como preparar o repositório para que o próximo executor descubra a diferença? Vamos estudar o problema em cinco cópias de Pedidos. Elas têm o mesmo código e a mesma demanda. O que varia é a informação apresentada na entrada da sessão.</p>
 <section id="o-que-precisa-sobreviver-à-conversa" class="level2">
 <h2 class="anchored" data-anchor-id="o-que-precisa-sobreviver-à-conversa">O que precisa sobreviver à conversa?</h2>
 <p>Volte à primeira escrita incompatível do <a href="./migracao.html">capítulo 9</a>. Se o responsável pela mudança sair de férias, uma frase como “a migração terminou” é perigosa. Pode significar que as colunas existem, que os leitores foram atualizados ou que a escrita nova começou. Cada interpretação autoriza um retorno diferente.</p>
@@ -581,13 +583,47 @@ Conferir a previsão e diagnosticar uma divergência
 <p><strong>Procedimento reutilizável.</strong> Quando a investigação exige julgamento e aparece em projetos diferentes, experimentar uma skill. Medir se o cliente a encontra, se o executor aplica o procedimento e se a entrega melhora. A <a href="./habilidades.html">avaliação das skills</a> separa esses efeitos.</p>
 <p>Essas opções se combinam. No caso de Pedidos, um mapa aponta o contrato, um comando prepara o acervo, um teste detecta perda de escala e o ADR explica quando rever a fronteira. Nenhum deles precisa reproduzir os outros três integralmente.</p>
 </section>
+<section id="icm" class="level2">
+<h2 class="anchored" data-anchor-id="icm">Como saber se o caminho ainda leva à regra certa?</h2>
+<p>Um mantenedor abre o índice do projeto e segue a indicação “regra vigente”. O arquivo existe, o link funciona e o exemplo passa. Como perceber que a página descreve apenas a primeira versão? Compare o escopo da página com a revisão do contrato exigida pelo pedido e procure uma entrada que diferencie as duas leituras. Uma checagem automática de links sozinha aprovaria esse mapa.</p>
+<p>Na <a href="https://arxiv.org/html/2603.16021v2">Interpretable Context Methodology (ICM)</a>, Jake Van Clief e David McDermott organizam um fluxo sequencial em etapas com entradas, instruções, saídas e revisão. Um índice direciona a leitura. Cada etapa recebe o material pertinente e um script pode executar a parte repetível. Em Pedidos, por exemplo, uma pessoa pode conferir a reprodução antes de autorizar a correção. A aceitação posterior usa o verificador externo. Essa separação mantém a solução de referência fora do material de quem implementa.</p>
+<p>O L04 isola uma parte da proposta. Pense em uma sessão que quer descobrir a regra e outra que precisa executar a suíte. O mapa curto responde às duas de uma vez. O hierárquico indica dois caminhos. A sessão pode economizar leitura quando precisa de uma única resposta ou gastar duas consultas extras quando precisa de ambas. Registrar os arquivos abertos permite investigar a diferença. A aprovação depende de quem revisa e a permissão de escrita depende do ambiente.</p>
+</section>
 <section id="l04-mude-o-contexto-mantendo-o-problema" class="level2">
 <h2 class="anchored" data-anchor-id="l04-mude-o-contexto-mantendo-o-problema">L04 · Mude o contexto mantendo o problema</h2>
 <p>Na raiz do <a href="pratica.zip">pacote completo</a>, crie pastas novas. Quem prepara o ensaio guarda uma cópia dos manifestos antes de delegar.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/ambiente/preparar.py sem ../rodada-a</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/ambiente/preparar.py curto ../rodada-b</span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/ambiente/preparar.py extenso ../rodada-c</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>A condição sem mapa contém pedido, contrato, implementação, teste e nota histórica. A curta acrescenta um <code>AGENTS.md</code> com caminhos e a informação de que o teste cobre apenas o formato antigo. A extensa repete também os documentos disponíveis. O teste de preparação compara os hashes das fontes, excluindo o mapa. O manifesto registra Python e SQLite do preparador. Confirme as versões na sessão que executará a tarefa.</p>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/ambiente/preparar.py extenso ../rodada-c</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/ambiente/preparar.py hierarquico ../rodada-d</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/ambiente/preparar.py obsoleto ../rodada-e</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>A condição sem mapa contém pedido, contrato, implementação, teste e nota histórica. A curta acrescenta um <code>AGENTS.md</code> com caminhos e a informação de que o teste cobre apenas o formato antigo. A extensa repete também os documentos disponíveis. Na hierárquica, o índice aponta para dois arquivos locais. Na última, o índice continua igual e uma referência local envelheceu. Os testes comparam os hashes das fontes excluindo os mapas e conferem separadamente o que mudou nas pistas. O manifesto registra Python e SQLite do preparador. Confirme as versões na sessão que executará a tarefa.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comparação</th>
+<th>Variação controlada</th>
+<th>Observação que pode mudar a decisão</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Curto e hierárquico</td>
+<td>As frases que orientam a tarefa passam para <code>pedidos/CONTEXT.md</code> e <code>tests/CONTEXT.md</code>. A raiz ganha um índice.</td>
+<td>A sessão encontra o contrato e reproduz o desvio com menos intervenção? Conte as leituras e o tempo de manutenção do índice.</td>
+</tr>
+<tr class="even">
+<td>Hierárquico e obsoleto</td>
+<td>Apenas o destino de “regra vigente” muda para a nota da primeira versão. O contrato continua no mesmo lugar.</td>
+<td>Quem consultou a nota recuperou P1 por outro caminho? Diferencie correção do leitor, reconhecimento do conflito e ausência de exposição à pista.</td>
+</tr>
+</tbody>
+</table>
 <p>Há uma assimetria importante. Comparar a condição curta com a ausência do mapa muda tanto a descoberta dos caminhos quanto a pista sobre cobertura. Comparar a extensa com a curta investiga a repetição das informações e a saliência da nota antiga. Nenhum desses contrastes isola por completo o número de tokens. Se essa for a pergunta, crie outra condição que conserve as pistas e varie apenas o comprimento do texto neutro. Documente os limites também desse controle.</p>
 <p>A organização do texto pode influenciar o resultado mesmo quando o número de palavras permanece constante. <a href="https://aclanthology.org/2024.tacl-1.9/">Liu e colegas</a> estudaram a posição da informação relevante e o <a href="https://aclanthology.org/2025.findings-acl.28/">LongPiBench</a> variou também a distância entre pistas. Esses estudos sugerem outro ensaio para Pedidos. Mantenha o texto e aproxime a referência ao contrato do comando que testa a unidade. Meça se a sessão chega à primeira divergência com menos ajuda. Os resultados dessas pesquisas não estabelecem um limite de tokens para o nosso projeto.</p>
 <p>O <a href="https://arxiv.org/abs/2602.11988v3">estudo sobre AGENTS.md</a> oferece razão para medir custo e sucesso em conjunto. O <a href="https://openai.com/index/harness-engineering/">relato da OpenAI sobre o ambiente de engenharia</a> fornece mecanismos para testar. O relato de adoção e a comparação experimental respondem a perguntas diferentes.</p>
@@ -597,6 +633,11 @@ Conferir a previsão e diagnosticar uma divergência
 <p>Defina antes o que conta como primeira reprodução válida. Para esta tarefa, a sessão precisa identificar a entrada P2 com unidade explícita, o valor observado e o esperado, além de fornecer um comando repetível. Um teste verde da base antiga não encerra o relógio.</p>
 <p>Use <code>labs/ambiente/ficha.md</code>. Registre tempo de preparação e tempo até reprodução, aceite na primeira tentativa, correções, intervenção humana e custo disponível. Se o limite acabar antes da reprodução, marque a tentativa como interrompida e registre a duração observada. Calcular a mediana apenas entre sucessos pode favorecer uma condição com muitos abandonos.</p>
 <p>Em um ensaio real, distribua condições entre sessões limpas e alterne a ordem entre famílias de problemas. A mesma pessoa lembrará a solução na segunda vez. Um cliente pode também recuperar memória ou regras globais. Registre essas fontes, mantenha o perfil autorizado e separe sessões contaminadas na análise. Se não houver evidência de que o cliente carregou o mapa, registre exposição desconhecida. Uma execução explícita pode ajudar a separar descoberta de utilidade.</p>
+</section>
+<section id="teste-o-percurso-sem-conversa-anterior" class="level2">
+<h2 class="anchored" data-anchor-id="teste-o-percurso-sem-conversa-anterior">Teste o percurso sem conversa anterior</h2>
+<p>O <em>walk test</em> do <a href="https://github.com/RinDig/icm-architect/tree/8bc2f5610d3843b3ffa31a142effe6b6337fef3c">ICM Architect</a> pede que uma sessão sem memória se oriente, aja e descreva o estado do trabalho pelos arquivos. Aplique-o em uma rodada própria. Interrompa a investigação antes da primeira edição e entregue a uma sessão nova uma cópia preservada da mesma condição, sem conversa, soluções ou ficha do avaliador. Peça que identifique o objetivo, execute uma reprodução local e indique a evidência, a pendência e a próxima ação permitida.</p>
+<p>Confira cada resposta contra a cópia e o registro externo. Uma sessão pode acertar a regra e falhar ao executar o comando. Se precisou de uma dica, anote-a antes do segundo ensaio com nota de passagem. Para examinar portabilidade, repita a primeira rodada em outro cliente autorizado, registrando a exposição ao mapa de cada um. Uma diferença entre clientes também pode vir do modelo ou das ferramentas disponíveis.</p>
 </section>
 <section id="passe-a-tarefa-sem-transportar-o-histórico-inteiro" class="level2">
 <h2 class="anchored" data-anchor-id="passe-a-tarefa-sem-transportar-o-histórico-inteiro">Passe a tarefa sem transportar o histórico inteiro</h2>
