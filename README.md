@@ -6,7 +6,7 @@
 
 Quando vale delegar uma mudança de software? Como verificar a entrega e saber se outra pessoa conseguirá mantê-la? O livro acompanha três projetos em oito partes, da sugestão no editor à decisão de adoção pela equipe.
 
-**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.8.0/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.8.0/pratica.zip) · [Desafio de Pedidos](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.8.0/pedidos.zip) · [Desafio da Agenda](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.8.0/desafio.zip) · [Desafio de Salas](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.8.0/salas.zip) · [Verificações](VERIFICACAO.md)
+**[Livro em HTML](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/handbook-html.zip)** · [Prática completa](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/pratica.zip) · [Desafio de Pedidos](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/pedidos.zip) · [Desafio da Agenda](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/desafio.zip) · [Desafio de Salas](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/salas.zip) · [Verificações](VERIFICACAO.md)
 
 Para começar do início, leia [Da sugestão à entrega](book/trabalho.qmd). Se você vai participar do L12 sem pistas, abra somente o desafio de Salas antes de consultar a parte VIII ou o pacote completo.
 
@@ -41,8 +41,8 @@ O [programa editorial](ESTRUTURA.md) tem 24 capítulos, [12 laboratórios execut
 
 ## Duas skills experimentais
 
-- [Desenhar a mudança](skills/software-change-design/SKILL.md) · [Baixar software-change-design](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.8.0/software-change-design.zip)
-- [Revisar a entrega](skills/software-delivery-review/SKILL.md) · [Baixar software-delivery-review](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/download/v0.8.0/software-delivery-review.zip)
+- [Desenhar a mudança](skills/software-change-design/SKILL.md) · [Baixar software-change-design](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/software-change-design.zip)
+- [Revisar a entrega](skills/software-delivery-review/SKILL.md) · [Baixar software-delivery-review](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/software-delivery-review.zip)
 
 Consulte a [instalação e os exemplos](skills/README.md). Os pacotes são independentes. O [ensaio inicial](skills/evaluation/results.md) registra as decisões observadas e os limites da comparação.
 
@@ -66,7 +66,19 @@ Extraia o pacote completo ou use o repositório. Na raiz, com Python 3.11+, base
 
 Extraia o ZIP do livro inteiro e abra `index.html`. Para usar a busca, sirva a pasta extraída com `python3 -m http.server 8000 --bind 127.0.0.1` e abra [localhost](http://127.0.0.1:8000/).
 
-Com Make, `make check` monta e testa os pacotes de prática. `make build` também renderiza com Quarto CLI (testado com 1.6.40), confere o HTML e gera `dist/handbook-html.zip`. `make preview` compila e abre um servidor local na porta 8000. Os ensaios opcionais de navegador estão no [registro](VERIFICACAO.md). A integração contínua compila o livro no GitHub. A publicação no [GitHub Pages](https://caiosainvallio.github.io/agentic-software-engineering-handbook/) usa a raiz da branch `gh-pages`. Para atualizar o site, publique nessa branch o conteúdo extraído do `handbook-html.zip` da edição validada, mantendo `.nojekyll` na raiz. Alterações em `main` passam pela verificação sem substituir automaticamente a edição online.
+Com Make, `make check` monta e testa os pacotes de prática. `make build` também renderiza com Quarto CLI (testado com 1.6.40), confere o HTML e gera `dist/handbook-html.zip`. `make preview` compila e abre um servidor local na porta 8000. Os ensaios opcionais de navegador estão no [registro](VERIFICACAO.md).
+
+## Publicar uma versão
+
+O [workflow Livro e publicação](https://github.com/caiosainvallio/agentic-software-engineering-handbook/actions/workflows/book.yml) compila o livro, executa os testes e verifica os downloads em cada pull request e push na `main`. O artefato de conferência fica disponível no Actions. A publicação no Pages e no histórico de versões exige uma execução manual.
+
+1. Revise o commit da `main` e consulte as [versões anteriores](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases).
+2. Em **Actions → Livro e publicação → Run workflow**, selecione `main`, informe uma versão estável inédita no formato `vX.Y.Z` e marque **Publicar site e release**. Deixe a opção desmarcada para ensaiar a compilação. Incremente o último número para correções, o segundo para acréscimos compatíveis e o primeiro para mudanças incompatíveis.
+3. Confira os jobs de implantação e publicação. O site e os ZIPs vêm da mesma compilação. O fluxo confere o commit e os arquivos no Pages antes de criar a release, depois verifica a tag e os hashes dos downloads.
+
+Para conferir um download, obtenha `SHA256SUMS` e os ZIPs da mesma release e execute `shasum -a 256 -c SHA256SUMS` na pasta dos arquivos. O ZIP `handbook-html.zip` contém o livro e os materiais da edição. As versões dos dois handbooks são independentes.
+
+Se a publicação parar depois da implantação, confira o site, a tag e a lista de releases, inclusive rascunhos. Se o commit ainda for o atual e a versão estiver livre, repita os jobs que falharam. Preserve tags publicadas. Para reverter conteúdo, restaure a versão desejada em uma mudança revisada na `main` e publique com versão superior. A branch `gh-pages`, quando presente, é somente histórica.
 
 ## Pesquisa e relação com os outros projetos
 

@@ -16,6 +16,8 @@ Acompanhe uma mudança desde a primeira sugestão até a manutenção por outra 
 
 **Revisão e prevenção.** Descubra por que uma alteração pode passar nos testes e ainda mandar alguém para a sala errada. Comece pela [revisão por risco](revisao.qmd), veja [como evitar a repetição](fabrica-local.qmd) e, depois do L12, [compare três pacotes com as skills](habilidades.qmd#tres-pacotes).
 
+[Livro completo para leitura offline](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/latest/download/handbook-html.zip) · [Histórico de versões e downloads](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases)
+
 ## Escolha um percurso
 
 **Primeira entrega.** A [oficina da Agenda](oficina.qmd) começa com um pedido ambíguo e termina na revisão. Para tentar a correção sem gabarito, use o [desafio da Agenda](desafio.zip).
