@@ -43,9 +43,21 @@ Essa separação evita um erro frequente na delegação. Ao resumir uma conversa
 
 ## Dê nomes às diferenças importantes
 
-**No prazo** significa apenas que a data civil conhecida ainda não terminou. **Acompanhar** inclui também registros ativos sem data. **Vencido** exige uma data passada e ausência de cancelamento. **Cancelado** informa uma decisão independente do relógio. **Todos** conserva a ordem do cadastro disponível.
+Um colega sugere trocar o título **Acompanhar** por **No prazo**. Antes de discutir qual soa melhor, volte à ligação da analista. Onde ficaria um edital ativo sem data publicada?
+
+**No prazo** é uma situação atribuída a um ativo com prazo conhecido que ainda não terminou. **Acompanhar** é uma visão que reúne duas situações, **No prazo** e **Conferir prazo**. Se o agente usar o título sugerido como condição de seleção, a analista perde justamente a linha que motivava a ligação. **Vencido** exige uma data passada e ausência de cancelamento. **Cancelado** informa uma decisão independente do relógio. **Todos** conserva a ordem do cadastro disponível.
 
 Experimente chamar a tela de “Abertos”. Uma pessoa pode interpretar a palavra como garantia de inscrição ou elegibilidade. O sistema não tem os dados necessários. “Acompanhar” descreve uma ação possível mesmo quando falta informação. Essa escolha de linguagem afeta o teste de interface e a conversa de suporte.
+
+## Faça o glossário crescer com as dúvidas
+
+Na [demonstração de Matt Pocock](https://youtu.be/mU8WKII1gpk?t=755), o pedido para limpar a tela de um teleprompter leva a uma pergunta concreta sobre manter a rolagem automática do roteiro. A [entrevista com documentação](https://www.aihero.dev/skills-grill-with-docs) aproveita o vocabulário já estabelecido e registra os termos que a conversa esclarece. Podemos experimentar a mesma prática na Agenda sem inventariar o sistema inteiro.
+
+1. **Localize o termo.** Em `agenda/dominio.py`, siga a diferença entre `situacao`, que classifica um edital, e `selecionar`, que escolhe os itens de uma visão. Em `agenda/web.py`, confira onde o nome da visão e a situação de cada linha aparecem.
+2. **Guarde a decisão uma vez.** As regras R2 e R3 de `agenda/CONTRATO.md` já resolvem a seleção. Uma entrada curta no índice do projeto pode apontar para elas. Se a operação mudar, produto revê a regra na fonte e a equipe atualiza os exemplos afetados.
+3. **Experimente o termo em outra conversa.** Peça a alguém que explique por que o edital S aparece em Acompanhar. A explicação precisa preservar a ação da analista, a situação indicada na linha e a seleção esperada no arquivo.
+
+A [linguagem comum](https://martinfowler.com/bliki/UbiquitousLanguage.html) tem um [contexto de validade](https://martinfowler.com/bliki/BoundedContext.html). Um parceiro pode usar “aberto” para dizer que aceita inscrições. Se a Agenda só conhece datas e cancelamentos, registre o limite da tradução. O [capítulo 10](ambiente.qmd) testa o que outra pessoa consegue prever com o contrato e o projeto.
 
 ## Teste um desenho barato
 

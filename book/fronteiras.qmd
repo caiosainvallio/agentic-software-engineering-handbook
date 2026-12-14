@@ -32,6 +32,40 @@ Há uma sutileza de implementação. Em Python, booleanos são uma subclasse de 
 
 Escolhemos a leitura compartilhada para a oficina. Abra `pedidos/ADR-001.md` no [pacote](pratica.zip). O registro segue a ideia de [Michael Nygard](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions) de preservar contexto, decisão e consequências. Uma revisão posterior pode substituir a decisão mantendo a explicação anterior acessível.
 
+## Quanto o consumidor precisa saber?
+
+Faça uma pergunta a quem mantém o relatório. Para exportar um estorno, essa pessoa precisa saber em qual versão o produtor passou a emitir reais? Se bastar chamar `centavos(item)`, a interface esconde a escolha da escala e a convenção histórica. Se o consumidor também precisar decidir quando multiplicar por cem, parte da decisão escapou para o relatório.
+
+Essa relação entre a complexidade escondida e a simplicidade de uso é o que John Ousterhout chama de **profundidade de um módulo**. Na [demonstração de Pocock](https://youtu.be/mU8WKII1gpk?t=3300), a consequência prática aparece nos testes. Quanto mais decisões uma interface estável consegue esconder, maior a liberdade de reorganizar o código atrás dela. O [guia de testes do Google](https://testing.googleblog.com/2015/01/testing-on-toilet-prefer-testing-public.html) também discute quando um detalhe interno complexo merece cobertura própria.
+
+### Ensaio · Troque o cálculo e preserve o relatório
+
+Em uma cópia do pacote completo, rode o verificador de Pedidos a partir da raiz.
+
+```sh
+python3 labs/ambiente/check.py .
+```
+
+Em `pedidos/leitura.py`, preserve a validação do inteiro e substitua o trecho a partir de `if unidade == "real":` até o fim da função por uma tabela de fatores. Mantenha estas linhas dentro de `centavos`.
+
+```python
+    fatores = {"centavo": 1, "real": 100}
+    if not isinstance(unidade, str) or unidade not in fatores:
+        raise ValueError("unidade desconhecida")
+    return valor * fatores[unidade]
+```
+
+Repita o mesmo comando. Nas duas rodadas, espere **3/3 grupos**. O verificador percorre o comando de exportação, compara o CSV e o rastro por pedido nos formatos antigo e misto e exige a recusa de unidades inválidas sem emitir CSV parcial. Para desafiar a prova, troque temporariamente o fator de `real` por 1. Preveja qual grupo vai falhar e restaure o fator depois da execução.
+
+<details>
+<summary>O que mudou e o que permaneceu protegido?</summary>
+
+Com o fator errado, o grupo misto falha. P2 sai com 12 em vez de 1.200 centavos e E4 com −2 em vez de −200. Os grupos antigo e inválido continuam passando. A tabela correta e as condicionais originais passam sem alterar o relatório nem a verificação. Um teste que exigisse uma consulta ao dicionário rejeitaria a implementação original, igualmente válida.
+
+O experimento mede a facilidade de trocar o cálculo para os consumidores exercitados. A planilha que lê a tabela diretamente ainda pode errar. Para uma mudança futura, peça à pessoa que a implementar que anote quais consumidores e testes precisou editar e por quê. Mudar uma regra de produto pode exigir novas expectativas. Reorganizar um cálculo equivalente deve preservar os exemplos do contrato.
+
+</details>
+
 ## Faça uma previsão sobre acoplamento
 
 O leitor da primeira versão entende duas representações. A mudança A começa a usar a segunda. A mudança B simplifica a leitura supondo que toda entrada é antiga. Escolha quais versões integrar. Observe o corpo de P2 e o total que sairá da carteira. O simulador representa a mesma matriz exercitada em Python.

@@ -43,6 +43,15 @@ def run(root, args, code, expected):
 
 def exercises(root):
     run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 31 tests", "OK"])
+    with tempfile.TemporaryDirectory() as tmp:
+        dest = Path(tmp) / "rodada"
+        run(root, ["estudos/pocock/ensaio.py", "--preparar", str(dest)], 0,
+            ["original mesmo ZIP=True, mesmos arquivos=True, testes próprios 2/2, grupos 7/7",
+             "reembalado mesmo ZIP=False, mesmos arquivos=True, testes próprios 2/2, grupos 7/7",
+             "trocado mesmo ZIP=False, mesmos arquivos=False, testes próprios 2/2, grupos 4/7"])
+        require({p.name for p in dest.iterdir()} == {
+            "base", "proposta", "PEDIDO.md", "pacote-1.zip", "pacote-2.zip", "pacote-3.zip"
+        }, "Confira os insumos da revisão de Salas")
     run(root, ["scripts/transferencia.py", "--pacote", str(ROOMS)], 0, ["Calibração reproduzida"])
     run(root, ["scripts/operacao.py"], 0, ["Operação reproduzida"])
     run(root, ["scripts/manutencao.py", "--pacote", str(ORDERS)], 0, ["Oficina reproduzida"])
@@ -200,6 +209,7 @@ def sources():
         files.extend(f for f in (ROOT / name).rglob("*")
                      if not f.is_relative_to(L12) and f.suffix in {".py", ".md", ".json", ".cjs"})
     files.append(ROOT / "skills/README.md")
+    files.extend(ROOT / "estudos/pocock" / n for n in ("README.md", "ensaio.py"))
     files.extend(ROOT / "skills/evaluation" / n for n in ("prepare.py", "protocol.md", "results.md"))
     files.extend(skill_packages())
     files.extend(L12 / nome for nome in INSTRUCTOR)

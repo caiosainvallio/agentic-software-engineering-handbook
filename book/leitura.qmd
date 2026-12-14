@@ -12,6 +12,14 @@ Em seguida, leia [to-tickets](https://github.com/mattpocock/skills/blob/de544d8d
 
 **Experimento.** Entregue a outra sessão apenas a tarefa e o repositório. Se ela precisar redescobrir a regra de prazo, descubra onde a informação se perdeu. Em uma correção óbvia, meça também se a entrevista acrescentou alguma decisão útil.
 
+### Como uma revisão muda a próxima entrega
+
+Na [entrevista com NetworkChuck](https://youtu.be/mU8WKII1gpk?t=303), Pocock parte da [distinção entre programação tática e estratégica](https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php?topic=working). O pedido mais fácil de avaliar é o que precisa funcionar hoje. A pergunta estratégica é o que acontecerá quando outra pessoa precisar alterar o resultado.
+
+Acompanhe três momentos. No [teleprompter](https://youtu.be/mU8WKII1gpk?t=755), o vocabulário do produto transforma um pedido vago em decisões sobre funções concretas. Na [revisão](https://youtu.be/mU8WKII1gpk?t=2400), o custo de voltar atrás e as pessoas atingidas orientam o esforço humano. Na [retrospectiva](https://youtu.be/mU8WKII1gpk?t=2520), o comentário do revisor vira uma proposta para melhorar o ambiente. Experimente fazer o mesmo com a [ficha do L07](revisao.qmd) e retome a decisão no [capítulo 24](fabrica-local.qmd).
+
+A [avaliação das próprias skills](https://youtu.be/mU8WKII1gpk?t=4860) recebe uma resposta mais pessoal. Pocock conta com relatos de uma comunidade numerosa. Para uma equipe menor, vale guardar uma ocorrência reproduzível e uma alternativa válida. A [prática completa](pratica.zip) contém o estudo da entrevista em `estudos/pocock/README.md`, com perguntas para o ensaio e pistas do L12.
+
 ## 2. Addy Osmani · acompanhar a entrega inteira
 
 O [mapa do ciclo](https://github.com/addyosmani/agent-skills/blob/57d90c8b288b6d87787e6451f24af6e095ef4488/README.md) é o melhor índice dos cinco para montar a disciplina. Percorre definição, planejamento, implementação, verificação, revisão e lançamento. Eu o leria junto com Matt. Addy ajuda a localizar etapas esquecidas. Matt ajuda a escolher a intervenção pequena que cabe na demanda.

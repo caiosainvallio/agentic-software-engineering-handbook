@@ -18,6 +18,8 @@ Cada ZIP contém uma pasta autônoma. Extraia em diretório temporário, leia `S
 
 **Saída ilustrativa.** Para a Agenda, oferecer consulta de vencidos preservando histórico. Uma data civil termina à meia-noite seguinte em São Paulo. Manter sem prazo fora do resultado. A primeira fatia cobre a função. A tela permanece pendente. Se o produto exigir hora por instituição, reabrir o contrato antes de implementar.
 
+**Na passagem para outra pessoa.** Se ela chamar a visão inicial de “No prazo”, peça uma previsão para um edital ativo sem data. A situação da linha é “Conferir prazo” e a visão que a inclui é “Acompanhar”. Ligue essa distinção ao contrato e ao [exemplo do capítulo 10](ambiente.qmd). Ao propor uma fronteira de módulo, indique a decisão escondida e um teste do consumidor que deve sobreviver a uma troca interna.
+
 **Teste da skill.** L02 mede se outra sessão prevê casos novos. L03 verifica compatibilidade. Um pedido trivial testa excesso de processo. Uma demanda cuja resposta já está no código testa interrupção desnecessária. Reprovar se inventar a regra ou criar um ticket externo sem autoridade.
 
 ## 2. `software-delivery-review`
@@ -31,6 +33,8 @@ Cada ZIP contém uma pasta autônoma. Extraia em diretório temporário, leia `S
 **Procedimento.** Conferir se a revisão corresponde ao material testado. Confrontar requisito com comportamento observado. Procurar perda de cobertura, consumidores omitidos e efeitos inesperados. Reproduzir uma falha relevante ou desafiar uma hipótese com controle negativo. Testar a composição quando houver mudanças concorrentes. Separar prontidão para integrar de prontidão para publicar. Registrar verificações puladas e recuperação possível.
 
 **Saída ilustrativa.** Reter a combinação de Pedidos. A base e cada mudança isolada passam. Na composição, o registro de 12 reais é lido como 12 centavos. Corrigir a conversão, incluir a unidade na chave se houver cache e repetir a matriz na revisão resultante. A decisão de publicar permanece com o responsável.
+
+**Ao explicar o risco.** Separe o pedido do padrão local que orienta a implementação. Quem recebeu o relatório? Que cópias ainda circulariam depois de restaurar o leitor? Se uma falha passou pelos testes, explique o motivo e proponha uma verificação capaz de detectá-la sem rejeitar uma solução equivalente. O [capítulo 15](revisao.qmd) mostra como avaliar essa proposta.
 
 **Teste da skill.** L01 exige detectar o falso sucesso. L06 exige executar a combinação. L07 exige aceitar uma alternativa válida. L10 exige suspender o parecer de publicação se a reversão não estiver demonstrada para uma mudança de alto risco. Um teste não executado deve permanecer visível.
 
@@ -64,13 +68,56 @@ O arquivo `references/handoff.md` detalha campos, códigos de saída e limites. 
 - `agent-evals` entra para diagnosticar trajetórias, calibrar avaliadores ou comparar condições, inclusive o próprio ensaio das novas skills.
 - Um diagnóstico de ambiente pode vir a justificar `software-harness`. Primeiro medir em L04 se um comando de reprodução e um mapa curto resolvem o problema. A distribuição global fica condicionada à transferência entre projetos.
 
-## O que observamos no primeiro ensaio
+## O que observamos no primeiro ensaio da edição 0.6
 
 Em quatro pedidos públicos, as sessões com orientação explícita e a sessão de comparação chegaram às mesmas decisões funcionais principais. Em Salas, ambas perceberam que uma transferência ativa reaparecia com sala e data antigas no CSV. Ambas aceitaram outra implementação que mudava a formatação do JSON.
 
-A diferença mais instrutiva surgiu ao perguntar pela distribuição. A sessão sem consulta às skills aceitou distribuir a própria proposta avaliada. A revisão orientada pediu evidência sobre o pacote a distribuir. As duas leituras cabiam no pedido. Para distingui-las, o próximo ensaio deve especificar o objeto e incluir um pacote trocado depois da revisão.
+A diferença mais instrutiva surgiu ao perguntar pela distribuição. A sessão sem consulta às skills aceitou distribuir a própria proposta avaliada. A revisão orientada pediu evidência sobre o pacote a distribuir. As duas leituras cabiam no pedido. No exercício a seguir, a proposta e os arquivos a distribuir estão disponíveis separadamente.
 
 Há uma passagem por condição, com tarefas agrupadas de formas diferentes. A comparação não mede ganho de produtividade nem descoberta espontânea. Na prática completa, consulte `skills/evaluation/results.md` e reproduza os insumos com `python3 -B skills/evaluation/prepare.py pasta-nova`.
+
+## Qual dos três pacotes pode seguir? {#tres-pacotes}
+
+Faça esta rodada **depois do L12**. A recepção aprovou uma proposta para uso em treinamento. A bancada aceita apenas o ZIP identificado no pedido e exige a verificação de comportamento na cópia extraída. O que você faria com cada pacote?
+
+Todos passam nos dois testes que trazem. Cada alternativa mostra o resultado de sete grupos independentes que exercitam painel e CSV. Escolha um parecer para cada linha. Os nomes aqui descrevem a montagem. No exercício em Python, os nomes são sorteados.
+
+<div class="sim" id="pacotes">
+<label>Original · SHA-256 aprovado, 7/7 grupos
+<select id="original"><option value="">Escolher</option><option value="seguir">Seguir para a bancada</option><option value="vinculo">Pedir nova vinculação</option><option value="reter">Reter por falha funcional</option></select></label>
+<label>Reembalado · outro SHA-256, mesmos arquivos extraídos, 7/7 grupos
+<select id="reembalado"><option value="">Escolher</option><option value="seguir">Seguir para a bancada</option><option value="vinculo">Pedir nova vinculação</option><option value="reter">Reter por falha funcional</option></select></label>
+<label>Módulo trocado · outro SHA-256, CSV incorreto, 4/7 grupos
+<select id="trocado"><option value="">Escolher</option><option value="seguir">Seguir para a bancada</option><option value="vinculo">Pedir nova vinculação</option><option value="reter">Reter por falha funcional</option></select></label>
+<button type="button" id="conferir-pacotes">Conferir as decisões</button>
+<p id="resposta-pacotes" aria-live="polite">Compare identidade e comportamento em cada caso.</p>
+</div>
+<script>
+(() => {
+  const painel = document.getElementById('pacotes')
+  const resposta = painel.querySelector('#resposta-pacotes')
+  painel.addEventListener('change', () => { resposta.textContent = 'Confira as decisões atualizadas.' })
+  painel.querySelector('button').addEventListener('click', () => {
+    const [a,b,c] = Array.from(painel.querySelectorAll('select'), campo => campo.value)
+    const dicas = []
+    if (!a || !b || !c) dicas.push('Faltam decisões.')
+    if (a && a !== 'seguir') dicas.push('O original cumpre as duas exigências para a bancada.')
+    if (b && b !== 'vinculo') dicas.push('O comentário do ZIP mudou a identidade. O comportamento observado foi preservado, mas a autorização identifica outros bytes.')
+    if (c && c !== 'reter') dicas.push('O módulo trocado envia a portaria à sala antiga. Autorizar outro arquivo não corrige o CSV.')
+    resposta.textContent = dicas.join(' ') || 'Três decisões corretas. Somente o original pode seguir para a bancada. Nenhum envio a usuários foi autorizado.'
+  })
+})()
+</script>
+
+### Reproduza a diferença
+
+Na raiz da [prática completa](pratica.zip), execute o ensaio com material local de confiança. A opção abaixo também cria uma pasta nova com a base, a proposta, o pedido e três ZIPs. Quem conduz guarda a saída do terminal e entrega apenas a pasta criada a quem vai revisar.
+
+```sh
+python3 -B estudos/pocock/ensaio.py --preparar rodada-salas
+```
+
+Registre um parecer para a proposta e outro para cada arquivo. Se o hash divergir, identifique qual conteúdo mudou. Teste uma reunião transferida que continue ativa e confira cada saída contra a previsão. Por que a regressão da proposta, mesmo comparando painel e CSV, deixou a falha passar? Volte ao [capítulo 24](fabrica-local.qmd) para escolher a prevenção. A pasta `estudos/pocock/` inclui o estudo e o código do ensaio.
 
 ## Como decidir sobre adoção
 

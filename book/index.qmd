@@ -1,7 +1,7 @@
 # Guia de leitura {.unnumbered}
 
 ::: {.abertura}
-[EDIÇÃO 0.6  ·  DEZEMBRO DE 2026]{.selo}
+[EDIÇÃO 0.7  ·  DEZEMBRO DE 2026]{.selo}
 
 [Que parte de uma mudança vale delegar?]{.chamada}
 
@@ -11,6 +11,8 @@ Acompanhe uma mudança desde a primeira sugestão até a manutenção por outra 
 :::
 
 **Vai resolver o desafio final sem pistas?** Baixe apenas [Reservas de salas](salas.zip) e registre sua pergunta antes de consultar a parte VIII ou a prática completa.
+
+**Nesta edição.** Descubra por que uma alteração pode passar nos testes e ainda mandar alguém para a sala errada. Comece pela [revisão por risco](revisao.qmd), veja [como evitar a repetição](fabrica-local.qmd) e, depois do L12, [compare três pacotes com as skills](habilidades.qmd#tres-pacotes).
 
 ## Escolha um percurso
 
@@ -39,7 +41,7 @@ Acompanhe uma mudança desde a primeira sugestão até a manutenção por outra 
 
 Esta edição reúne o texto integral, [doze laboratórios executáveis](laboratorios.qmd), quatro oficinas e [duas skills experimentais](habilidades.qmd) para desenhar e revisar mudanças. A revisão externa e a avaliação de uso em outros projetos permanecem abertas.
 
-## Doze experimentos no navegador
+## Treze experimentos no navegador
 
 - [Encontre o volume em que a delegação se paga](economia.qmd#escala).
 - [Avance o relógio ou cancele um edital](contratos.qmd).
@@ -53,5 +55,6 @@ Esta edição reúne o texto integral, [doze laboratórios executáveis](laborat
 - [Varie o custo de uma tarefa abandonada](campo.qmd).
 - [Compare falsos aceites e falsas recusas](adocao.qmd#juiz).
 - [Investigue o custo da manutenção posterior](valor.qmd#seguimento).
+- [Escolha o pacote que pode seguir para treinamento](habilidades.qmd#tres-pacotes).
 
 Para desenhar o processo de uma equipe, consulte os [modelos de fábrica](fabricas.qmd), a [pesquisa empírica](pesquisa.qmd) e as [referências comentadas](referencias.qmd). Esta síntese independente estuda o desenvolvimento de software com agentes. O [handbook de engenharia de agentes](https://github.com/caiosainvallio/agent-engineering-handbook) trata da situação complementar em que o próprio produto toma decisões com um modelo.

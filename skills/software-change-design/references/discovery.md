@@ -6,6 +6,12 @@ Start from a person or downstream program, a triggering event, a decision they m
 
 Record where a claim came from. Execution establishes what this revision did. Product policy establishes intended meaning. A historical note can explain why the old behavior exists. An external side effect requires authorization at the destination. If those sources disagree, state which question each answers. Inspect existing definitions before involving the user.
 
+## Test the meaning before changing names
+
+Suppose a team calls a list “Follow up”. Its contract includes active records with no due date. A developer proposes “Within deadline”. Try an active undated record. The list and its export should include it with a reminder to check the date. A filter that requires a known deadline would drop it. Carry that example and a link to the rule into the handoff.
+
+Reuse a glossary entry when it applies. If different teams use the same word differently, make the translation explicit at their boundary. When a gap is resolved, keep the definition with the owning contract and the rationale for costly choices in the project's decision record. For planning only, suggest the location in the brief. Avoid creating a second source of truth or expanding a fix into a project-wide rename.
+
 ## Choose the next move
 
 | Situation | Action | Stop condition |

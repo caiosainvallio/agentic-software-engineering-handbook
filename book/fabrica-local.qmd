@@ -12,6 +12,22 @@ Uma instrução curta orienta a pergunta sobre identidade. Um teste de integraç
 
 No exercício, a proposta que corrige só o painel passa no teste antigo. O verificador externo a retém. Esse é um motivo concreto para incorporar a comparação dos dois consumidores à revisão. A evidência disponível ainda não quantifica quanto tempo um agente economizaria escrevendo a mudança nem justifica liberar publicação automática.
 
+## Da ficha do revisor à próxima entrega
+
+Recupere a ficha do [L07](revisao.qmd). Em A faltou testar uma data histórica. Em C a garantia de ordem desapareceu junto com o teste que a protegia. A [retrospectiva proposta por Matt Pocock](https://www.aihero.dev/skills-retro) ajuda a escolher o que mudar no ambiente de trabalho para que a mesma falha seja percebida antes. O mantenedor pode incorporar o caso histórico à suíte da função. O responsável pelo aceite pode preservar a verificação de ordem fora da proposta e exigir uma decisão explícita para mudar a garantia.
+
+Faça a mesma escolha em Salas depois da primeira tentativa do L12. Por que um teste que compara painel e portaria deixa passar o destino errado? Em `labs/transferencia/regressao.py`, a reunião deslocada também foi cancelada. Quando ela sai das duas listas, o teste perde a oportunidade de observar em que sala a portaria a colocaria.
+
+Imagine uma única reunião de 8 de março na sala Azul, transferida para 9 de março na Verde, sem cancelamento. Anote a origem, o dia exibido e a sala esperados em cada saída. Rode o [ensaio de troca de pacote](habilidades.qmd#tres-pacotes) na raiz da [prática completa](pratica.zip).
+
+```sh
+python3 -B estudos/pocock/ensaio.py
+```
+
+**Intervenção para o próximo pacote.** Preserve esse caso na suíte e confira o painel e o CSV separadamente contra a previsão na cópia extraída. A prova deve detectar o erro no pacote trocado e aceitar o comportamento das duas cópias corretas. Para decidir se o arquivo reembalado pode circular, aplique a distinção entre comportamento e autorização do [capítulo 19](integridade.qmd).
+
+Se a suíte da aplicação já detectar o erro, pergunte o que o ensaio do pacote ainda acrescenta. Ele pode descobrir que alguém distribuiu outro módulo depois da revisão. Para verificar esse risco, o integrador precisa abrir o arquivo destinado à distribuição. Repetir o teste apenas na pasta de origem perderia a troca.
+
 ## Uma decisão de adoção preenchida
 
 **Decisão F1 · piloto de consultas locais.** Admitir alterações de leitura em que produto consegue fornecer exemplos, há uma cópia reproduzível e o cadastro original permanece intocado. Manter atendimento humano para mudança de regra, correção em acervo real e comunicação com usuários externos. Registrar também as demandas recusadas para saber qual fração do trabalho o piloto cobre.

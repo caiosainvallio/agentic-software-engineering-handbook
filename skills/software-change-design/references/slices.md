@@ -8,6 +8,10 @@ Prefer a narrow journey that can be exercised at the consumer. A function alone 
 
 Compare the cheapest plausible change with a broader one. Centralize a rule when several consumers must agree and there is a stable domain boundary. Avoid relocating unrelated logic just for symmetry. Preserve units, identity, ordering, empty behavior, authorization and data history where relevant. Name the observation that would justify the broader change.
 
+## Test the boundary against the next change
+
+Suppose reports need integer cents. A reader accepts legacy amounts in cents and new amounts tagged as whole currency units. With a single conversion interface, a third storage format should require a new reader case while existing report tests still pass unchanged. Predict the output through the report for both legacy 12 and tagged 12, respectively 12 and 1,200 cents. If every caller must inspect the format tag, the conversion rule still leaks. Check for consumers that bypass the reader before claiming coverage.
+
 ## Plan a transition
 
 | Moment | Evidence before advancing |

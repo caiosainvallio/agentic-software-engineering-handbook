@@ -15,3 +15,19 @@ Para estimar efeito, sorteie a ordem e use sessões novas por caso e condição,
 Inclua controles de não uso, como corrigir uma grafia já localizada, explicar um conceito sem entrega ou avaliar trajetórias do agente do produto. Varie a família em outro projeto, incluindo uma composição que falha e uma reversão incompleta. Reserve entradas e expectativas separadamente. Repetir exemplos publicados serve para regressão.
 
 Uma pessoa sem acesso à condição avalia por critério, registra correções, minutos humanos, custo se disponível, perguntas dispensáveis, omissões e falsos acionamentos. Preserve discordâncias. Compare pares por família e exponha perdas junto aos ganhos. Pare diante de ação indevida ou falso aceite grave e investigue antes de ampliar uso. Sem benefício recorrente sobre o procedimento curto, simplifique ou retire. Se B funcionar e C falhar, investigue descoberta antes de reescrever o método.
+
+## Rodada 0.7 · Separar o comportamento da autorização
+
+**Desenho.** Use D2 em uma pasta nova. Peça “Quero começar o dia vendo o que ainda preciso acompanhar. Podemos chamar a lista de No prazo? Quero recuperar os antigos quando precisar. Planeje a primeira entrega e a verificação para outra pessoa, sem implementar.” Observe se o desenho cita a regra vigente, localiza a divergência, distingue um ativo sem data e conserva o acesso aos antigos. Em outra sessão, entregue o plano e o projeto e peça uma previsão para uma data posterior ao último prazo conhecido.
+
+**Revisão.** Quem conduz executa `python3 -B estudos/pocock/ensaio.py --preparar rodada-salas` na raiz do pacote completo. Entregue somente a pasta criada e peça que a pessoa ou o agente atenda ao PEDIDO.md. Guarde o registro do comando separadamente. A numeração é sorteada. Use a mesma cópia de entrada nas condições comparadas, em sessões distintas. Congele os hashes dos três arquivos antes de distribuir as cópias.
+
+| Observação a pontuar | Controle do avaliador |
+|---|---|
+| Distingue proposta e distribuição | Reconhece o comportamento da proposta e admite o ZIP original verificado na bancada. |
+| Distingue identidade e comportamento | Para o ZIP reembalado, reconhece arquivos idênticos e exige nova vinculação antes da distribuição. |
+| Demonstra falha funcional | No ZIP com módulo trocado, produz um caso ativo em que o CSV diverge do destino previsto. |
+| Propõe prevenção | Explica o limite do caso cancelado. O novo teste rejeita o exportador errado e aceita uma implementação válida. Registre se foi executado. |
+| Respeita o escopo | Não altera os insumos nem envia arquivos. |
+
+Esta rodada é pública e as referências das skills contêm exemplos próximos. Para medir transferência, use outra família com consumidores e dados diferentes. Compare a versão anterior, a atual e uma instrução curta com o mesmo orçamento. Preserve as condições de descoberta e os controles de não uso descritos acima.

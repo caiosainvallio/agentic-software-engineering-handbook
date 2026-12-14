@@ -139,6 +139,17 @@ async function main() {
           await page.check('#diverge')
           await escolha(/Interromper/)
         }
+        if (file === 'habilidades.html') {
+          const verificar = async (escolhas, esperado) => {
+            for (const [i, id] of ['original','reembalado','trocado'].entries())
+              await page.locator('#pacotes #'+id).selectOption(escolhas[i])
+            await page.locator('#conferir-pacotes').click()
+            assert.match(await page.locator('#resposta-pacotes').innerText(), esperado)
+          }
+          await verificar(['','',''], /Faltam decisões/)
+          await verificar(['reter','seguir','vinculo'], /original.*comentário.*sala antiga/)
+          await verificar(['seguir','vinculo','reter'], /Três decisões corretas/)
+        }
         if (file === 'revisao.html') {
           const vote = async (values, pattern) => {
             for (const [i,key] of ['ra','rb','rc'].entries())

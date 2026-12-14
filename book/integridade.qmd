@@ -26,6 +26,8 @@ No empacotamento, identifique dependências resolvidas, ferramenta, plataforma e
 
 Na execução, confira também configuração, migração ativa, consumidor e destino efetivo. Um leitor correto com um sinalizador que o desativa pode reproduzir o defeito antigo. Uma imagem idêntica em duas regiões pode encontrar acervos diferentes. Registre qual versão anterior ainda consegue processar os dados após a primeira escrita nova, conforme a [janela de retorno](migracao.qmd).
 
+**Depois do L12**, [compare três pacotes de Salas](habilidades.qmd#tres-pacotes). Um comentário no ZIP pode alterar a identidade do arquivo e preservar o comportamento. Uma troca de módulo pode alterar ambos. Para cada caso, identifique a evidência que continua válida para a proposta e a que precisa ser refeita para a bancada.
+
 ## L08 e L10 · Dois pontos de recusa
 
 Na raiz da [prática](pratica.zip), execute a política de autoridade do L08. Depois experimente três alterações isoladas na bancada do L10. Cada pasta precisa ser nova.

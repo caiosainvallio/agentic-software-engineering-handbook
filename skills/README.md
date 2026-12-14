@@ -11,7 +11,7 @@ Uma correção trivial pode seguir direto para o teste. Se o próprio produto fo
 
 ## Instalação individual
 
-Na [edição 0.6](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/tag/v0.6.0), baixe o ZIP com o nome desejado e extraia em pasta temporária. Inspecione o conteúdo. Copie a pasta que contém `SKILL.md`, incluindo suas subpastas, para um único diretório de skills reconhecido pelo cliente. Evite duplicar o mesmo nome. Se já houver uma cópia, compare versões antes de substituir. Para retirar, mova essa pasta para fora do catálogo e abra uma sessão nova.
+Na [edição 0.7](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/tag/v0.7.0), baixe o ZIP com o nome desejado e extraia em pasta temporária. Inspecione o conteúdo. Copie a pasta que contém `SKILL.md`, incluindo suas subpastas, para um único diretório de skills reconhecido pelo cliente. Evite duplicar o mesmo nome. Se já houver uma cópia, compare versões antes de substituir. Para retirar, mova essa pasta para fora do catálogo e abra uma sessão nova.
 
 Exemplo a partir da raiz deste repositório ou da prática completa, para um perfil Codex que já usa `~/.codex/skills`. Se o cliente usar `~/.agents/skills`, ajuste o destino. Também é possível limitar o experimento a um projeto usando `.agents/skills` nesse projeto. Instale apenas as pastas escolhidas. Mantenha `evaluation` fora do catálogo.
 
@@ -38,6 +38,12 @@ Abra uma sessão nova e procure o nome no seletor de skills. Confirme se o clien
 > Use $software-delivery-review na alteração atual. Compare com a base combinada, teste o arquivo pelo caminho do usuário e diga se podemos integrar e distribuir. Preserve os arquivos e não publique.
 
 Para combinar os procedimentos, preserve o pedido aprovado e os exemplos antes de implementar. Entregue à revisão a base, a alteração real e o acordo original. Guarde casos independentes fora do material de implementação. Se a regra mudar, registre a decisão e repita as verificações afetadas.
+
+## O que conferir na edição 0.7
+
+No desenho, transfira um termo que muda o resultado, a regra de origem e o teste que continuaria válido se o módulo mudasse por dentro. Na revisão, identifique quem seria afetado e o que ainda exigiria reparo depois da reversão. Se um defeito escapou, procure uma verificação que também aceite uma implementação alternativa correta.
+
+Depois do L12, na raiz da prática completa, quem conduz pode executar `python3 -B estudos/pocock/ensaio.py --preparar rodada-salas`. Entregue apenas a pasta criada ao revisor. O [protocolo](evaluation/protocol.md) explica como comparar as decisões sem confundir identidade do ZIP com comportamento.
 
 ## Exercício de cinco minutos
 

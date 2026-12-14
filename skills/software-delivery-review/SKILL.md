@@ -9,9 +9,9 @@ Answer the user's decision in their language and requested format. Scale effort 
 
 ## Establish what is being judged
 
-1. Identify the requested stage, intended behavior, exclusions, owner and authoritative examples. Distinguish agreed rules from guesses, candidate claims and reviewer preferences. If a material rule is unsettled, explain the two outcomes and continue independent checks.
+1. Identify the requested stage, intended behavior, exclusions, owner and authoritative examples. Check the change against the request and separately against applicable project standards. Cite the rule behind an objection. Keep preferences optional. If a material rule is unsettled, explain the two outcomes and continue independent checks.
 2. Identify the actual base and candidate. Inspect the complete effective change including staged, unstaged and relevant untracked files, removed checks, generated outputs and concurrent changes. Record drift, local overrides and whether the submitted result includes them. When comparing folders, name both. Pin the tested state before reusing any evidence.
-3. Follow one affected path to its final consumer and effects. Look for other readers, alternate entry points and adjacent behavior that must survive. Rank plausible failures by impact and reach. Spend verification effort where it could change the decision.
+3. Follow one affected path to its final consumer and effects. Look for other readers, alternate entry points and adjacent behavior that must survive. For each material risk, identify who could be affected and what would persist after rollback. Prioritize severe, widespread or hard-to-reverse outcomes.
 
 ## Try to disprove the strongest claim
 
@@ -23,6 +23,6 @@ Compare the same input on base and candidate where relevant. Observe the actual 
 
 Use [delivery and recovery](references/release.md) for material exposure, compatibility or external writes. Decide integration and exposure separately when requested. For each relevant scope, retain on a demonstrated blocker, mark insufficient evidence when a material question remains open, or recommend acceptance within the verified limits. State what would change each answer. Never turn missing evidence into a successful check or a fictional defect. A positive recommendation conveys no authority to act.
 
-Follow the [report examples](references/report.md) when useful. Sort findings by severity. Give location in the change, trigger, impact, expected and actual result, reproduction and smallest remedy. Include tested identity, skipped checks, residual uncertainty and responsible next decision. Preserve evidence without leaking sensitive inputs. If asked to fix too, distinguish the original finding from the retest.
+Sort findings by severity. Give location, trigger, impact, expected and actual result, reproduction and smallest remedy. Include tested identity, skipped checks, residual uncertainty and responsible next decision. If a material defect escaped a check, explain why and suggest a check that catches it while accepting a valid alternative. See [report examples](references/report.md). Preserve evidence without leaking sensitive inputs. If asked to fix too, distinguish the original finding from the retest.
 
 Ordinary review needs no special format. For a frozen structured handoff see [optional coverage check](references/handoff.md) and [local helper](scripts/handoff.py). Independently inspect the underlying evidence. For an undefined change use change design. For evaluating model trajectories use agent evaluations where available. See [sources](references/sources.md) for further study.

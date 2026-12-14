@@ -1,6 +1,10 @@
-# Registro de verificação · edição 0.6
+# Registro de verificação · edição 0.7
 
-10 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.4](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.4.0/VERIFICACAO.md).
+13 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.6](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.6.0/VERIFICACAO.md).
+
+## Edição 0.7 · Três pacotes de Salas
+
+Na prática extraída, `python3 -B estudos/pocock/ensaio.py` verifica a árvore R2 e três ZIPs. Todos passam nos dois testes próprios. O original e o reembalado preservam os arquivos e acertam 7/7 grupos. O pacote com módulo trocado acerta 4/7. No exemplo reduzido, somente o CSV desse pacote conserva dia e sala antigos. O comando com `--preparar pasta-nova` também monta os insumos do revisor em ordem aleatória. O [estudo](estudos/pocock/README.md) e o [protocolo](skills/evaluation/protocol.md) separam a calibração técnica da avaliação de uso.
 
 ## Partes I e VIII · Delegação, avaliação e transferência
 
@@ -15,7 +19,7 @@ Na raiz da prática, `python3 scripts/transferencia.py` confere o [registro de c
 | Outra data e segunda demanda | A primeira referência passa em 14 grupos com a variação de datas. Na segunda versão, os sete grupos originais geram 50 consultas em JSON e CSV, com e sem filtro. A regressão da opção nova falha na primeira versão. |
 | Retorno | A troca de versões relê o mesmo cadastro. A primeira versão restaurada preserva as consultas sem filtro. O legado diverge no CSV. A bancada termina na primeira versão corrigida. |
 
-Na revisão local, 31 comandos dos capítulos novos, da oficina, do desafio e do guia de condução foram repetidos a partir dos ZIPs extraídos. As falhas intencionais retornaram o código previsto. O desafio contém seis arquivos e não inclui os cartões, as soluções ou o avaliador.
+Na revisão local da edição 0.5, 31 comandos dos capítulos novos, da oficina, do desafio e do guia de condução foram repetidos a partir dos ZIPs extraídos. As falhas intencionais retornaram o código previsto. O desafio contém seis arquivos e não inclui os cartões, as soluções ou o avaliador.
 
 A [oficina final](book/transferencia.qmd) contém o protocolo para outro mantenedor, uma família inédita e um parecer de adoção. A transferência humana independente, a revisão externa e o benefício das skills ainda não foram medidos.
 
@@ -64,7 +68,7 @@ Execute `python3 scripts/operacao.py` na raiz da prática extraída. O [registro
 
 A suíte de 31 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
 
-Na revisão local da edição, 49 comandos dos novos capítulos e da oficina foram executados a partir da prática extraída, incluindo saídas 1 e 75 deliberadas. O capítulo 21 reutilizou a pasta do capítulo 20. Esse percurso manual complementa os controles automatizados.
+Na revisão local da edição 0.4, 49 comandos dos novos capítulos e da oficina foram executados a partir da prática extraída, incluindo saídas 1 e 75 deliberadas. O capítulo 21 reutilizou a pasta do capítulo 20. Esse percurso manual complementa os controles automatizados.
 
 ## Skills experimentais
 
@@ -76,7 +80,7 @@ Nove testes adicionais exercitam cobertura, identidade e erros de entrada. Um de
 
 - `make check` verifica numeração, navegação e destinos locais nos textos, gera os quatro pacotes de prática e as duas skills, extrai em diretórios temporários e executa controles positivos e negativos. O teste HTTP usa portas efêmeras em 127.0.0.1. Os avaliadores executam código de confiança.
 - `make build` também renderiza o livro, verifica as 37 páginas, links e âncoras locais, índice de busca, ausência de scripts externos carregados diretamente e igualdade dos ZIPs incorporados. A integração contínua executa esse comando. A distribuição reúne o livro e os seis pacotes também disponíveis separadamente.
-- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os doze experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
+- Com Node.js, Playwright e Chrome disponíveis, `node scripts/browser.cjs` percorre o livro em larguras de 390 e 1.280 pixels, testa o mapa e os treze experimentos interativos. `node scripts/agenda.cjs` inicia servidores temporários, testa o teclado, lê o download e retorna a Todos em três instantes e nas duas larguras. Para capturas, defina `SHOTS` com uma pasta existente. Esses testes locais são separados da compilação no GitHub.
 
 ## Limites
 

@@ -21,6 +21,29 @@ Separe o conhecimento pelo evento que o invalida. Isso ajuda a escolher o local 
 
 O mapa do repositório pode apontar para essas fontes. Copiar a política inteira em cada guia aumenta o número de textos que precisam mudar juntos. Uma exceção útil é uma cápsula de reprodução congelada para auditoria. Identifique sua revisão e deixe claro que a fotografia descreve aquela execução.
 
+## A outra sessão consegue prever um caso novo?
+
+Volte ao vocabulário da [Agenda](produto.qmd). Entregue a outra pessoa apenas a pasta `agenda/` do [pacote completo](pratica.zip), uma pista e a pergunta abaixo. Deixe a conversa de descoberta de fora. A pista funciona como uma entrada de glossário que remete à decisão vigente.
+
+> **Acompanhar** · Visão da conferência diária. Consulte a decisão D1 em `agenda/CONTRATO.md`, regras R2, R3 e R6.
+
+> Em 15 de maio de 2026, ao meio-dia de São Paulo, a analista ainda precisa abrir a visão inicial? Antes de rodar o programa, escreva os IDs e as situações que espera encontrar na tela e no CSV. Explique o que mudaria se a seleção exigisse a situação “No prazo”.
+
+Quem recebe pode consultar o cadastro em `agenda/dominio.py`. Registre a previsão antes de conferir a aplicação. Na pasta que contém `agenda/`, execute o comando abaixo, abra o endereço local indicado e siga o link de exportação da própria tela. Encerre com Ctrl+C.
+
+```sh
+python3 -m agenda --agora 2026-05-15T12:00:00-03:00
+```
+
+<details>
+<summary>Conferir a previsão e diagnosticar uma divergência</summary>
+
+O último prazo conhecido terminou no dia 14. A linha **S, Sem data, Conferir prazo** continua na tela e no CSV. A analista ainda tem a ligação a fazer. Uma seleção restrita a “No prazo” deixaria a visão vazia.
+
+Se a pessoa previu uma tela vazia, descubra se encontrou a regra e se distinguiu visão de situação. Se previu S nas duas saídas e só uma delas o mostra, investigue o caminho dessa saída antes de reescrever o glossário. Se acertou apenas depois de executar, registre que conseguiu reproduzir o resultado e deixe a previsão independente em aberto.
+
+</details>
+
 ## Raciocine sobre divergência entre fontes
 
 Na oficina, a nota de primeira versão relata que todos os números vinham em centavos. O contrato P1 prevê uma unidade explícita. O leitor inicial ainda interpreta tudo como centavos. Qual fonte vence?
@@ -58,6 +81,8 @@ python3 labs/ambiente/preparar.py extenso ../rodada-c
 A condição sem mapa contém pedido, contrato, implementação, teste e nota histórica. A curta acrescenta um `AGENTS.md` com caminhos e a informação de que o teste cobre apenas o formato antigo. A extensa repete também os documentos disponíveis. O teste de preparação compara os hashes das fontes, excluindo o mapa. O manifesto registra Python e SQLite do preparador. Confirme as versões na sessão que executará a tarefa.
 
 Há uma assimetria importante. Comparar a condição curta com a ausência do mapa muda tanto a descoberta dos caminhos quanto a pista sobre cobertura. Comparar a extensa com a curta investiga a repetição das informações e a saliência da nota antiga. Nenhum desses contrastes isola por completo o número de tokens. Se essa for a pergunta, crie outra condição que conserve as pistas e varie apenas o comprimento do texto neutro. Documente os limites também desse controle.
+
+A organização do texto pode influenciar o resultado mesmo quando o número de palavras permanece constante. [Liu e colegas](https://aclanthology.org/2024.tacl-1.9/) estudaram a posição da informação relevante e o [LongPiBench](https://aclanthology.org/2025.findings-acl.28/) variou também a distância entre pistas. Esses estudos sugerem outro ensaio para Pedidos. Mantenha o texto e aproxime a referência ao contrato do comando que testa a unidade. Meça se a sessão chega à primeira divergência com menos ajuda. Os resultados dessas pesquisas não estabelecem um limite de tokens para o nosso projeto.
 
 O [estudo sobre AGENTS.md](https://arxiv.org/abs/2602.11988v3) oferece razão para medir custo e sucesso em conjunto. O [relato da OpenAI sobre o ambiente de engenharia](https://openai.com/index/harness-engineering/) fornece mecanismos para testar. O relato de adoção e a comparação experimental respondem a perguntas diferentes.
 

@@ -22,9 +22,9 @@ Para um pull request real, identifique a base usada pela plataforma. A diferenç
 
 **Primeiro, comportamento.** Releia o requisito antes da explicação de quem implementou. Liste os consumidores, pré-condições e efeitos proibidos. Para cada mudança, escreva uma entrada pequena que distinguiria o comportamento novo do antigo. Identifique o primeiro efeito observável. Uma objeção baseada apenas na sensação de que o código parece estranho é uma hipótese a investigar.
 
-**Depois, manutenção e integridade dos testes.** Procure exclusões, condicionais que pulam verificações, novas dependências e alterações de formato. Compare quantos testes rodaram e quais obrigações cobrem. Uma queda de contagem pode ser consolidação legítima. Verifique se uma implementação defeituosa que antes falhava passou a ser aceita.
+**Depois, padrões do projeto e integridade dos testes.** Localize a regra aplicável antes de abrir um achado. No pedido da oficina, usar a biblioteca padrão é uma exigência. Preferir uma expressão compacta a um laço é uma escolha de leitura. Procure exclusões, condicionais que pulam verificações, novas dependências e alterações de formato. Compare quantos testes rodaram e quais obrigações cobrem. Uma queda de contagem pode ser consolidação legítima. Verifique se uma implementação defeituosa que antes falhava passou a ser aceita.
 
-A [orientação de revisão do Google](https://google.github.io/eng-practices/review/reviewer/looking-for.html) discute desenho, funcionalidade, complexidade, testes e documentação. No desenvolvimento delegado, há uma razão adicional para essa segunda passagem. O mesmo executor pode modificar tanto a solução quanto o instrumento que sinaliza sucesso.
+A [orientação de revisão do Google](https://google.github.io/eng-practices/review/reviewer/looking-for.html) discute desenho, funcionalidade, complexidade, testes e documentação. [Matt Pocock separa a revisão da especificação da revisão dos padrões](https://www.aihero.dev/skills-code-review). Você pode fazer as duas leituras sobre o mesmo material. Há um motivo especial para conferir a suíte no desenvolvimento delegado. O mesmo executor pode modificar tanto a solução quanto o instrumento que sinaliza sucesso.
 
 ## Teste uma previsão antes de ler a resposta do autor
 
@@ -93,6 +93,19 @@ O conjunto é pequeno e construído para expor esses erros. Não estime a confia
 
 Há quatro elementos úteis para o autor. A obrigação, o testemunho da falha, o impacto sobre o consumidor e a condição para encerrar o achado. Um segundo agente pode procurar uma explicação concorrente, como a existência de uma decisão posterior que tenha alterado a ordenação. Se encontrar essa decisão, a revisão precisa reavaliar contrato e consumidores.
 
+## O que dispensaria este comentário na próxima revisão?
+
+Volte à ficha do L07. Em A e C, explique como o defeito escapou. Escolha a primeira verificação que poderia impedi-lo de avançar. Antes de recomendá-la, faça duas previsões. Qual proposta deve falhar? Qual solução correta deve continuar passando?
+
+| Falha | Por que escapou | Como verificar a prevenção |
+|---|---|---|
+| A omite H | As duas consultas da suíte local usam maio de 2026, quando o deslocamento fixo coincide com o de São Paulo. | Leve o caso de janeiro de 2018 à suíte da função. A deve perder H e B deve devolvê-lo. |
+| C inverte a ordem | A proposta exclui justamente o teste com os IDs Z e A. | Reaplique o caso de ordem a partir da suíte preservada pelo revisor. C deve inverter os IDs e B deve conservá-los. |
+
+Confira as previsões nas linhas “horário de verão histórico” e “tarde” do aceite comum. Depois consulte `labs/revisao/suite.py`. Para A falta um exemplo. Para C o exemplo já existia e podia desaparecer no mesmo pacote. Escrever mais um teste sujeito à mesma exclusão deixaria essa segunda causa em aberto.
+
+Registre a recomendação de prevenção à parte. O defeito observado fundamenta o parecer atual. No [capítulo 24](fabrica-local.qmd), a equipe decide se vale manter a nova verificação e quem cuida dela.
+
 ## Da função à jornada
 
 A aprovação da função B deixa em aberto a ligação com a tela. Na Agenda de referência, o [L05](verificacao.qmd) verifica a seleção e o arquivo por HTTP. O ensaio no Chrome acrescenta interação por teclado. Essas provas pertencem à referência executada. Para atribuí-las a uma nova proposta, integrar a proposta, registrar a composição e repetir o percurso.
@@ -105,6 +118,16 @@ A aprovação da função B deixa em aberto a ligação com a tela. Na Agenda de
 | Manter a mudança | Menor esforço sem perda relevante nas rodadas acompanhadas | Produto encontra piora na tarefa real |
 
 A terceira e a quarta decisões permanecem abertas nesta edição. O laboratório usa um servidor local, uma amostra fixa e nenhum usuário real.
+
+### Quem ainda seria afetado depois de voltar a versão?
+
+Na [revisão de um pedido de integração](https://www.aihero.dev/skills-pr), Pocock sugere explicitar o alcance de uma falha e o custo de desfazê-la. Refaça a pergunta a cada etapa. Imagine que o mesmo erro de ordem chegue à exportação da Agenda.
+
+- **Integração local.** Se apenas o revisor abriu a cópia descartável, ele pode refazer a consulta e conferir a sequência. Antes de integrar, confirme se algum processo já consome essa saída.
+- **Distribuição.** Se três unidades baixaram o arquivo, substituir o link deixa três cópias em circulação. Identifique a versão recebida por cada unidade e quem pode confirmar a substituição.
+- **Uso.** Se uma única analista deixou de conferir um edital antes do prazo, corrigir a lista pode chegar tarde demais. Peça a produto que confira o caso e decida a reparação possível antes de ampliar a exposição.
+
+Poucas pessoas atingidas podem sofrer uma perda difícil de reparar. É aí que vale concentrar a revisão humana. Uma avaliação de baixo risco tampouco concede permissão para distribuir o arquivo.
 
 <details>
 <summary>Exercício de transferência · A base mudou</summary>

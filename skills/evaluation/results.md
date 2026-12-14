@@ -35,3 +35,12 @@ Critério atendido, ausente ou inconclusivo / justificativa / discordância
 Intervenções / minutos humanos até aceite / custo disponível / desistência
 Efeito indevido / retorno / decisão de manter, simplificar ou retirar
 ```
+
+## Verificação exploratória da edição 0.7
+
+Em 13 de dezembro de 2026, duas sessões novas receberam uma tarefa cada, com indicação explícita da skill local e insumos separados do gabarito. A primeira recebeu D2 e o pedido de nomenclatura do [protocolo](protocol.md). A segunda recebeu uma pasta gerada por `estudos/pocock/ensaio.py --preparar`. Os resultados abaixo resumem os relatos das sessões.
+
+- **Desenho.** A sessão consultou descoberta, fatias e exemplo de entrega. Usou o contrato para distinguir a situação “No prazo” da visão “Acompanhar”. Reproduziu em memória a divergência entre a tela e o CSV e preservou o registro sem data, a virada do dia e a consulta integral no plano. Indicou a verificação por teclado como pendente.
+- **Revisão.** A sessão consultou verificação, entrega e parecer. Recomendou integrar a proposta e admitiu apenas o ZIP de referência para a bancada. Identificou o comentário do ZIP reembalado e a segunda definição de portaria no pacote com módulo trocado. Relatou 18 consultas por pacote, com cinco divergências no CSV do pacote trocado. Mostrou por que o teste com transferência cancelada passava e propôs uma transferência ativa.
+
+As consultas escolhidas pelo revisor e os sete grupos fixos do verificador são amostras diferentes. A rodada não incluiu comparação com a versão anterior, medição de economia, teste de descoberta espontânea ou participante humano. Exemplos semelhantes aparecem nas referências. O resultado permite conferir o uso explícito nos casos didáticos. O efeito de mudar a instrução continua desconhecido.
