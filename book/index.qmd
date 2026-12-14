@@ -1,7 +1,7 @@
 # Guia de leitura {.unnumbered}
 
 ::: {.abertura}
-[EDIÇÃO 0.7  ·  DEZEMBRO DE 2026]{.selo}
+[EDIÇÃO 0.8  ·  DEZEMBRO DE 2026]{.selo}
 
 [Que parte de uma mudança vale delegar?]{.chamada}
 
@@ -12,7 +12,9 @@ Acompanhe uma mudança desde a primeira sugestão até a manutenção por outra 
 
 **Vai resolver o desafio final sem pistas?** Baixe apenas [Reservas de salas](salas.zip) e registre sua pergunta antes de consultar a parte VIII ou a prática completa.
 
-**Nesta edição.** Descubra por que uma alteração pode passar nos testes e ainda mandar alguém para a sala errada. Comece pela [revisão por risco](revisao.qmd), veja [como evitar a repetição](fabrica-local.qmd) e, depois do L12, [compare três pacotes com as skills](habilidades.qmd#tres-pacotes).
+**Nesta edição.** Um link funciona, mas leva à regra de uma versão antiga. No [capítulo 10](ambiente.qmd#icm), compare cinco formas de apresentar o contexto e teste se uma nova sessão consegue retomar a investigação.
+
+**Revisão e prevenção.** Descubra por que uma alteração pode passar nos testes e ainda mandar alguém para a sala errada. Comece pela [revisão por risco](revisao.qmd), veja [como evitar a repetição](fabrica-local.qmd) e, depois do L12, [compare três pacotes com as skills](habilidades.qmd#tres-pacotes).
 
 ## Escolha um percurso
 

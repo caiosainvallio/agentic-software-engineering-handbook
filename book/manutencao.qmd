@@ -45,7 +45,7 @@ Volte a Pedidos. Qual é o equivalente de H? É qualquer evento novo cuja inform
 
 ## Estação 4 · Outra sessão consegue repetir?
 
-Use uma cópia nova. Entregue somente a nota de passagem e o contrato. Registre a primeira instrução adicional solicitada. Em outra rodada, use as três condições do [L04](ambiente.qmd). O ZIP de Pedidos corresponde à condição curta.
+Use uma cópia nova. Entregue somente a nota de passagem e o contrato. Registre a primeira instrução adicional solicitada. Em outra rodada, use as cinco condições do [L04](ambiente.qmd#icm). O ZIP de Pedidos corresponde à condição curta.
 
 ```sh
 python3 labs/ambiente/isolamento.py
@@ -80,7 +80,7 @@ O verificador primeiro exige as linhas da amostra correta. Em seguida cria conce
 python3 scripts/manutencao.py
 ```
 
-O programa executa 16 controles e confronta os sinais observados com `labs/evidencia.json`. Na condição curta ele também pode receber `--pacote` com o caminho do ZIP de Pedidos de confiança. A compilação do livro usa essa opção para testar o material distribuído. A opção de manutenção `--registrar` substitui o registro local depois de rodar os controles. Não a use para resolver uma divergência sem investigar a causa.
+O programa executa 20 controles e confronta os sinais observados com `labs/evidencia.json`. Na condição curta ele também pode receber `--pacote` com o caminho do ZIP de Pedidos de confiança. A compilação do livro usa essa opção para testar o material distribuído. A opção de manutenção `--registrar` substitui o registro local depois de rodar os controles. Não a use para resolver uma divergência sem investigar a causa.
 
 O roteiro automatizado troca o leitor pela referência em cópias temporárias. Também altera somente o exportador de uma cópia para remover o sinal do estorno. O avaliador deve voltar a falhar. Essa última intervenção demonstra que o verificador observa a aplicação devolvida além da função isolada.
 

@@ -6,6 +6,12 @@ Start from a person or downstream program, a triggering event, a decision they m
 
 Record where a claim came from. Execution establishes what this revision did. Product policy establishes intended meaning. A historical note can explain why the old behavior exists. An external side effect requires authorization at the destination. If those sources disagree, state which question each answers. Inspect existing definitions before involving the user.
 
+## Will the next session find the same rule?
+
+When discovery fails or a handoff depends on chat history, trace the shortest route from the task to the governing revision and a command that can challenge your interpretation. Open the target. A valid link may point to an earlier policy. Record the owner and the event that would invalidate the instruction. Prefer the project's existing index. Split guidance by task only when the split helps a reader skip unrelated detail.
+
+For a consequential handoff, give a fresh authorized reader the task and project files without your conversation or private checks. Ask them to locate the rule, reproduce the symptom safely and name the remaining decision. Record the first missing clue. If the original request already suffices, keep it. If a route went stale, fix the pointer where authorized or identify its owner in the handoff.
+
 ## Test the meaning before changing names
 
 Suppose a team calls a list “Follow up”. Its contract includes active records with no due date. A developer proposes “Within deadline”. Try an active undated record. The list and its export should include it with a reminder to check the date. A filter that requires a known deadline would drop it. Carry that example and a link to the rule into the handoff.

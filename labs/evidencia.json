@@ -92,6 +92,40 @@
       ]
     },
     {
+      "ensaio": "L04 antes hierarquico",
+      "saida": 1,
+      "observacoes": [
+        "PASSOU antigo",
+        "FALHOU misto",
+        "FALHOU invalido",
+        "1/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 depois hierarquico",
+      "saida": 0,
+      "observacoes": [
+        "3/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 antes obsoleto",
+      "saida": 1,
+      "observacoes": [
+        "PASSOU antigo",
+        "FALHOU misto",
+        "FALHOU invalido",
+        "1/3 grupos"
+      ]
+    },
+    {
+      "ensaio": "L04 depois obsoleto",
+      "saida": 0,
+      "observacoes": [
+        "3/3 grupos"
+      ]
+    },
+    {
       "ensaio": "Carga sintética",
       "saida": 0,
       "observacoes": []

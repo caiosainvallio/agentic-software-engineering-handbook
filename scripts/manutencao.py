@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "labs/ambiente"))
-from preparar import preparar
+from preparar import MODOS, preparar
 
 REGISTRO = ROOT / "labs/evidencia.json"
 
@@ -40,7 +40,7 @@ def ensaiar(pasta, pacote=None):
            "misto parcial 397 diverge", "Retorno à ponte confirmado sobre a mesma base mista"])
     rodar("L04 estado", ["labs/ambiente/isolamento.py"], 0,
           ["acervos independentes", "mesmo caminho recusada", "Leitura cruzada possível"])
-    for modo in ("sem", "curto", "extenso"):
+    for modo in MODOS:
         alvo = pasta / modo
         if pacote and modo == "curto":
             with ZipFile(pacote) as z:

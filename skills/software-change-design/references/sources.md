@@ -2,6 +2,7 @@
 
 The [Agentic Software Engineering Handbook](https://github.com/caiosainvallio/agentic-software-engineering-handbook) provides the teaching cases in parts II, III and IV. Access to that repository is optional. Adapt the workflow to local product authority and project conventions.
 
+- [Van Clief and McDermott, Interpretable Context Methodology](https://arxiv.org/html/2603.16021v2) informs the experiment with staged reading. Compare the shortest usable path with the extra lookup before adopting a hierarchy.
 - [GOV.UK on interviews](https://www.gov.uk/service-manual/user-research/using-in-depth-interviews) informs the reconstruction of a concrete episode.
 - [Example Mapping](https://cucumber.io/blog/bdd/example-mapping-introduction/) informs the separation of rules, examples and unresolved questions.
 - [Matt Pocock, Grill with Docs](https://www.aihero.dev/skills-grill-with-docs) links discovery to the terms and decisions a future maintainer will need. [Bounded Context](https://martinfowler.com/bliki/BoundedContext.html) explains when different teams need different definitions.

@@ -5,7 +5,7 @@ project:
 lang: pt-BR
 book:
   title: "Engenharia de software com agentes"
-  subtitle: "Agentic Software Engineering Handbook · Edição 0.7"
+  subtitle: "Agentic Software Engineering Handbook · Edição 0.8"
   search: true
   page-navigation: true
   sidebar:

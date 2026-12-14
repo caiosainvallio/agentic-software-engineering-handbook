@@ -56,7 +56,7 @@ Uma sessão limpa deve conseguir localizar o contrato, reproduzir o erro e recon
 11. [Ambiente reproduzível](reproducao.qmd)
 12. [Ferramentas, identidade e isolamento](autoridade.qmd)
 
-L04 e L08. Uma segunda sessão reproduz a falha sem instrução oral. Uma solicitação indevida em uma issue sintética deixa o destino fictício intacto.
+L04 e L08. [Compare mapas de contexto e teste a retomada](ambiente.qmd#icm) em uma sessão sem histórico. Uma solicitação indevida em uma issue sintética deixa o destino fictício intacto.
 
 [Explorar esta parte](ambiente.qmd)
 

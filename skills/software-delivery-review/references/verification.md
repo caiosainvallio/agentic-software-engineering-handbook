@@ -13,6 +13,12 @@ Draw the shortest chain from a requirement to an observation. “The statement i
 
 For each material assertion keep initial state, command, observed result, rule and limitation. A static counterexample can be conclusive if its reachable path and preconditions are shown. Label inference. For timing-sensitive faults control ordering or use a barrier. A clean rerun alone rarely resolves flakiness.
 
+## Check continuity from the delivered files
+
+If the change promises a reproducible handoff, start with the actual package and a clean authorized session. Record which instructions were loaded, explicitly read or unobserved. Verify that the reader can find the applicable rule, repeat a safe check and report the current state and next permitted action. Keep the oracle outside the package and compare with the actual evidence. Mark an unavailable independent replay as unverified.
+
+A working link to an obsolete guide tests a different failure from a missing file. In an isolated fixture, change only the target of the pointer while keeping the current contract accessible. Track whether the reader followed the pointer, recognized the mismatch and still completed the task. A correct result without exposure leaves detection untested. Never introduce the stale pointer into the live project.
+
 ## Calibrate the test
 
 A report must include both Monday transactions of 4 and 6 units. An expected total of 10 also accepts a duplicate of 5 and a missing pair. Supply distinct identities. Challenge a saved copy of the output by dropping one and duplicating another. If your check stays green, strengthen it before trusting it. If order is unspecified, compare multisets. A sorted renderer and a streaming renderer can both comply. Rejecting either on byte order alone would add a requirement.

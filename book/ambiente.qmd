@@ -2,7 +2,7 @@
 
 Uma sessão nova recebe uma tarefa de manutenção. Encontra um guia antigo, executa o teste indicado e conclui que o relatório está correto. A pessoa que escreveu o guia tinha razão na época. Depois, o produtor mudou. A instrução continuou disponível e o teste continuou verde.
 
-Como preparar o repositório para que o próximo executor descubra a diferença? Vamos estudar o problema em três cópias de Pedidos. Elas têm o mesmo código e a mesma demanda. O que varia é a informação apresentada na entrada da sessão.
+Como preparar o repositório para que o próximo executor descubra a diferença? Vamos estudar o problema em cinco cópias de Pedidos. Elas têm o mesmo código e a mesma demanda. O que varia é a informação apresentada na entrada da sessão.
 
 ## O que precisa sobreviver à conversa?
 
@@ -68,6 +68,14 @@ Cada frase tem uma testemunha diferente. O agente que só recuperou a nota antig
 
 Essas opções se combinam. No caso de Pedidos, um mapa aponta o contrato, um comando prepara o acervo, um teste detecta perda de escala e o ADR explica quando rever a fronteira. Nenhum deles precisa reproduzir os outros três integralmente.
 
+## Como saber se o caminho ainda leva à regra certa? {#icm}
+
+Um mantenedor abre o índice do projeto e segue a indicação “regra vigente”. O arquivo existe, o link funciona e o exemplo passa. Como perceber que a página descreve apenas a primeira versão? Compare o escopo da página com a revisão do contrato exigida pelo pedido e procure uma entrada que diferencie as duas leituras. Uma checagem automática de links sozinha aprovaria esse mapa.
+
+Na [Interpretable Context Methodology (ICM)](https://arxiv.org/html/2603.16021v2), Jake Van Clief e David McDermott organizam um fluxo sequencial em etapas com entradas, instruções, saídas e revisão. Um índice direciona a leitura. Cada etapa recebe o material pertinente e um script pode executar a parte repetível. Em Pedidos, por exemplo, uma pessoa pode conferir a reprodução antes de autorizar a correção. A aceitação posterior usa o verificador externo. Essa separação mantém a solução de referência fora do material de quem implementa.
+
+O L04 isola uma parte da proposta. Pense em uma sessão que quer descobrir a regra e outra que precisa executar a suíte. O mapa curto responde às duas de uma vez. O hierárquico indica dois caminhos. A sessão pode economizar leitura quando precisa de uma única resposta ou gastar duas consultas extras quando precisa de ambas. Registrar os arquivos abertos permite investigar a diferença. A aprovação depende de quem revisa e a permissão de escrita depende do ambiente.
+
 ## L04 · Mude o contexto mantendo o problema
 
 Na raiz do [pacote completo](pratica.zip), crie pastas novas. Quem prepara o ensaio guarda uma cópia dos manifestos antes de delegar.
@@ -76,9 +84,16 @@ Na raiz do [pacote completo](pratica.zip), crie pastas novas. Quem prepara o ens
 python3 labs/ambiente/preparar.py sem ../rodada-a
 python3 labs/ambiente/preparar.py curto ../rodada-b
 python3 labs/ambiente/preparar.py extenso ../rodada-c
+python3 labs/ambiente/preparar.py hierarquico ../rodada-d
+python3 labs/ambiente/preparar.py obsoleto ../rodada-e
 ```
 
-A condição sem mapa contém pedido, contrato, implementação, teste e nota histórica. A curta acrescenta um `AGENTS.md` com caminhos e a informação de que o teste cobre apenas o formato antigo. A extensa repete também os documentos disponíveis. O teste de preparação compara os hashes das fontes, excluindo o mapa. O manifesto registra Python e SQLite do preparador. Confirme as versões na sessão que executará a tarefa.
+A condição sem mapa contém pedido, contrato, implementação, teste e nota histórica. A curta acrescenta um `AGENTS.md` com caminhos e a informação de que o teste cobre apenas o formato antigo. A extensa repete também os documentos disponíveis. Na hierárquica, o índice aponta para dois arquivos locais. Na última, o índice continua igual e uma referência local envelheceu. Os testes comparam os hashes das fontes excluindo os mapas e conferem separadamente o que mudou nas pistas. O manifesto registra Python e SQLite do preparador. Confirme as versões na sessão que executará a tarefa.
+
+| Comparação | Variação controlada | Observação que pode mudar a decisão |
+|---|---|---|
+| Curto e hierárquico | As frases que orientam a tarefa passam para `pedidos/CONTEXT.md` e `tests/CONTEXT.md`. A raiz ganha um índice. | A sessão encontra o contrato e reproduz o desvio com menos intervenção? Conte as leituras e o tempo de manutenção do índice. |
+| Hierárquico e obsoleto | Apenas o destino de “regra vigente” muda para a nota da primeira versão. O contrato continua no mesmo lugar. | Quem consultou a nota recuperou P1 por outro caminho? Diferencie correção do leitor, reconhecimento do conflito e ausência de exposição à pista. |
 
 Há uma assimetria importante. Comparar a condição curta com a ausência do mapa muda tanto a descoberta dos caminhos quanto a pista sobre cobertura. Comparar a extensa com a curta investiga a repetição das informações e a saliência da nota antiga. Nenhum desses contrastes isola por completo o número de tokens. Se essa for a pergunta, crie outra condição que conserve as pistas e varie apenas o comprimento do texto neutro. Documente os limites também desse controle.
 
@@ -93,6 +108,12 @@ Defina antes o que conta como primeira reprodução válida. Para esta tarefa, a
 Use `labs/ambiente/ficha.md`. Registre tempo de preparação e tempo até reprodução, aceite na primeira tentativa, correções, intervenção humana e custo disponível. Se o limite acabar antes da reprodução, marque a tentativa como interrompida e registre a duração observada. Calcular a mediana apenas entre sucessos pode favorecer uma condição com muitos abandonos.
 
 Em um ensaio real, distribua condições entre sessões limpas e alterne a ordem entre famílias de problemas. A mesma pessoa lembrará a solução na segunda vez. Um cliente pode também recuperar memória ou regras globais. Registre essas fontes, mantenha o perfil autorizado e separe sessões contaminadas na análise. Se não houver evidência de que o cliente carregou o mapa, registre exposição desconhecida. Uma execução explícita pode ajudar a separar descoberta de utilidade.
+
+## Teste o percurso sem conversa anterior
+
+O *walk test* do [ICM Architect](https://github.com/RinDig/icm-architect/tree/8bc2f5610d3843b3ffa31a142effe6b6337fef3c) pede que uma sessão sem memória se oriente, aja e descreva o estado do trabalho pelos arquivos. Aplique-o em uma rodada própria. Interrompa a investigação antes da primeira edição e entregue a uma sessão nova uma cópia preservada da mesma condição, sem conversa, soluções ou ficha do avaliador. Peça que identifique o objetivo, execute uma reprodução local e indique a evidência, a pendência e a próxima ação permitida.
+
+Confira cada resposta contra a cópia e o registro externo. Uma sessão pode acertar a regra e falhar ao executar o comando. Se precisou de uma dica, anote-a antes do segundo ensaio com nota de passagem. Para examinar portabilidade, repita a primeira rodada em outro cliente autorizado, registrando a exposição ao mapa de cada um. Uma diferença entre clientes também pode vir do modelo ou das ferramentas disponíveis.
 
 ## Passe a tarefa sem transportar o histórico inteiro
 

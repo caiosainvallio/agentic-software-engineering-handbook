@@ -7,7 +7,7 @@ O [plano das doze oficinas](../book/laboratorios.qmd) descreve pré-condições,
 | [L01 · Agenda](../laboratorio/README.md) | Distinguir um teste verde do cumprimento do contrato |
 | [L02 · Descoberta](descoberta/README.md) | Entrevistar, explicitar a regra e testar uma passagem |
 | [L03 · Migração](migracao/README.md) | Reabrir o acervo depois da primeira escrita incompatível |
-| [L04 · Ambiente](ambiente/README.md) | Comparar três condições de contexto e testar a cópia devolvida |
+| [L04 · Ambiente](ambiente/README.md) | Comparar cinco condições de contexto e testar a cópia devolvida |
 | [L05 · Implementação](implementacao/README.md) | Corrigir a tela e comparar o CSV em sete consultas |
 | [L06 · Pedidos](integracao/README.md) | Cruzar versões persistidas e demonstrar o retorno |
 | [L07 · Revisão](revisao/README.md) | Revisar três diffs e medir dois tipos de erro |

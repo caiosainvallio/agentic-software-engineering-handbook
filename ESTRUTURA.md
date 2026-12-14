@@ -4,7 +4,7 @@
 
 ## Sumário da edição
 
-A edição 0.7 reúne as oito partes, 24 capítulos e doze laboratórios. As quatro oficinas acompanham a [primeira entrega](book/oficina.qmd), a [manutenção](book/manutencao.qmd), a [troca de plantão](book/plantao.qmd) e a [transferência](book/transferencia.qmd).
+A edição 0.8 reúne as oito partes, 24 capítulos e doze laboratórios. As quatro oficinas acompanham a [primeira entrega](book/oficina.qmd), a [manutenção](book/manutencao.qmd), a [troca de plantão](book/plantao.qmd) e a [transferência](book/transferencia.qmd).
 
 | Parte | Capítulos | Prática associada |
 |---|---|---|
@@ -44,6 +44,7 @@ A cada revisão, conferir fontes e versões, reproduzir comandos numa cópia lim
 | 0.5 · campo | I e VIII redigidas, L11 ampliado, L12 executável, primeira edição integral | Calibração técnica e retorno reproduzidos. Faltam a rodada independente em material reservado e o ensaio das skills. |
 | 0.6 · skills | Desenho de mudança e revisão de entrega em pacotes independentes | [Ensaio inicial](skills/evaluation/results.md) em material didático. Faltam descoberta espontânea, transferência e medida de custo humano. |
 | 0.7 · aprendizagem na revisão | Linguagem de domínio, profundidade de módulos, revisão por risco e prevenção nas duas skills | [Três pacotes de Salas](estudos/pocock/README.md) separam identidade de comportamento. Falta medir o benefício em famílias inéditas. |
+| 0.8 · retomada por arquivos | Mapas de contexto e teste de percurso nas duas skills | [Cinco condições de Pedidos](labs/ambiente/README.md) reproduzem o mesmo defeito. Falta medir o custo por aceite em tarefas inéditas. |
 | 1.0 · revisão | Revisar as oito partes, acessibilidade, referências e distribuição | Compilação limpa, revisão externa registrada, exercícios independentes e limites explícitos. Distribuir somente skills com uso justificado. |
 
 A sequência 4 → 5 → 6 → 13 → 14 → 15 já permite acompanhar uma entrega inteira. Os números organizam a leitura, sem obrigar a escrever o livro em ordem. Não há compromisso de automatizar toda a fábrica ao final.

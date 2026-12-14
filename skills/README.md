@@ -11,7 +11,7 @@ Uma correção trivial pode seguir direto para o teste. Se o próprio produto fo
 
 ## Instalação individual
 
-Na [edição 0.7](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/tag/v0.7.0), baixe o ZIP com o nome desejado e extraia em pasta temporária. Inspecione o conteúdo. Copie a pasta que contém `SKILL.md`, incluindo suas subpastas, para um único diretório de skills reconhecido pelo cliente. Evite duplicar o mesmo nome. Se já houver uma cópia, compare versões antes de substituir. Para retirar, mova essa pasta para fora do catálogo e abra uma sessão nova.
+Na [edição 0.8](https://github.com/caiosainvallio/agentic-software-engineering-handbook/releases/tag/v0.8.0), baixe o ZIP com o nome desejado e extraia em pasta temporária. Inspecione o conteúdo. Copie a pasta que contém `SKILL.md`, incluindo suas subpastas, para um único diretório de skills reconhecido pelo cliente. Evite duplicar o mesmo nome. Se já houver uma cópia, compare versões antes de substituir. Para retirar, mova essa pasta para fora do catálogo e abra uma sessão nova.
 
 Exemplo a partir da raiz deste repositório ou da prática completa, para um perfil Codex que já usa `~/.codex/skills`. Se o cliente usar `~/.agents/skills`, ajuste o destino. Também é possível limitar o experimento a um projeto usando `.agents/skills` nesse projeto. Instale apenas as pastas escolhidas. Mantenha `evaluation` fora do catálogo.
 
@@ -45,7 +45,9 @@ O pacote de revisão inclui a [revisão fixada e o hash](software-delivery-revie
 
 Para combinar os procedimentos, preserve o pedido aprovado e os exemplos antes de implementar. Entregue à revisão a base, a alteração real e o acordo original. Guarde casos independentes fora do material de implementação. Se a regra mudar, registre a decisão e repita as verificações afetadas.
 
-## O que conferir na edição 0.7
+## O que conferir na edição 0.8
+
+No [L04](../labs/ambiente/README.md), confira se outra sessão localiza o contrato vigente e reproduz a falha pelos arquivos recebidos. Distinga um caminho ausente de uma referência que ainda abre uma regra antiga.
 
 No desenho, transfira um termo que muda o resultado, a regra de origem e o teste que continuaria válido se o módulo mudasse por dentro. Na revisão, identifique quem seria afetado e o que ainda exigiria reparo depois da reversão. Se um defeito escapou, procure uma verificação que também aceite uma implementação alternativa correta.
 

@@ -21,7 +21,7 @@ Keep this pass within the requested scope and permissions. No full audit, extern
 
 ## Try to disprove the strongest claim
 
-Use [independent verification](references/verification.md) for oracle choice, controls and joins. Predict an observation from the contract before using the candidate as evidence. Read changed tests and assertions even when green. Inspect unfamiliar commands before executing them. Prefer an isolated copy with synthetic inputs, local destinations and no secrets. Keep reserved cases out of shared material. If safe execution is unavailable, distinguish static evidence from unrun checks.
+Use [independent verification](references/verification.md) for oracle choice, controls and joins. For a handoff, verify the next reader can recover the current rule and repeat the check from the delivered files. Predict an observation from the contract before using the candidate as evidence. Read changed tests and assertions even when green. Inspect unfamiliar commands before executing them. Prefer an isolated copy with synthetic inputs, local destinations and no secrets. Keep reserved cases out of shared material. If safe execution is unavailable, distinguish static evidence from unrun checks.
 
 Compare the same input on base and candidate where relevant. Observe the actual output, persisted state or destination independently. Challenge a plausible wrong implementation with a discriminating input. Include an unchanged path and accept equivalent implementations. For interacting branches, check the exact combination. Separate introduced defects from inherited problems that still affect acceptance. Rerun affected checks if the candidate changes.
 

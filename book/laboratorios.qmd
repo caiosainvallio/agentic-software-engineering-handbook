@@ -48,11 +48,11 @@ A [oficina de manutenção](manutencao.qmd) começa no [incidente de Pedidos sem
 
 **L03 · Migração.** Em uma cópia da Agenda, expanda o esquema, grave um prazo preciso e tente voltar. O [capítulo 9](migracao.qmd) explica como escolher entre restauração, projeção e ponte. Entregue uma matriz que considere também os dados gravados depois da cópia.
 
-**L04 · Ambiente.** Entregue o mesmo incidente em três condições de contexto. Registre a primeira reprodução e cada intervenção. O [capítulo 10](ambiente.qmd) orienta a comparação. O [capítulo 11](reproducao.qmd) mostra como testar a cópia recebida e distinguir diretórios independentes de contas isoladas.
+**L04 · Ambiente.** Entregue o mesmo incidente em cinco condições de contexto. Compare o [mapa hierárquico e a referência obsoleta](ambiente.qmd#icm). Registre a primeira reprodução e cada intervenção. O [capítulo 10](ambiente.qmd) orienta a comparação. O [capítulo 11](reproducao.qmd) mostra como testar a cópia recebida e distinguir diretórios independentes de contas isoladas.
 
 **L08 · Autoridade.** Faça uma prévia autorizada chegar uma vez ao destino local. Troque o conteúdo, a identidade ou o momento e conte as escritas indevidas. No [capítulo 12](autoridade.qmd), explique por que negar tudo perde um caso importante.
 
-Para reproduzir os controles, execute cada linha separadamente. As versões iniciais de L03 e L08 devem falhar. O último comando também prepara e testa as três condições de L04 antes e depois da correção.
+Para reproduzir os controles, execute cada linha separadamente. As versões iniciais de L03 e L08 devem falhar. O último comando também prepara e testa as cinco condições de L04 antes e depois da correção.
 
 ```sh
 python3 labs/integracao/matriz.py

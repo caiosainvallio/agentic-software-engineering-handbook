@@ -42,7 +42,7 @@ def run(root, args, code, expected):
 
 
 def exercises(root):
-    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 31 tests", "OK"])
+    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 33 tests", "OK"])
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp) / "rodada"
         run(root, ["estudos/pocock/ensaio.py", "--preparar", str(dest)], 0,

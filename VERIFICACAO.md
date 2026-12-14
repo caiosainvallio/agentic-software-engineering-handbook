@@ -1,6 +1,10 @@
-# Registro de verificação · edição 0.7
+# Registro de verificação · edição 0.8
 
-13 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.6](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.6.0/VERIFICACAO.md).
+13 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.7](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.7.0/VERIFICACAO.md).
+
+## Edição 0.8 · Cinco condições de contexto
+
+O [L04](labs/ambiente/README.md) acrescenta um mapa hierárquico e um caminho obsoleto que ainda resolve. A suíte verifica a equivalência das fontes e a diferença entre as orientações. A [ficha de execução](labs/ambiente/ficha.md) separa leitura do mapa, descoberta da regra e correção entregue.
 
 ## Edição 0.7 · Três pacotes de Salas
 
@@ -31,16 +35,16 @@ A [oficina final](book/transferencia.qmd) contém o protocolo para outro mantene
 
 ## Partes III e IV · Manutenção
 
-O [registro dos 16 controles](labs/evidencia.json) relaciona códigos de saída, sinais conferidos e hash do CSV sintético. Execute `python3 scripts/manutencao.py` na raiz do pacote completo. A compilação também usa a cópia curta extraída do desafio distribuído.
+O [registro dos 20 controles](labs/evidencia.json) relaciona códigos de saída, sinais conferidos e hash do CSV sintético. Execute `python3 scripts/manutencao.py` na raiz do pacote completo. A compilação também usa a cópia curta extraída do desafio distribuído.
 
 | Ensaio | Observação e alcance |
 |---|---|
 | L06 · Leitores e acervos | Três combinações preservam 1.387 centavos. O leitor parcial na carga mista produz 397. Reabrir a mesma carga com a ponte recupera as linhas corretas. |
 | L03 · Retorno | A tentativa inicial passa em 6/18 verificações e a referência em 18/18. A projeção antiga lê H e erra a classificação. Restaurar a cópia anterior perde H. A mudança D2 ocorre só na cópia. |
-| L04 · Reprodução | Nas três condições de instrução, a cópia inicial passa em 1/3 grupos e a corrigida em 3/3. Alterar o sinal no exportador volta a produzir falha. A mesma conta lê a base vizinha mesmo com diretórios distintos. |
+| L04 · Reprodução | Nas cinco condições de instrução, a cópia inicial passa em 1/3 grupos e a corrigida em 3/3. Alterar o sinal no exportador volta a produzir falha. A mesma conta lê a base vizinha mesmo com diretórios distintos. |
 | L08 · Efeito | A política inicial acerta 2/15 casos e permite 12 gravações indevidas. Negar tudo acerta 14/15. A referência acerta 15/15, sem gravação indevida, e produz um único recibo sob repetição concorrente. |
 
-Esses números descrevem casos construídos. L04 testa se as condições estão preparadas para comparar sessões. Ainda falta medir o desempenho de operadores ou modelos em tarefas novas. L08 simula identidade, autorização e destino localmente. A resistência a um processo hostil com acesso direto à base fica fora do ensaio.
+Esses números descrevem casos construídos. No L04, o teste de preparação confere os arquivos permitidos, a identidade das fontes, as pistas do mapa curto distribuídas em dois arquivos e a troca de um único destino por uma nota histórica acessível. As cinco cópias recebem a mesma correção programada. Ainda falta medir o desempenho de operadores ou modelos em tarefas novas. L08 simula identidade, autorização e destino localmente. A resistência a um processo hostil com acesso direto à base fica fora do ensaio.
 
 ## Parte V · Implementação, aceite e revisão
 
@@ -66,7 +70,7 @@ Execute `python3 scripts/operacao.py` na raiz da prática extraída. O [registro
 | Incidente | Uma entre quatro entregas expostas diverge, em dezesseis atendidas. A sonda posterior acerta antes do reparo. Duas recuperações criam uma única correção. O cliente CSV lê as dezesseis linhas antes e depois. O original permanece consultável. |
 | Regressão | A candidata que passou nas três vendas iniciais acerta 2/4 conversões na nova prova. A estável acerta 4/4. |
 
-A suíte de 31 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
+A suíte de 33 testes unitários inclui recusa de retorno adulterado, investigação obrigatória sem sinal e detecção de nova divergência após a conferência. A observação do destino usa SQLite local. Os tempos da exposição são lógicos. A execução não avalia serviços distribuídos, autenticidade de um manifesto assinado ou comunicação humana.
 
 Na revisão local da edição 0.4, 49 comandos dos novos capítulos e da oficina foram executados a partir da prática extraída, incluindo saídas 1 e 75 deliberadas. O capítulo 21 reutilizou a pasta do capítulo 20. Esse percurso manual complementa os controles automatizados.
 

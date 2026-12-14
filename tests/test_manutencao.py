@@ -51,18 +51,63 @@ class Migracao(unittest.TestCase):
 
 
 class Contexto(unittest.TestCase):
+    def setUp(self):
+        ambiente = run_path(str(ROOT / "labs/ambiente/preparar.py"))
+        pasta = tempfile.TemporaryDirectory()
+        self.addCleanup(pasta.cleanup)
+        self.raiz = Path(pasta.name)
+        self.preparar = ambiente["preparar"]
+        self.modos = ("sem", "curto", "extenso", "hierarquico", "obsoleto")
+        self.assertEqual(ambiente["MODOS"], self.modos)
+        for modo in self.modos:
+            self.preparar(self.raiz / modo, modo)
+
     def test_apenas_o_mapa_varia(self):
-        preparar = run_path(str(ROOT / "labs/ambiente/preparar.py"))["preparar"]
-        with tempfile.TemporaryDirectory() as tmp:
-            bases, mapas = [], []
-            for modo in ("sem", "curto", "extenso"):
-                dest = Path(tmp) / modo
-                preparar(dest, modo)
-                m = json.loads((dest / "base.json").read_text())["arquivos"]
-                mapas.append(m.pop("AGENTS.md", None))
-                bases.append(m)
-                with self.assertRaises(FileExistsError):
-                    preparar(dest, modo)
-            self.assertIsNone(mapas[0])
-            self.assertEqual(len(set(mapas)), 3)
-            self.assertEqual(bases, [bases[0]] * 3)
+        bases = []
+        for modo in self.modos:
+            dest = self.raiz / modo
+            with self.assertRaises(FileExistsError):
+                self.preparar(dest, modo)
+            arquivos = json.loads((dest / "base.json").read_text())["arquivos"]
+            mapas = set()
+            if modo != "sem":
+                mapas.add("AGENTS.md")
+            if modo in ("hierarquico", "obsoleto"):
+                mapas.update(("pedidos/CONTEXT.md", "tests/CONTEXT.md"))
+            esperado = {"README.md", "docs/primeira-versao.md", "tests/test_legado.py",
+                        "pedidos/__init__.py", "pedidos/__main__.py", "pedidos/CONTRATO.md",
+                        "pedidos/fluxo.py", "pedidos/leitura.py"}
+            self.assertEqual(set(arquivos), esperado | mapas)
+            self.assertEqual({str(f.relative_to(dest)) for f in dest.rglob("*") if f.is_file()},
+                             esperado | mapas | {"base.json"})
+            self.assertEqual((dest / "pedidos/leitura.py").read_bytes(),
+                             (ROOT / "labs/ambiente/starter.py").read_bytes())
+            bases.append({f: arquivos[f] for f in esperado})
+        self.assertEqual(bases, [bases[0]] * len(self.modos))
+
+    def test_hierarquia_preserva_pistas_do_curto(self):
+        curto = (self.raiz / "curto/AGENTS.md").read_text()
+        extenso = (self.raiz / "extenso/AGENTS.md").read_text()
+        self.assertTrue(extenso.startswith(curto))
+        self.assertGreater(len(extenso), len(curto))
+        dest = self.raiz / "hierarquico"
+        indice = (dest / "AGENTS.md").read_text()
+        pistas = []
+        for nome in ("pedidos/CONTEXT.md", "tests/CONTEXT.md"):
+            self.assertIn(nome, indice)
+            pistas.append((dest / nome).read_text().strip())
+        self.assertEqual(curto.split("\n\n", 1)[1].strip(), " ".join(pistas))
+        self.assertIn("pedidos/CONTRATO.md", pistas[0])
+        self.assertIn("teste inicial cobre apenas o acervo antigo", pistas[1])
+
+    def test_apenas_um_caminho_muda_e_ainda_resolve(self):
+        d, e = self.raiz / "hierarquico", self.raiz / "obsoleto"
+        for nome in ("AGENTS.md", "tests/CONTEXT.md"):
+            self.assertEqual((d / nome).read_bytes(), (e / nome).read_bytes())
+        vigente, historico = "pedidos/CONTRATO.md", "docs/primeira-versao.md"
+        fonte = (d / "pedidos/CONTEXT.md").read_text()
+        antiga = (e / "pedidos/CONTEXT.md").read_text()
+        self.assertEqual(fonte.count(vigente), 1)
+        self.assertEqual(antiga, fonte.replace(vigente, historico))
+        self.assertIn("P1", (e / vigente).read_text())
+        self.assertIn("primeira versão", (e / historico).read_text())

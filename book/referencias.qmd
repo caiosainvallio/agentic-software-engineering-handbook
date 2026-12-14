@@ -27,6 +27,7 @@ Revisão narrativa encerrada em 10/12/2026. Priorizamos estudos que descrevem a 
 
 ## Implementações, procedimentos e especificações
 
+- [Van Clief e McDermott, Interpretable Context Methodology, v2](https://arxiv.org/html/2603.16021v2) e [ICM Architect](https://github.com/RinDig/icm-architect/tree/8bc2f5610d3843b3ffa31a142effe6b6337fef3c). O [capítulo 10](ambiente.qmd#icm) adapta a leitura por etapas e o teste de percurso. O controle com uma referência obsoleta é um exercício local.
 - [OpenAI, Harness Engineering](https://openai.com/index/harness-engineering/) e [Anthropic, Effective harnesses for long-running agents](https://www.anthropic.com/research/effective-harnesses-for-long-running-agents). Ambientes observáveis e continuidade entre sessões.
 - [Stripe, Minions, parte 2](https://stripe.dev/blog/minions-stripes-one-shot-end-to-end-coding-agents-part-2) e [StrongDM, Software Factory](https://factory.strongdm.ai/). Dois relatos de engenharia com diferentes graus de autonomia.
 - [GitHub Spec Kit](https://github.github.com/spec-kit/quickstart), [Symphony](https://github.com/openai/symphony/blob/main/SPEC.md) e [GitHub Agentic Workflows, arquitetura de segurança](https://github.github.com/gh-aw/introduction/architecture/). Documentos de projeto. Não certificam a segurança de uma instalação local.
