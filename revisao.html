@@ -463,7 +463,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#teste-uma-previsão-antes-de-ler-a-resposta-do-autor" id="toc-teste-uma-previsão-antes-de-ler-a-resposta-do-autor" class="nav-link" data-scroll-target="#teste-uma-previsão-antes-de-ler-a-resposta-do-autor">Teste uma previsão antes de ler a resposta do autor</a></li>
   <li><a href="#calibre-a-revisão" id="toc-calibre-a-revisão" class="nav-link" data-scroll-target="#calibre-a-revisão">Calibre a revisão</a></li>
   <li><a href="#um-parecer-que-pode-ser-contestado" id="toc-um-parecer-que-pode-ser-contestado" class="nav-link" data-scroll-target="#um-parecer-que-pode-ser-contestado">Um parecer que pode ser contestado</a></li>
-  <li><a href="#da-função-à-jornada" id="toc-da-função-à-jornada" class="nav-link" data-scroll-target="#da-função-à-jornada">Da função à jornada</a></li>
+  <li><a href="#o-que-dispensaria-este-comentário-na-próxima-revisão" id="toc-o-que-dispensaria-este-comentário-na-próxima-revisão" class="nav-link" data-scroll-target="#o-que-dispensaria-este-comentário-na-próxima-revisão">O que dispensaria este comentário na próxima revisão?</a></li>
+  <li><a href="#da-função-à-jornada" id="toc-da-função-à-jornada" class="nav-link" data-scroll-target="#da-função-à-jornada">Da função à jornada</a>
+  <ul class="collapse">
+  <li><a href="#quem-ainda-seria-afetado-depois-de-voltar-a-versão" id="toc-quem-ainda-seria-afetado-depois-de-voltar-a-versão" class="nav-link" data-scroll-target="#quem-ainda-seria-afetado-depois-de-voltar-a-versão">Quem ainda seria afetado depois de voltar a versão?</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -503,8 +507,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="leia-em-dois-percursos" class="level2">
 <h2 class="anchored" data-anchor-id="leia-em-dois-percursos">Leia em dois percursos</h2>
 <p><strong>Primeiro, comportamento.</strong> Releia o requisito antes da explicação de quem implementou. Liste os consumidores, pré-condições e efeitos proibidos. Para cada mudança, escreva uma entrada pequena que distinguiria o comportamento novo do antigo. Identifique o primeiro efeito observável. Uma objeção baseada apenas na sensação de que o código parece estranho é uma hipótese a investigar.</p>
-<p><strong>Depois, manutenção e integridade dos testes.</strong> Procure exclusões, condicionais que pulam verificações, novas dependências e alterações de formato. Compare quantos testes rodaram e quais obrigações cobrem. Uma queda de contagem pode ser consolidação legítima. Verifique se uma implementação defeituosa que antes falhava passou a ser aceita.</p>
-<p>A <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html">orientação de revisão do Google</a> discute desenho, funcionalidade, complexidade, testes e documentação. No desenvolvimento delegado, há uma razão adicional para essa segunda passagem. O mesmo executor pode modificar tanto a solução quanto o instrumento que sinaliza sucesso.</p>
+<p><strong>Depois, padrões do projeto e integridade dos testes.</strong> Localize a regra aplicável antes de abrir um achado. No pedido da oficina, usar a biblioteca padrão é uma exigência. Preferir uma expressão compacta a um laço é uma escolha de leitura. Procure exclusões, condicionais que pulam verificações, novas dependências e alterações de formato. Compare quantos testes rodaram e quais obrigações cobrem. Uma queda de contagem pode ser consolidação legítima. Verifique se uma implementação defeituosa que antes falhava passou a ser aceita.</p>
+<p>A <a href="https://google.github.io/eng-practices/review/reviewer/looking-for.html">orientação de revisão do Google</a> discute desenho, funcionalidade, complexidade, testes e documentação. <a href="https://www.aihero.dev/skills-code-review">Matt Pocock separa a revisão da especificação da revisão dos padrões</a>. Você pode fazer as duas leituras sobre o mesmo material. Há um motivo especial para conferir a suíte no desenvolvimento delegado. O mesmo executor pode modificar tanto a solução quanto o instrumento que sinaliza sucesso.</p>
 </section>
 <section id="teste-uma-previsão-antes-de-ler-a-resposta-do-autor" class="level2">
 <h2 class="anchored" data-anchor-id="teste-uma-previsão-antes-de-ler-a-resposta-do-autor">Teste uma previsão antes de ler a resposta do autor</h2>
@@ -590,6 +594,38 @@ Abrir a revisão comentada das três propostas
 </blockquote>
 <p>Há quatro elementos úteis para o autor. A obrigação, o testemunho da falha, o impacto sobre o consumidor e a condição para encerrar o achado. Um segundo agente pode procurar uma explicação concorrente, como a existência de uma decisão posterior que tenha alterado a ordenação. Se encontrar essa decisão, a revisão precisa reavaliar contrato e consumidores.</p>
 </section>
+<section id="o-que-dispensaria-este-comentário-na-próxima-revisão" class="level2">
+<h2 class="anchored" data-anchor-id="o-que-dispensaria-este-comentário-na-próxima-revisão">O que dispensaria este comentário na próxima revisão?</h2>
+<p>Volte à ficha do L07. Em A e C, explique como o defeito escapou. Escolha a primeira verificação que poderia impedi-lo de avançar. Antes de recomendá-la, faça duas previsões. Qual proposta deve falhar? Qual solução correta deve continuar passando?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Falha</th>
+<th>Por que escapou</th>
+<th>Como verificar a prevenção</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A omite H</td>
+<td>As duas consultas da suíte local usam maio de 2026, quando o deslocamento fixo coincide com o de São Paulo.</td>
+<td>Leve o caso de janeiro de 2018 à suíte da função. A deve perder H e B deve devolvê-lo.</td>
+</tr>
+<tr class="even">
+<td>C inverte a ordem</td>
+<td>A proposta exclui justamente o teste com os IDs Z e A.</td>
+<td>Reaplique o caso de ordem a partir da suíte preservada pelo revisor. C deve inverter os IDs e B deve conservá-los.</td>
+</tr>
+</tbody>
+</table>
+<p>Confira as previsões nas linhas “horário de verão histórico” e “tarde” do aceite comum. Depois consulte <code>labs/revisao/suite.py</code>. Para A falta um exemplo. Para C o exemplo já existia e podia desaparecer no mesmo pacote. Escrever mais um teste sujeito à mesma exclusão deixaria essa segunda causa em aberto.</p>
+<p>Registre a recomendação de prevenção à parte. O defeito observado fundamenta o parecer atual. No <a href="./fabrica-local.html">capítulo 24</a>, a equipe decide se vale manter a nova verificação e quem cuida dela.</p>
+</section>
 <section id="da-função-à-jornada" class="level2">
 <h2 class="anchored" data-anchor-id="da-função-à-jornada">Da função à jornada</h2>
 <p>A aprovação da função B deixa em aberto a ligação com a tela. Na Agenda de referência, o <a href="./verificacao.html">L05</a> verifica a seleção e o arquivo por HTTP. O ensaio no Chrome acrescenta interação por teclado. Essas provas pertencem à referência executada. Para atribuí-las a uma nova proposta, integrar a proposta, registrar a composição e repetir o percurso.</p>
@@ -630,6 +666,15 @@ Abrir a revisão comentada das três propostas
 </tbody>
 </table>
 <p>A terceira e a quarta decisões permanecem abertas nesta edição. O laboratório usa um servidor local, uma amostra fixa e nenhum usuário real.</p>
+<section id="quem-ainda-seria-afetado-depois-de-voltar-a-versão" class="level3">
+<h3 class="anchored" data-anchor-id="quem-ainda-seria-afetado-depois-de-voltar-a-versão">Quem ainda seria afetado depois de voltar a versão?</h3>
+<p>Na <a href="https://www.aihero.dev/skills-pr">revisão de um pedido de integração</a>, Pocock sugere explicitar o alcance de uma falha e o custo de desfazê-la. Refaça a pergunta a cada etapa. Imagine que o mesmo erro de ordem chegue à exportação da Agenda.</p>
+<ul>
+<li><strong>Integração local.</strong> Se apenas o revisor abriu a cópia descartável, ele pode refazer a consulta e conferir a sequência. Antes de integrar, confirme se algum processo já consome essa saída.</li>
+<li><strong>Distribuição.</strong> Se três unidades baixaram o arquivo, substituir o link deixa três cópias em circulação. Identifique a versão recebida por cada unidade e quem pode confirmar a substituição.</li>
+<li><strong>Uso.</strong> Se uma única analista deixou de conferir um edital antes do prazo, corrigir a lista pode chegar tarde demais. Peça a produto que confira o caso e decida a reparação possível antes de ampliar a exposição.</li>
+</ul>
+<p>Poucas pessoas atingidas podem sofrer uma perda difícil de reparar. É aí que vale concentrar a revisão humana. Uma avaliação de baixo risco tampouco concede permissão para distribuir o arquivo.</p>
 <details>
 <summary>
 Exercício de transferência · A base mudou
@@ -641,6 +686,7 @@ Exercício de transferência · A base mudou
 <p><strong>Próxima decisão.</strong> O <a href="./coordenacao.html">capítulo 16</a> examina quando dividir o trabalho e quem responde pela composição.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

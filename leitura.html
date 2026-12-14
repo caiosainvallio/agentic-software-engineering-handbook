@@ -424,7 +424,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Índice</h2>
    
   <ul>
-  <li><a href="#matt-pocock-e-leandro-cfe-descobrir-e-dividir-o-trabalho" id="toc-matt-pocock-e-leandro-cfe-descobrir-e-dividir-o-trabalho" class="nav-link active" data-scroll-target="#matt-pocock-e-leandro-cfe-descobrir-e-dividir-o-trabalho">1. Matt Pocock e Leandro CFE · descobrir e dividir o trabalho</a></li>
+  <li><a href="#matt-pocock-e-leandro-cfe-descobrir-e-dividir-o-trabalho" id="toc-matt-pocock-e-leandro-cfe-descobrir-e-dividir-o-trabalho" class="nav-link active" data-scroll-target="#matt-pocock-e-leandro-cfe-descobrir-e-dividir-o-trabalho">1. Matt Pocock e Leandro CFE · descobrir e dividir o trabalho</a>
+  <ul class="collapse">
+  <li><a href="#como-uma-revisão-muda-a-próxima-entrega" id="toc-como-uma-revisão-muda-a-próxima-entrega" class="nav-link" data-scroll-target="#como-uma-revisão-muda-a-próxima-entrega">Como uma revisão muda a próxima entrega</a></li>
+  </ul></li>
   <li><a href="#addy-osmani-acompanhar-a-entrega-inteira" id="toc-addy-osmani-acompanhar-a-entrega-inteira" class="nav-link" data-scroll-target="#addy-osmani-acompanhar-a-entrega-inteira">2. Addy Osmani · acompanhar a entrega inteira</a></li>
   <li><a href="#ck-manter-a-responsabilidade-pelas-decisões-de-arquitetura" id="toc-ck-manter-a-responsabilidade-pelas-decisões-de-arquitetura" class="nav-link" data-scroll-target="#ck-manter-a-responsabilidade-pelas-decisões-de-arquitetura">3. 45ck · manter a responsabilidade pelas decisões de arquitetura</a></li>
   <li><a href="#tiago-pgr-trazer-a-operação-para-dentro-da-especificação" id="toc-tiago-pgr-trazer-a-operação-para-dentro-da-especificação" class="nav-link" data-scroll-target="#tiago-pgr-trazer-a-operação-para-dentro-da-especificação">4. Tiago PGR · trazer a operação para dentro da especificação</a></li>
@@ -461,6 +464,12 @@ ul.task-list li input[type="checkbox"] {
 <p>O ponto interessante é escolher <strong>qual pergunta merece interromper a implementação</strong>. Um agente pode descobrir onde fica o filtro lendo o código. Já decidir se o prazo inclui o último dia pode exigir alguém que conheça a operação. Uma boa entrevista termina com um exemplo que elimina uma interpretação e registra a decisão onde o próximo executor vai encontrá-la.</p>
 <p>Em seguida, leia <a href="https://github.com/mattpocock/skills/blob/de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e/skills/engineering/to-tickets/SKILL.md">to-tickets</a>. A divisão procura produzir fatias funcionais com dependências explícitas. Para o painel, uma primeira tarefa poderia mostrar vencidos em uma consulta existente. Uma segunda poderia permitir salvar a preferência. Separar banco, serviço e tela em três entregas isoladas demoraria mais para produzir algo que a analista consegue avaliar.</p>
 <p><strong>Experimento.</strong> Entregue a outra sessão apenas a tarefa e o repositório. Se ela precisar redescobrir a regra de prazo, descubra onde a informação se perdeu. Em uma correção óbvia, meça também se a entrevista acrescentou alguma decisão útil.</p>
+<section id="como-uma-revisão-muda-a-próxima-entrega" class="level3">
+<h3 class="anchored" data-anchor-id="como-uma-revisão-muda-a-próxima-entrega">Como uma revisão muda a próxima entrega</h3>
+<p>Na <a href="https://youtu.be/mU8WKII1gpk?t=303">entrevista com NetworkChuck</a>, Pocock parte da <a href="https://web.stanford.edu/~ouster/cgi-bin/cs190-winter18/lecture.php?topic=working">distinção entre programação tática e estratégica</a>. O pedido mais fácil de avaliar é o que precisa funcionar hoje. A pergunta estratégica é o que acontecerá quando outra pessoa precisar alterar o resultado.</p>
+<p>Acompanhe três momentos. No <a href="https://youtu.be/mU8WKII1gpk?t=755">teleprompter</a>, o vocabulário do produto transforma um pedido vago em decisões sobre funções concretas. Na <a href="https://youtu.be/mU8WKII1gpk?t=2400">revisão</a>, o custo de voltar atrás e as pessoas atingidas orientam o esforço humano. Na <a href="https://youtu.be/mU8WKII1gpk?t=2520">retrospectiva</a>, o comentário do revisor vira uma proposta para melhorar o ambiente. Experimente fazer o mesmo com a <a href="./revisao.html">ficha do L07</a> e retome a decisão no <a href="./fabrica-local.html">capítulo 24</a>.</p>
+<p>A <a href="https://youtu.be/mU8WKII1gpk?t=4860">avaliação das próprias skills</a> recebe uma resposta mais pessoal. Pocock conta com relatos de uma comunidade numerosa. Para uma equipe menor, vale guardar uma ocorrência reproduzível e uma alternativa válida. A <a href="pratica.zip">prática completa</a> contém o estudo da entrevista em <code>estudos/pocock/README.md</code>, com perguntas para o ensaio e pistas do L12.</p>
+</section>
 </section>
 <section id="addy-osmani-acompanhar-a-entrega-inteira" class="level2">
 <h2 class="anchored" data-anchor-id="addy-osmani-acompanhar-a-entrega-inteira">2. Addy Osmani · acompanhar a entrega inteira</h2>

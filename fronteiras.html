@@ -20,6 +20,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -426,6 +460,10 @@ ul.task-list li input[type="checkbox"] {
   <ul>
   <li><a href="#descubra-qual-decisão-varia" id="toc-descubra-qual-decisão-varia" class="nav-link active" data-scroll-target="#descubra-qual-decisão-varia">Descubra qual decisão varia</a></li>
   <li><a href="#compare-três-lugares-para-converter" id="toc-compare-três-lugares-para-converter" class="nav-link" data-scroll-target="#compare-três-lugares-para-converter">Compare três lugares para converter</a></li>
+  <li><a href="#quanto-o-consumidor-precisa-saber" id="toc-quanto-o-consumidor-precisa-saber" class="nav-link" data-scroll-target="#quanto-o-consumidor-precisa-saber">Quanto o consumidor precisa saber?</a>
+  <ul class="collapse">
+  <li><a href="#ensaio-troque-o-cálculo-e-preserve-o-relatório" id="toc-ensaio-troque-o-cálculo-e-preserve-o-relatório" class="nav-link" data-scroll-target="#ensaio-troque-o-cálculo-e-preserve-o-relatório">Ensaio · Troque o cálculo e preserve o relatório</a></li>
+  </ul></li>
   <li><a href="#faça-uma-previsão-sobre-acoplamento" id="toc-faça-uma-previsão-sobre-acoplamento" class="nav-link" data-scroll-target="#faça-uma-previsão-sobre-acoplamento">Faça uma previsão sobre acoplamento</a></li>
   <li><a href="#teste-a-hipótese-de-desempenho" id="toc-teste-a-hipótese-de-desempenho" class="nav-link" data-scroll-target="#teste-a-hipótese-de-desempenho">Teste a hipótese de desempenho</a></li>
   <li><a href="#transfira-a-decisão-para-a-agenda" id="toc-transfira-a-decisão-para-a-agenda" class="nav-link" data-scroll-target="#transfira-a-decisão-para-a-agenda">Transfira a decisão para a Agenda</a></li>
@@ -504,6 +542,29 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Na leitura compartilhada.</strong> Cada relatório recalcula a conversão. A correção pode ser aplicada a um arquivo histórico sem alterar o acervo. O custo aparece a cada leitura. Um consumidor que consulte diretamente a tabela precisa aderir à política ou migrar para uma interface comum.</p>
 <p><strong>Em cada consumidor.</strong> Um protótipo isolado pode ser entregue depressa. Quando o segundo consumidor copia a regra, duas decisões passam a requerer sincronização. Antes de extrair um serviço remoto, experimente uma função compartilhada e teste seus consumidores. Um processo separado acrescentaria disponibilidade, versão do protocolo e falhas de comunicação à mesma decisão.</p>
 <p>Escolhemos a leitura compartilhada para a oficina. Abra <code>pedidos/ADR-001.md</code> no <a href="pratica.zip">pacote</a>. O registro segue a ideia de <a href="https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions">Michael Nygard</a> de preservar contexto, decisão e consequências. Uma revisão posterior pode substituir a decisão mantendo a explicação anterior acessível.</p>
+</section>
+<section id="quanto-o-consumidor-precisa-saber" class="level2">
+<h2 class="anchored" data-anchor-id="quanto-o-consumidor-precisa-saber">Quanto o consumidor precisa saber?</h2>
+<p>Faça uma pergunta a quem mantém o relatório. Para exportar um estorno, essa pessoa precisa saber em qual versão o produtor passou a emitir reais? Se bastar chamar <code>centavos(item)</code>, a interface esconde a escolha da escala e a convenção histórica. Se o consumidor também precisar decidir quando multiplicar por cem, parte da decisão escapou para o relatório.</p>
+<p>Essa relação entre a complexidade escondida e a simplicidade de uso é o que John Ousterhout chama de <strong>profundidade de um módulo</strong>. Na <a href="https://youtu.be/mU8WKII1gpk?t=3300">demonstração de Pocock</a>, a consequência prática aparece nos testes. Quanto mais decisões uma interface estável consegue esconder, maior a liberdade de reorganizar o código atrás dela. O <a href="https://testing.googleblog.com/2015/01/testing-on-toilet-prefer-testing-public.html">guia de testes do Google</a> também discute quando um detalhe interno complexo merece cobertura própria.</p>
+<section id="ensaio-troque-o-cálculo-e-preserve-o-relatório" class="level3">
+<h3 class="anchored" data-anchor-id="ensaio-troque-o-cálculo-e-preserve-o-relatório">Ensaio · Troque o cálculo e preserve o relatório</h3>
+<p>Em uma cópia do pacote completo, rode o verificador de Pedidos a partir da raiz.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> labs/ambiente/check.py .</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Em <code>pedidos/leitura.py</code>, preserve a validação do inteiro e substitua o trecho a partir de <code>if unidade == "real":</code> até o fim da função por uma tabela de fatores. Mantenha estas linhas dentro de <code>centavos</code>.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>    fatores <span class="op">=</span> {<span class="st">"centavo"</span>: <span class="dv">1</span>, <span class="st">"real"</span>: <span class="dv">100</span>}</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> <span class="bu">isinstance</span>(unidade, <span class="bu">str</span>) <span class="kw">or</span> unidade <span class="kw">not</span> <span class="kw">in</span> fatores:</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="st">"unidade desconhecida"</span>)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> valor <span class="op">*</span> fatores[unidade]</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Repita o mesmo comando. Nas duas rodadas, espere <strong>3/3 grupos</strong>. O verificador percorre o comando de exportação, compara o CSV e o rastro por pedido nos formatos antigo e misto e exige a recusa de unidades inválidas sem emitir CSV parcial. Para desafiar a prova, troque temporariamente o fator de <code>real</code> por 1. Preveja qual grupo vai falhar e restaure o fator depois da execução.</p>
+<details>
+<summary>
+O que mudou e o que permaneceu protegido?
+</summary>
+<p>Com o fator errado, o grupo misto falha. P2 sai com 12 em vez de 1.200 centavos e E4 com −2 em vez de −200. Os grupos antigo e inválido continuam passando. A tabela correta e as condicionais originais passam sem alterar o relatório nem a verificação. Um teste que exigisse uma consulta ao dicionário rejeitaria a implementação original, igualmente válida.</p>
+<p>O experimento mede a facilidade de trocar o cálculo para os consumidores exercitados. A planilha que lê a tabela diretamente ainda pode errar. Para uma mudança futura, peça à pessoa que a implementar que anote quais consumidores e testes precisou editar e por quê. Mudar uma regra de produto pode exigir novas expectativas. Reorganizar um cálculo equivalente deve preservar os exemplos do contrato.</p>
+</details>
+</section>
 </section>
 <section id="faça-uma-previsão-sobre-acoplamento" class="level2">
 <h2 class="anchored" data-anchor-id="faça-uma-previsão-sobre-acoplamento">Faça uma previsão sobre acoplamento</h2>

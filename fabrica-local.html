@@ -20,6 +20,40 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -425,6 +459,7 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#comece-pelo-defeito-que-custa-repetir" id="toc-comece-pelo-defeito-que-custa-repetir" class="nav-link active" data-scroll-target="#comece-pelo-defeito-que-custa-repetir">Comece pelo defeito que custa repetir</a></li>
+  <li><a href="#da-ficha-do-revisor-à-próxima-entrega" id="toc-da-ficha-do-revisor-à-próxima-entrega" class="nav-link" data-scroll-target="#da-ficha-do-revisor-à-próxima-entrega">Da ficha do revisor à próxima entrega</a></li>
   <li><a href="#uma-decisão-de-adoção-preenchida" id="toc-uma-decisão-de-adoção-preenchida" class="nav-link" data-scroll-target="#uma-decisão-de-adoção-preenchida">Uma decisão de adoção preenchida</a></li>
   <li><a href="#escreva-o-que-permitiria-ampliar" id="toc-escreva-o-que-permitiria-ampliar" class="nav-link" data-scroll-target="#escreva-o-que-permitiria-ampliar">Escreva o que permitiria ampliar</a></li>
   <li><a href="#onde-guardar-cada-aprendizado" id="toc-onde-guardar-cada-aprendizado" class="nav-link" data-scroll-target="#onde-guardar-cada-aprendizado">Onde guardar cada aprendizado</a></li>
@@ -462,6 +497,15 @@ ul.task-list li input[type="checkbox"] {
 <p>Na <a href="./transferencia.html">prova de transferência</a>, um cancelamento pode reaparecer depois de um deslocamento. Há três oportunidades de erro. O executor pode inventar o significado da data. Pode corrigir o painel e esquecer a portaria. Pode voltar a uma versão que aceita o comando antigo e ainda produz um arquivo errado.</p>
 <p>Uma instrução curta orienta a pergunta sobre identidade. Um teste de integração pode exigir as duas saídas a cada alteração. Uma rotina de recuperação pode reabrir a mesma entrada depois de trocar a versão. As três intervenções atuam em momentos diferentes. Se o orçamento cobre uma, escolha a falha observada de maior consequência para a qual exista uma intervenção verificável.</p>
 <p>No exercício, a proposta que corrige só o painel passa no teste antigo. O verificador externo a retém. Esse é um motivo concreto para incorporar a comparação dos dois consumidores à revisão. A evidência disponível ainda não quantifica quanto tempo um agente economizaria escrevendo a mudança nem justifica liberar publicação automática.</p>
+</section>
+<section id="da-ficha-do-revisor-à-próxima-entrega" class="level2">
+<h2 class="anchored" data-anchor-id="da-ficha-do-revisor-à-próxima-entrega">Da ficha do revisor à próxima entrega</h2>
+<p>Recupere a ficha do <a href="./revisao.html">L07</a>. Em A faltou testar uma data histórica. Em C a garantia de ordem desapareceu junto com o teste que a protegia. A <a href="https://www.aihero.dev/skills-retro">retrospectiva proposta por Matt Pocock</a> ajuda a escolher o que mudar no ambiente de trabalho para que a mesma falha seja percebida antes. O mantenedor pode incorporar o caso histórico à suíte da função. O responsável pelo aceite pode preservar a verificação de ordem fora da proposta e exigir uma decisão explícita para mudar a garantia.</p>
+<p>Faça a mesma escolha em Salas depois da primeira tentativa do L12. Por que um teste que compara painel e portaria deixa passar o destino errado? Em <code>labs/transferencia/regressao.py</code>, a reunião deslocada também foi cancelada. Quando ela sai das duas listas, o teste perde a oportunidade de observar em que sala a portaria a colocaria.</p>
+<p>Imagine uma única reunião de 8 de março na sala Azul, transferida para 9 de março na Verde, sem cancelamento. Anote a origem, o dia exibido e a sala esperados em cada saída. Rode o <a href="./habilidades.html#tres-pacotes">ensaio de troca de pacote</a> na raiz da <a href="pratica.zip">prática completa</a>.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-B</span> estudos/pocock/ensaio.py</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Intervenção para o próximo pacote.</strong> Preserve esse caso na suíte e confira o painel e o CSV separadamente contra a previsão na cópia extraída. A prova deve detectar o erro no pacote trocado e aceitar o comportamento das duas cópias corretas. Para decidir se o arquivo reembalado pode circular, aplique a distinção entre comportamento e autorização do <a href="./integridade.html">capítulo 19</a>.</p>
+<p>Se a suíte da aplicação já detectar o erro, pergunte o que o ensaio do pacote ainda acrescenta. Ele pode descobrir que alguém distribuiu outro módulo depois da revisão. Para verificar esse risco, o integrador precisa abrir o arquivo destinado à distribuição. Repetir o teste apenas na pasta de origem perderia a troca.</p>
 </section>
 <section id="uma-decisão-de-adoção-preenchida" class="level2">
 <h2 class="anchored" data-anchor-id="uma-decisão-de-adoção-preenchida">Uma decisão de adoção preenchida</h2>
