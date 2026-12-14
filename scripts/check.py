@@ -176,6 +176,8 @@ def skill_packages():
             require(shared.setdefault(path, data) == data, f"Skill copies differ: {path}")
         paths = [*common, "SKILL.md", "agents/openai.yaml", "references/sources.md",
                  *(f"references/{r}.md" for r in refs)]
+        if name == "software-delivery-review":
+            paths.extend(["references/security-context.md", "references/security-audit.json"])
         files = [folder / path for path in paths]
         included.extend(files)
         require(all(f.is_file() and not f.is_symlink() for f in files), name)

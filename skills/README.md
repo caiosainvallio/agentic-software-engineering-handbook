@@ -31,6 +31,12 @@ done
 
 Abra uma sessão nova e procure o nome no seletor de skills. Confirme se o cliente leu as instruções na primeira chamada. Um resultado plausível por si só não comprova acionamento. O uso por texto dispensa dependências adicionais. O verificador opcional usa Python 3.11+ e biblioteca padrão.
 
+## Revisão de segurança opcional
+
+Nesta árvore, `software-delivery-review` chama a revisão de diff da [Cloudflare](https://github.com/cloudflare/security-audit-skill) quando a mudança altera autenticação, permissões, exposição de APIs, dados sensíveis ou ações de agentes. O [contexto da stack](software-delivery-review/references/security-context.md) complementa a revisão quando a base não traz contexto próprio. Uma mudança de texto sem efeito nessas fronteiras segue pela revisão comum.
+
+O pacote de revisão inclui a [revisão fixada e o hash](software-delivery-review/references/security-audit.json). A skill externa fica separada. Para instalação individual, use o commit indicado, copie a pasta oficial `skills/security-audit` com a licença MIT da raiz para o catálogo e disponibilize Git e Node.js 18+. Sem a dependência, a revisão continua manualmente e registra a limitação. Uma auditoria completa exige um pedido específico.
+
 ## Dois pedidos para experimentar
 
 > Use $software-change-design para investigar por que alguns itens somem da exportação. Siga um exemplo até o arquivo, separe a regra conhecida da dúvida de produto e proponha a menor entrega verificável. Por enquanto, só planeje.
