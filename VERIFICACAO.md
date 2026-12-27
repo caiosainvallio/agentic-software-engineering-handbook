@@ -2,6 +2,14 @@
 
 13 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.7](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.7.0/VERIFICACAO.md).
 
+## Lote 09 · S2 e compatibilidade de entrega
+
+O [quadro de integração](labs/integracao/README.md) antecipou a detecção de P2 em 58 ms frente à dupla que esperou o fim da tarefa. A recuperação verificada chegou 128 ms antes da execução individual, com esforço agregado maior. São três lotes sintéticos sem falsos aceites. O [exercício de coordenação](book/coordenacao.qmd) permanece opcional. Preserve o L06 até confirmação independente.
+
+Execute `python3 -B labs/integracao/matriz.py` e confira a preservação da base mista. Para a revisão, execute `python3 -B labs/revisao/oficina.py --avaliar labs/revisao/solution.json` e exija zero erros. O pacote de prática admite apenas os quatro arquivos públicos da avaliação na raiz de `evaluation`.
+
+Antes de integrar, confira a combinação desta revisão com a vigente do outro livro e o par final no Vallio. Uma regressão em qualquer ordem de atualização retém o lote. Verifique os downloads locais contra o conteúdo do livro e registre os dois commits. Após revisão humana, use o [fluxo manual](.github/workflows/book.yml) com versão inédita e confira os hashes publicados. Para corrigir uma edição, preserve as tags anteriores e publique outra versão.
+
 ## S1 · Aceite por rodadas no L07
 
 No [ensaio técnico](labs/revisao/README.md), A e C foram retidas e B passou na confirmação. A referência manteve 0/2 falsas aprovações e 0/1 falsas rejeições. Uma implementação alternativa passou. Remover apenas o teste de ordem reteve uma função correta. Trocar a entrega após a confirmação invalidou o uso do parecer. Os lotes sintéticos do avaliador ficam fora dos pacotes. O tempo humano não foi medido e a revisão independente permanece pendente. Os [testes públicos](tests/test_rodadas.py) verificam o limite, o orçamento compartilhado, a confirmação única e a invalidação.

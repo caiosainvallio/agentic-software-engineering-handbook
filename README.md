@@ -1,5 +1,7 @@
 # Agentic Software Engineering Handbook
 
+[Verificações do lote](VERIFICACAO.md) · [Coordenação](book/coordenacao.qmd) · [Ensaio de integração](labs/integracao/README.md)
+
 **[Ler o handbook online](https://caiosainvallio.github.io/agentic-software-engineering-handbook/)** · [Escolher um tema](https://caiosainvallio.github.io/agentic-software-engineering-handbook/temas.html) · [Laboratórios](https://caiosainvallio.github.io/agentic-software-engineering-handbook/laboratorios.html) · [Skills](https://caiosainvallio.github.io/agentic-software-engineering-handbook/habilidades.html)
 
 **Engenharia de software com agentes · Edição 0.8 · 13 de dezembro de 2026**
