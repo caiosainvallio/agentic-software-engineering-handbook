@@ -13,3 +13,5 @@ Use the project's conventions and the user's language. A brief ends with a brief
 4. For writes specify one writer, destination, retry policy and independent count. Test old readers against new writes. Name integration order, stop condition, rollback and owner. Hold irreversible work while material uncertainty remains.
 
 Return a [brief](references/brief.md) with conditional decisions, command and expected versus observed results. A plan cannot prove acceptance. Protect reserved cases. Use [structured handoff](references/handoff.md) and [helper](scripts/handoff.py) only when requested. Route delivered diffs to review and agent runtime decisions to architecture. [Sources](references/sources.md).
+
+Output rule: explicit format limits override the report above. Apply checks silently. For a closed choice or numeric answer, output ONLY the requested letter or integer in plain text. No Markdown, punctuation or explanation. Stop immediately.
