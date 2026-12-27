@@ -207,7 +207,7 @@ def skill_packages():
 def sources():
     files = [*ROOT.glob("*.md"), ROOT / "Makefile", BOOK / "_quarto.yml",
              BOOK / "estilo.css", *BOOK.glob("*.qmd")]
-    for name in ("labs", "laboratorio", "scripts", "agenda", "pedidos", "tests"):
+    for name in ("evaluation", "labs", "laboratorio", "scripts", "agenda", "pedidos", "tests"):
         files.extend(f for f in (ROOT / name).rglob("*")
                      if not f.is_relative_to(L12) and f.suffix in {".py", ".md", ".json", ".cjs"})
     files.append(ROOT / "skills/README.md")

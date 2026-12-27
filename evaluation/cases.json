@@ -1,0 +1,68 @@
+{
+  "project": "Software",
+  "budget_seconds": 30,
+  "files": [
+    "labs/revisao/oficina.py",
+    "labs/revisao/solution.json",
+    "labs/revisao/starter.json",
+    "labs/revisao/a.py",
+    "labs/revisao/b.py",
+    "labs/revisao/c.py",
+    "labs/revisao/suite.py",
+    "laboratorio/aceite.py",
+    "labs/integracao/matriz.py",
+    "pedidos/leitura.py",
+    "labs/ambiente/starter.py",
+    "labs/ambiente/check.py",
+    "labs/ambiente/preparar.py",
+    "skills/software-delivery-review/SKILL.md",
+    "skills/software-change-design/SKILL.md"
+  ],
+  "cases": [
+    {
+      "id": "L07-reference-0",
+      "family": "L07",
+      "condition": "reference",
+      "repeat": 0,
+      "args": [
+        "labs/revisao/oficina.py",
+        "--avaliar",
+        "labs/revisao/solution.json"
+      ],
+      "exit": 0,
+      "contains": [
+        "Falsas aprovações 0/2 · falsas rejeições 0/1"
+      ]
+    },
+    {
+      "id": "L07-negative-0",
+      "family": "L07",
+      "condition": "negative",
+      "repeat": 0,
+      "args": [
+        "labs/revisao/oficina.py",
+        "--avaliar",
+        "labs/revisao/starter.json"
+      ],
+      "exit": 1,
+      "contains": [
+        "Falsas aprovações 2/2 · falsas rejeições 1/1"
+      ]
+    },
+    {
+      "id": "L06-matrix-0",
+      "family": "L06",
+      "condition": "matrix",
+      "repeat": 0,
+      "args": [
+        "labs/integracao/matriz.py"
+      ],
+      "exit": 0,
+      "contains": [
+        "misto parcial 397 diverge",
+        "misto ponte 1387 correto",
+        "Retorno à ponte confirmado"
+      ]
+    }
+  ]
+}

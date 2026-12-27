@@ -85,3 +85,7 @@ Se a publicação parar depois da implantação, confira o site, a tag e a lista
 O `vallio-work-agents` fornece o ambiente de trabalho e a separação de contextos. O [Agent Engineering Handbook](https://github.com/caiosainvallio/agent-engineering-handbook) trata dos agentes como produto. Aqui estudamos a equipe que entrega a mudança. A síntese é independente, sem vínculo editorial com as instituições estudadas.
 
 Consulte a [pesquisa](book/pesquisa.qmd), os [modelos de fábrica](book/fabricas.qmd), a [leitura dos cinco repositórios](book/leitura.qmd), as [referências](book/referencias.qmd) e o [caderno inicial](caderno-inicial.md).
+
+## Reprodução técnica
+
+O [ensaio offline](evaluation/README.md) fixa as entradas antes de executar as verificações sintéticas e preserva resultados incompletos.

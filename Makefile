@@ -1,5 +1,6 @@
 .PHONY: check build preview
 check:
+	python3 -B -m unittest discover -s evaluation -v
 	python3 -B scripts/check.py
 
 build: check
