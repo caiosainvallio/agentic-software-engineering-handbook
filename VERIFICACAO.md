@@ -8,7 +8,7 @@ O [quadro de integração](labs/integracao/README.md) antecipou a detecção de 
 
 Execute `python3 -B labs/integracao/matriz.py` e confira a preservação da base mista. Para a revisão, execute `python3 -B labs/revisao/oficina.py --avaliar labs/revisao/solution.json` e exija zero erros. O pacote de prática admite apenas os quatro arquivos públicos da avaliação na raiz de `evaluation`.
 
-Antes de integrar, confira a combinação desta revisão com a vigente do outro livro e o par final no Vallio. Uma regressão em qualquer ordem de atualização retém o lote. Verifique os downloads locais contra o conteúdo do livro e registre os dois commits. Após revisão humana, use o [fluxo manual](.github/workflows/book.yml) com versão inédita e confira os hashes publicados. Para corrigir uma edição, preserve as tags anteriores e publique outra versão.
+Antes de integrar, confira a combinação desta revisão com a vigente do outro livro e o par final no Vallio. Uma regressão em qualquer ordem de atualização retém o lote. Verifique os downloads locais contra o conteúdo do livro e registre os dois commits. Após revisão humana, use o fluxo manual de Pages e release do repositório com versão inédita e confira os hashes publicados. Para corrigir uma edição, preserve as tags anteriores e publique outra versão.
 
 ## S1 · Aceite por rodadas no L07
 
