@@ -100,6 +100,12 @@ Para repetir em outra máquina, registre Python e origem da base de fusos. A doc
 
 A [auditoria de avaliações de programação](pesquisa.qmd) mostra por que a terceira linha importa. Um avaliador excessivamente restritivo favorece quem adivinha a solução de referência. O trabalho da revisão inclui defender alternativas válidas.
 
+## O que acontece quando o autor tenta de novo?
+
+No L07 do [pacote de prática](pratica.zip), o avaliador conserva a suíte inicial e prepara três variantes e uma confirmação separada. Experimente consultar um segundo antes e exatamente na mudança do dia em São Paulo durante o horário de verão. Coloque primeiro o edital cujo prazo terminou mais recentemente. Essa entrada distingue a regra de calendário de uma ordenação acidental.
+
+O roteiro em `labs/revisao/README.md` limita o caso a três tentativas com um orçamento compartilhado. Cada devolução repete a suíte anterior e os cinco exemplos públicos sobre uma cópia identificada. O autor recebe o requisito e uma reprodução pública. O avaliador guarda o exemplo reservado usado naquela rodada.
+
 ## Como eu devolveria a decisão
 
 > Aceito a função de referência para o contrato de datas civis. O teste original passou nas duas versões. O aceite ampliado passou de 3/5 para 5/5. Ainda falta demonstrar que a tela usa esta função e que nenhuma outra camada remove oportunidades. Antes de expor o filtro, repetiria a consulta pela interface com o relógio controlado.

@@ -52,6 +52,10 @@ Essa mudança não altera a conversão. Reter ainda é coerente com uma autoriza
 
 Em `alvo`, os bytes coincidem e o ambiente mudou. Em `revisao`, a referência mudou apesar de o conteúdo permanecer idêntico. São escolhas conservadoras explícitas da bancada. Outra organização poderia reaproveitar provas de conteúdo entre revisões com origem equivalente, preservando uma decisão específica para o destino.
 
+## Uma troca depois do parecer
+
+No L07, execute `conferir` sobre a entrega aceita. Mude apenas a suíte entregue e execute o comando outra vez. A identidade do código permanece igual, enquanto as identidades da suíte e da entrega mudam. A troca encerra a validade do parecer para o material atual. Mesmo que o autor restaure os bytes anteriores, o diário conserva a ocorrência. O roteiro de [revisão](revisao.qmd) separa essa verificação da confirmação do comportamento.
+
 ## Onde fica a confiança?
 
 Em `labs/operacao/ensaio.py`, o controlador lê os bytes, calcula a identidade e passa aqueles mesmos bytes a `carregar`. Reabrir um caminho mutável depois de conferir seu conteúdo permitiria uma troca nesse intervalo. A bancada controla arquivos pequenos de confiança e uma única conta. Ela executa código Python e não isola material hostil. O manifesto local é editável pela mesma conta. Quem puder substituir simultaneamente arquivo e manifesto pode produzir concordância artificial.

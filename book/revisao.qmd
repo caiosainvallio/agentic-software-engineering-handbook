@@ -87,6 +87,12 @@ O primeiro gera duas falsas aprovações entre duas propostas inadequadas e uma 
 
 O conjunto é pequeno e construído para expor esses erros. Não estime a confiabilidade de um revisor em produção a partir dessas frações. Em outro projeto, sorteie alterações reais autorizadas, misture defeitos conhecidos e soluções alternativas, esconda a origem quando possível e peça adjudicação independente nos desacordos. Separe o custo de uma objeção cosmética do custo de uma violação de acesso.
 
+## Da seleção à confirmação
+
+Execute `labs/revisao/rodadas.py` conforme o roteiro do L07. Submeta A, C e B nessa ordem. A falha histórica deve continuar visível. C mostra por que uma suíte reduzida pode ficar verde. B deve chegar à seleção. Agora use o lote final uma única vez. Repita a experiência em outro caso com uma solução equivalente que use uma compreensão de lista. A escolha da estrutura de código não faz parte do contrato.
+
+Observe dois denominadores. Quantas propostas inválidas foram aceitas? Em quantos casos pelo menos uma proposta inválida foi aceita? Preserve também as recusas de propostas válidas, as pendências e os minutos sem medição. Uma nova tentativa consome o saldo do mesmo caso. Se o material reservado foi exposto, invalide a série e use outras entradas.
+
 ## Um parecer que pode ser contestado
 
 > **Reter C para integração.** A regra R4 preserva a ordem fornecida. Com Z e A já vencidos, a proposta inverte os IDs. O teste de ordem da base foi removido. Reproduzi com o comando de aceite para C, que passou em dois de cinco casos. Restaurar a cobertura e repetir a comparação sobre a nova revisão. Não avaliei implantação.

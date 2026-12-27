@@ -25,6 +25,12 @@ A report must include both Monday transactions of 4 and 6 units. An expected tot
 
 Compare candidate tests with the base for removed assertions, relaxed tolerances, fixture leakage, new skips or mocks that now replace the disputed boundary. Run project checks where safe. Preserve exact failures and relevant environment differences. An unavailable dependency is a gap unless supplying it was itself a delivery requirement.
 
+## Review a revised submission
+
+Keep the original regression suite and the acceptance examples under reviewer control. Bind each attempt to the code, submitted tests, preserved tests and package actually executed. Replay the regressions on fresh copies and check a new reserved example. Tell the author the violated requirement and a public reproduction. Keep private inputs and expected results out of the feedback.
+
+Set a total budget and a retry limit before reviewing. The L07 exercise uses at most three submissions and a single fresh confirmation after selection. Recheck package identity before relying on the verdict. A changed package needs a new review. Invalidate exposed rounds and retire their examples. Track false accepts per invalid submission and per distinct case, false rejects per valid submission, pending decisions, retries and review time. Test a different valid implementation as a positive control.
+
 ## When branches meet
 
 Run one scenario against base, A, B and their proposed join, recording identity for each. Suppose A changes a writer from seconds to milliseconds while retaining a compatibility reader. B adds a reporting consumer that reads raw seconds. Each alone can pass. In the join, a 2-second interval becomes 2,000 reported seconds. Check data produced before and after the join. Locate the first disagreement. Fix the shared unit boundary and rerun on the resulting tree. If you only have A and B, leave the joint claim open.

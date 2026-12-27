@@ -20,6 +20,9 @@ ORDERS = BOOK / "pedidos.zip"
 ROOMS = BOOK / "salas.zip"
 SKILLS = ("software-change-design", "software-delivery-review")
 PACKAGES = (PRACTICE, CHALLENGE, ORDERS, ROOMS, *(BOOK / (n + ".zip") for n in SKILLS))
+L07 = ROOT / "labs/revisao"
+L07_PUBLIC = ("README.md", "a.py", "b.py", "base.py", "c.py", "comentario.md",
+              "oficina.py", "parecer.md", "rodadas.py", "solution.json", "starter.json", "suite.py")
 L12 = ROOT / "labs/transferencia"
 PARTICIPANT = ("README.md", "exemplo.json", "agenda_salas.py", "expansao.py", "salas.py", "tests/test_antigo.py")
 # Publish only the teaching material. A local evaluation may contain private cases.
@@ -42,7 +45,7 @@ def run(root, args, code, expected):
 
 
 def exercises(root):
-    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 33 tests", "OK"])
+    run(root, ["-m", "unittest", "discover", "-s", "tests"], 0, ["Ran 46 tests", "OK"])
     with tempfile.TemporaryDirectory() as tmp:
         dest = Path(tmp) / "rodada"
         run(root, ["estudos/pocock/ensaio.py", "--preparar", str(dest)], 0,
@@ -72,6 +75,7 @@ def exercises(root):
         for lab, sinal in [("descoberta", f"{n}/8"), ("revisao", parecer)]:
             run(root, [f"labs/{lab}/oficina.py", "--avaliar", f"labs/{lab}/{arquivo}"],
                 codigo, [sinal])
+    run(root, ["labs/revisao/rodadas.py", "--help"], 0, ["confirmar", "conferir", "expor"])
     for nome in "abc":
         run(root, ["labs/revisao/oficina.py", "--diff", nome], 0,
             ["Conteúdo da proposta", "OK", "Ran 1 test" if nome == "c" else "Ran 2 tests"])
@@ -210,9 +214,11 @@ def sources():
     # Keep private series and review files out of the public practice archive.
     files.extend(ROOT / "evaluation" / name for name in
                  ("README.md", "baseline.py", "cases.json", "test_baseline.py"))
-    for name in ("labs", "laboratorio", "scripts", "agenda", "pedidos", "tests"):
+    files.extend(L07 / name for name in L07_PUBLIC)
+    files.extend((ROOT / "tests").glob("test_*.py"))
+    for name in ("labs", "laboratorio", "scripts", "agenda", "pedidos"):
         files.extend(f for f in (ROOT / name).rglob("*")
-                     if not f.is_relative_to(L12) and f.suffix in {".py", ".md", ".json", ".cjs"})
+                     if not f.is_relative_to(L12) and not f.is_relative_to(L07) and f.suffix in {".py", ".md", ".json", ".cjs"})
     files.append(ROOT / "skills/README.md")
     files.extend(ROOT / "estudos/pocock" / n for n in ("README.md", "ensaio.py"))
     files.extend(ROOT / "skills/evaluation" / n for n in ("prepare.py", "protocol.md", "results.md"))
@@ -247,6 +253,9 @@ def sources():
     archive(PRACTICE, ROOT, files)
     with tempfile.TemporaryDirectory() as tmp:
         with ZipFile(PRACTICE) as z:
+            require({n for n in z.namelist() if n.startswith("labs/revisao/")} ==
+                    {"labs/revisao/" + n for n in L07_PUBLIC}, "unexpected L07 files")
+            require(z.testzip() is None, "invalid practice ZIP")
             z.extractall(tmp)
         exercises(Path(tmp))
 

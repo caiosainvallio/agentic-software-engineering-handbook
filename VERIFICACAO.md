@@ -2,6 +2,10 @@
 
 13 de dezembro de 2026. Python 3.14.3 e Quarto 1.6.40 na máquina de referência. Todos os dados e propostas de código dos laboratórios são sintéticos. Veja também o [registro da edição 0.7](https://github.com/caiosainvallio/agentic-software-engineering-handbook/blob/v0.7.0/VERIFICACAO.md).
 
+## S1 · Aceite por rodadas no L07
+
+No [ensaio técnico](labs/revisao/README.md), A e C foram retidas e B passou na confirmação. A referência manteve 0/2 falsas aprovações e 0/1 falsas rejeições. Uma implementação alternativa passou. Remover apenas o teste de ordem reteve uma função correta. Trocar a entrega após a confirmação invalidou o uso do parecer. Os lotes sintéticos do avaliador ficam fora dos pacotes. O tempo humano não foi medido e a revisão independente permanece pendente. Os [testes públicos](tests/test_rodadas.py) verificam o limite, o orçamento compartilhado, a confirmação única e a invalidação.
+
 ## Edição 0.8 · Cinco condições de contexto
 
 O [L04](labs/ambiente/README.md) acrescenta um mapa hierárquico e um caminho obsoleto que ainda resolve. A suíte verifica a equivalência das fontes e a diferença entre as orientações. A [ficha de execução](labs/ambiente/ficha.md) separa leitura do mapa, descoberta da regra e correção entregue.
