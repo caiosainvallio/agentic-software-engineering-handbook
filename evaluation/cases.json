@@ -16,7 +16,13 @@
     "labs/ambiente/check.py",
     "labs/ambiente/preparar.py",
     "skills/software-delivery-review/SKILL.md",
-    "skills/software-change-design/SKILL.md"
+    "skills/software-change-design/SKILL.md",
+    "labs/integracao/quadro.py",
+    "labs/integracao/piloto.py",
+    "labs/integracao/concorrencia.py",
+    "labs/campo/pares.py",
+    "pedidos/fluxo.py",
+    "tests/test_quadro.py"
   ],
   "cases": [
     {
@@ -62,6 +68,29 @@
         "misto parcial 397 diverge",
         "misto ponte 1387 correto",
         "Retorno à ponte confirmado"
+      ]
+    },
+    {
+      "id": "L06-quadro-0",
+      "family": "L06",
+      "condition": "quadro",
+      "repeat": 0,
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_quadro.py",
+        "-v"
+      ],
+      "exit": 0,
+      "contains": [
+        "test_disputa_atomica",
+        "test_copias_isoladas_e_retorno_real",
+        "test_troca_entre_matriz_e_aceite",
+        "OK"
       ]
     }
   ]

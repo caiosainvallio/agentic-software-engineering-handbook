@@ -41,6 +41,21 @@ O programa termina com sucesso quando reproduz inclusive a divergência prevista
 
 O segundo comando amplia a observação para registros persistidos. Trocar o leitor depois da escrita ainda importa. Se a equipe aceitar A agora e tentar reinserir B amanhã, a presença de eventos mistos permanece uma restrição mesmo que A tenha sido retirada.
 
+## S2 · Medir a detecção e o aceite
+
+Execute na raiz da prática. Escolha um destino novo para guardar o resultado.
+
+```sh
+python3 -B -m labs.integracao.piloto > ../s2.json
+python3 -B labs/campo/pares.py --s2 ../s2.json
+```
+
+Compare uma sessão individual (A), uma dupla que compartilha ao concluir (B) e uma dupla que comunica P2 antecipadamente (C). Aqui as letras identificam formas de organizar o trabalho. As mudanças de produtor e leitor permanecem iguais dentro de cada lote. Há três lotes com ordem alternada e sessões programadas em cópias limpas.
+
+Em um dos lotes, P2 e o estorno se compensam. O saldo pode coincidir mesmo que o leitor tenha perdido a escala em duas linhas. Confira os IDs divergentes, a integridade dos dados e a volta ao leitor compatível. Só o integrador pode concluir essa revisão. O relógio até o aceite termina na recuperação verificada, depois de reter a proposta defeituosa.
+
+Leia os pares por tarefa. B menos C mede o ganho na detecção. A menos C mede o ganho até o aceite. Compare também os segundos de ocupação somados entre participantes, incluindo a revisão. O teto é de 30 segundos por tarefa e condição. Uma simulação local demonstra o protocolo. Para propor a mudança de rotina, exija ganho agregado nas duas medidas em casos inéditos, com cobertura completa, dentro do teto e sem falsos aceites adicionais.
+
 ## Quanto tempo a concorrência compra?
 
 Considere uma agenda hipotética em minutos. Preparação comum custa quatro. A consome doze, B oito e a revisão integrada seis. Na sequência, o resultado chega em trinta minutos. Em paralelo ideal, chega em vinte e dois. A soma do trabalho continua trinta. Acrescente preparação exclusiva da segunda sessão e espera pela revisão para ver quando a escolha muda.

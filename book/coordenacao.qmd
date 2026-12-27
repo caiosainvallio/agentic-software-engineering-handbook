@@ -72,6 +72,14 @@ O coordenador pode transformar a discordância em trabalho finito. Solicite a um
 
 Uma regra útil para revisar a própria arquitetura é apagar mentalmente um dos agentes. Se tudo o que falta puder ser reconstruído de uma consulta conhecida, implemente essa consulta no controlador. Preserve a delegação quando ela trouxer uma decisão que depende de evidência ainda desconhecida ou uma redução de prazo que compense o custo de integrar.
 
+## Quando vale avisar antes do fim
+
+O produtor já encontrou P2 gravado como 12 reais. O leitor ainda confere o formato antigo. Se esperar pelo relatório final, qual decisão do leitor ficará parada? No ensaio S2 da [prática](pratica.zip), o produtor pode comunicar o registro assim que o lê. A mensagem identifica a base, o escopo, a observação e a limitação. O leitor consegue testar a conversão enquanto o produtor termina de conferir o restante.
+
+Cada subtarefa tem uma reserva única. A sequência do quadro permite ler só as novidades e recuperar o histórico sob demanda. Se o produtor corrigir a unidade depois da leitura, a correção aponta para a observação anterior. O integrador precisa conferir de novo qualquer decisão dependente dela. Ao mudar a base, refaça a verificação na nova cópia.
+
+Antes de rodar o [experimento de integração](integracao.qmd), anote duas previsões separadas. A mensagem antecipada reduzirá o tempo de detecção em relação à dupla que espera? A recuperação será aceita mais cedo do que no trabalho individual? Uma equipe pode acertar a primeira previsão e perder a vantagem durante a revisão.
+
 ## Como decidir se a divisão merece permanecer
 
 Selecione famílias de manutenção antes do ensaio. Compare a sessão única com a divisão de leitura usando a mesma base, orçamento, aceite e autoridade. Alterne as condições entre tarefas comparáveis para reduzir memória da solução. Conte preparação, espera, integração, reaberturas e abandonos. Registre a cauda do tempo até aceite e o custo por aceite segundo o [protocolo de campo](campo.qmd). Preserve tarefas que excederam o prazo no denominador de tentativas.

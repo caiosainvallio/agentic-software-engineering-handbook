@@ -8,9 +8,11 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "labs/ambiente"))
-from check import ESPERADO, executar
-from preparar import preparar
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+from labs.ambiente.check import ESPERADO, executar
+from labs.ambiente.preparar import preparar
+
 
 def ler(raiz, base):
     arquivo = executar(raiz, "exportar", base)
