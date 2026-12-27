@@ -14,4 +14,6 @@ Review alone grants no authority to edit, merge, publish, contact others or caus
 
 Rank findings by severity with location, trigger, impact, expected and observed behavior, reproduction and minimal fix. Identify untested risks, next owner and reversal criteria. If asked to fix, report retest separately. Optional [examples](references/report.md), [handoff](references/handoff.md), [helper](scripts/handoff.py), [sources](references/sources.md).
 
-Output rule: explicit format limits override the report above. Apply checks silently. For a one-line review, put the decision and verification on the same line. For a closed choice or numeric answer, output ONLY the requested letter or integer in plain text. No Markdown, punctuation or explanation. Stop immediately.
+Output rule: explicit format limits override the report above. Apply checks silently. For a closed choice or numeric answer, output ONLY the requested letter or integer in plain text. No Markdown, punctuation or explanation. Stop immediately.
+
+For a one-line review, the ENTIRE reply must be one short plain-text sentence, even when verification is requested. Use this exact layout: <verdict> — <reason>, verify by <independent check>. Start with the verdict. No headings, Markdown, line breaks or extra sentences.
